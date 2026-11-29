@@ -3270,7 +3270,92 @@
           )}
             </>
           )}
+          <MobileRoleDeviceApprovals db={db} saveDb={saveDb} currentRole={currentRole} />
           {viewingSketch && <SketchViewerModal sketch={viewingSketch} onClose={() => setViewingSketch(null)} />}
+        </div>
+      );
+    }
+
+    function MobileRoleDeviceApprovals({ db, saveDb, currentRole }) {
+      const [devicesList, setDevicesList] = useState(() => db.devices || []);
+      const [busyFp, setBusyFp] = useState(null);
+
+      const allowed = (r) => {
+        const roleStr = String(r || '').toLowerCase();
+        if (currentRole === 'cutting') return roleStr === 'sales' || roleStr === 'cutting';
+        if (currentRole === 'tailor_1' || currentRole === 'tailor_2') return roleStr.startsWith('tailor');
+        return false;
+      };
+
+      useEffect(() => {
+        const localFiltered = (db.devices || []).filter((d) => allowed(d.role));
+        setDevicesList(localFiltered);
+      }, [db.devices, currentRole]);
+
+      const handleAction = async (fp, action) => {
+        setBusyFp(fp);
+        try {
+          const nextLocal = (db.devices || []).map((x) =>
+            x.fp === fp ? { ...x, status: action === 'approve' ? 'approved' : 'rejected' } : x
+          );
+          saveDb({ ...db, devices: nextLocal });
+        } finally {
+          setBusyFp(null);
+        }
+      };
+
+      if (!allowed('cutting') && !allowed('tailor_1')) return null;
+
+      return (
+        <div className="bg-white border border-gray-300 rounded p-3.5 space-y-2.5">
+          <div className="flex justify-between items-center">
+            <h3 className="font-bold text-sm text-gray-900">
+              {currentRole === 'cutting' ? 'Sales & Cutting Device Requests' : 'Tailor Device Requests'}
+            </h3>
+            <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 tabular-nums">
+              {devicesList.filter((d) => d.status === 'pending').length} Pending
+            </span>
+          </div>
+          {devicesList.length === 0 ? (
+            <p className="text-xs text-gray-500">No device approval requests for your role.</p>
+          ) : (
+            <div className="divide-y divide-gray-200 border border-gray-200 rounded">
+              {devicesList.map((d) => (
+                <div key={d.fp} className="p-2.5 flex flex-wrap justify-between items-center text-xs gap-2">
+                  <div>
+                    <div className="font-bold text-gray-900">
+                      <span className="uppercase">{d.role}</span> — {d.device_name || 'Device'}
+                    </div>
+                    <div className="text-[11px] text-gray-500 font-mono">
+                      {d.fp} • <strong className="uppercase">{d.status}</strong>
+                    </div>
+                  </div>
+                  <div className="flex gap-1.5">
+                    {d.status !== 'approved' && (
+                      <button
+                        type="button"
+                        disabled={busyFp === d.fp}
+                        onClick={() => handleAction(d.fp, 'approve')}
+                        className="px-3 py-2 bg-emerald-700 text-white rounded font-bold min-h-[40px]"
+                      >
+                        Allow
+                      </button>
+                    )}
+                    {d.status !== 'rejected' && (
+                      <button
+                        type="button"
+                        disabled={busyFp === d.fp}
+                        onClick={() => handleAction(d.fp, 'reject')}
+                        className="px-3 py-2 bg-amber-600 text-white rounded font-bold min-h-[40px]"
+                      >
+                        Reject
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       );
     }
@@ -4141,12 +4226,47 @@
         ...(db.settings.wa_templates || {})
       }));
 
+      const canRoleManageDevice = (targetRole) => {
+        const r = String(targetRole || '').toLowerCase();
+        if (currentRole === 'admin') return true;
+        if (currentRole === 'sales' || currentRole === 'cutting') {
+          return r === 'sales' || r === 'cutting';
+        }
+        if (currentRole === 'tailor_1' || currentRole === 'tailor_2') {
+          return r.startsWith('tailor');
+        }
+        return false;
+      };
+
+      const visibleDevices = useMemo(() => {
+        const rawList = serverAuthMode ? serverDevices : (db.devices || []);
+        return rawList.filter((d) => canRoleManageDevice(d.role));
+      }, [serverAuthMode, serverDevices, db.devices, currentRole]);
+
+      const pendingVisibleCount = useMemo(
+        () => visibleDevices.filter((d) => d.status === 'pending').length,
+        [visibleDevices]
+      );
+
+      useEffect(() => {
+        if (serverAuthMode && supabaseClient) {
+          refreshServerDevices();
+        }
+      }, [currentRole, serverAuthMode, supabaseClient]);
+
       const refreshServerDevices = async () => {
-        if (!isAdmin || !supabaseClient || !serverAuthMode) return;
+        if (!supabaseClient || !serverAuthMode) return;
         setLoadingDevices(true);
         try {
-          const { data, error } = await supabaseClient.rpc('admin_list_devices');
-          if (!error && Array.isArray(data)) setServerDevices(data);
+          const { data, error } = await supabaseClient.rpc('list_manageable_devices');
+          if (!error && Array.isArray(data)) {
+            setServerDevices(data);
+            return;
+          }
+          if (isAdmin) {
+            const { data: admData, error: admErr } = await supabaseClient.rpc('admin_list_devices');
+            if (!admErr && Array.isArray(admData)) setServerDevices(admData);
+          }
         } finally {
           setLoadingDevices(false);
         }
@@ -4663,6 +4783,24 @@
                 >
                   <span className="inline-flex items-center gap-2.5"><Icon name="Trash2" size={16} /> Trash (30d)</span>
                   <span className="text-xs opacity-80 tabular-nums">{trashedOrders.length}</span>
+                </button>
+              </div>
+            )}
+
+            {!isAdmin && (
+              <div className="pt-3 mt-3 border-t border-gray-200">
+                <button
+                  onClick={() => { selectPage('device_approvals'); refreshServerDevices(); }}
+                  className={`w-full text-left px-3 py-2.5 rounded text-sm font-semibold flex justify-between items-center min-h-[44px] md:min-h-0 ${
+                    activeNav === 'device_approvals' ? 'bg-gray-900 text-white' : 'text-gray-700 hover:bg-gray-100'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2.5"><Icon name="Smartphone" size={16} /> Device Approvals</span>
+                  <span className={`text-xs font-bold px-1.5 py-0.5 rounded tabular-nums ${
+                    pendingVisibleCount > 0 ? 'bg-amber-100 text-amber-900' : 'bg-gray-200 text-gray-800'
+                  }`}>
+                    {pendingVisibleCount}
+                  </span>
                 </button>
               </div>
             )}
@@ -5295,6 +5433,82 @@
                 </>
               )}
 
+              {!isAdmin && activeNav === 'device_approvals' && (
+                <div className="bg-white border border-gray-300 rounded p-4 space-y-4">
+                  <div className="flex flex-wrap justify-between items-center gap-2 border-b border-gray-200 pb-3">
+                    <div>
+                      <h3 className="font-bold text-base text-gray-900">
+                        Device Approval Requests ({currentRole.startsWith('tailor') ? 'Tailor Only' : 'Sales & Cutting'})
+                      </h3>
+                      <p className="text-xs text-gray-500">
+                        {currentRole.startsWith('tailor')
+                          ? 'You can view and manage Tailor device approval requests.'
+                          : 'You can view and manage Sales and Cutting device approval requests.'}
+                      </p>
+                    </div>
+                    {serverAuthMode && (
+                      <button type="button" onClick={refreshServerDevices} className="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded text-xs font-semibold">
+                        {loadingDevices ? 'Refreshing...' : 'Refresh List'}
+                      </button>
+                    )}
+                  </div>
+                  <div className="divide-y divide-gray-200 border border-gray-200 rounded">
+                    {visibleDevices.length === 0 ? (
+                      <div className="p-5 text-center text-xs text-gray-500">No device requests for your department right now.</div>
+                    ) : (
+                      visibleDevices.map((d) => (
+                        <div key={d.fp} className="p-3 flex flex-wrap justify-between items-center text-xs gap-2">
+                          <div>
+                            <div className="font-bold text-gray-900">
+                              <span className="uppercase">{d.role}</span> — {d.device_name || 'Device'}
+                            </div>
+                            <div className="text-[11px] text-gray-500 font-mono">
+                              {d.fp} • {d.requested_at ? formatDateTimeDDMMYYYY(d.requested_at) : ''} • <strong className="uppercase text-gray-800">{d.status}</strong>
+                            </div>
+                          </div>
+                          <div className="flex gap-1.5">
+                            {d.status !== 'approved' && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  if (serverAuthMode && supabaseClient) {
+                                    const { error } = await supabaseClient.rpc('manage_role_device', { p_target_fp: d.fp, p_action: 'approve' });
+                                    if (error) return alert(error.message);
+                                    refreshServerDevices();
+                                  } else {
+                                    saveDb({ ...db, devices: db.devices.map((x) => (x.fp === d.fp ? { ...x, status: 'approved' } : x)) });
+                                  }
+                                }}
+                                className="px-3 py-1.5 bg-emerald-700 text-white rounded font-bold min-h-[38px]"
+                              >
+                                Allow
+                              </button>
+                            )}
+                            {d.status !== 'rejected' && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  if (serverAuthMode && supabaseClient) {
+                                    const { error } = await supabaseClient.rpc('manage_role_device', { p_target_fp: d.fp, p_action: 'reject' });
+                                    if (error) return alert(error.message);
+                                    refreshServerDevices();
+                                  } else {
+                                    saveDb({ ...db, devices: db.devices.map((x) => (x.fp === d.fp ? { ...x, status: 'rejected' } : x)) });
+                                  }
+                                }}
+                                className="px-3 py-1.5 bg-amber-600 text-white rounded font-bold min-h-[38px]"
+                              >
+                                Reject
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+
               {activeNav === 'whatsapp_orders' && (
                 <WhatsAppOrdersPanel
                   db={db}
@@ -5456,10 +5670,10 @@
                         )}
                       </div>
                       <div className="divide-y divide-gray-200 border border-gray-200 rounded">
-                        {(serverAuthMode ? serverDevices : db.devices).length === 0 ? (
+                        {visibleDevices.length === 0 ? (
                           <div className="p-3 text-xs text-gray-500">No devices registered yet.</div>
                         ) : (
-                          (serverAuthMode ? serverDevices : db.devices).map((d) => (
+                          visibleDevices.map((d) => (
                             <div key={d.fp} className="p-2.5 flex flex-wrap justify-between items-center text-xs gap-2">
                               <div>
                                 <div className="font-bold text-gray-900">

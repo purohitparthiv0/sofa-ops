@@ -90,7 +90,7 @@ async function api(path,opt={}){let r=await fetch('/api/'+path,{cache:'no-store'
 async function load(){if(cloud)return cloudRead();if(online){let r=await api('data');return [await r.json(),r.headers.get('X-Revision')]}let s=localStorage.getItem(key);if(!s)return [null,''];let x=JSON.parse(s);if(x.format!=='SG26')throw Error('Existing local records use another format. Open in a separate browser profile.');return [x.data,x.rev]}
 async function enter(){try{let [d,v]=await load();db=d||empty();rev=v;recordRead();page='Dashboard';draw()}catch(e){alert(e.message)}}
 async function commit(d,after){if(staffUser)return;if(busy)return;busy=true;beginWrite();$('app').inert=true;try{let v;if(cloud){v=await cloudWrite(d)}else if(online){let r=await api('data',{method:'PUT',headers:{'Content-Type':'application/json','X-Revision':rev||'new'},body:JSON.stringify(d)});v=r.headers.get('X-Revision')}else{if((await load())[1]!==rev)throw Error('Newer data exists. Reopen before saving.');v=uid();localStorage.setItem(key,JSON.stringify({format:'SG26',data:d,rev:v}))}db=d;rev=v;dirty=false;recordWrite();after?.();draw();msg('Saved · '+(cloud?'Supabase':online?'Online':'This browser'))}catch(e){failedWrite();alert(e.message)}finally{busy=false;$('app').inert=false}}
-setInterval(async()=>{if(staffUser||$('editor')||(!online&&!cloud)||busy||dirty||page==='Edit'||page==='Login'||document.activeElement?.matches('input,textarea,select'))return;try{let [d,v]=await load();if(!busy&&page!=="Login")recordRead();if(d&&v!==rev&&!dirty&&!busy&&page!=='Edit'&&page!=='Login'){db=d;rev=v;draw()}}catch{readProblem=true;paintState();msg('Refresh failed. Check connection.')}},30000);
+setInterval(async()=>{if(deviceToken||staffUser||$('editor')||(!online&&!cloud)||busy||dirty||page==='Edit'||page==='Login'||document.activeElement?.matches('input,textarea,select'))return;try{let [d,v]=await load();if(!busy&&page!=="Login")recordRead();if(d&&v!==rev&&!dirty&&!busy&&page!=='Edit'&&page!=='Login'){db=d;rev=v;draw()}}catch{readProblem=true;paintState();msg('Refresh failed. Check connection.')}},30000);
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
 const btn=(t,a,c='')=>'<button class="'+c+'" onclick="'+esc(a)+'">'+esc(t)+'</button>',box=(t,s)=>'<section><h3>'+esc(t)+'</h3>'+s+'</section>',grid=s=>'<div class="grid">'+s+'</div>',row=s=>'<div class="row">'+s+'</div>',table=(h,rows,none='No records here.')=>'<div class="scroll"><table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(rows.length?'':'<p>'+esc(none)+'</p>')+'</div>',options=(a,v)=>a.map(x=>'<option '+(String(x)===String(v)?'selected':'')+'>'+esc(x)+'</option>').join(''),list=(id,a)=>'<datalist id="'+id+'">'+options(uniq(a))+'</datalist>';
 function field(t,p,v,type='text',extra='',action=''){return '<label>'+esc(t)+'<input '+extra+' type="'+type+'" '+(type==='number'?'step="any"':'')+' value="'+esc(v)+'" oninput="'+esc(p+"=this.value;dirty=true;"+action)+'"></label>'}
@@ -104,12 +104,12 @@ function checkResult(r){if(r.error)throw new Error(r.error.message);return r.dat
 async function cloudRead(){const x=checkResult(await cloud.from(stateTable).select('payload,revision').eq('id',1).maybeSingle());if(!x)throw Error('No Curtain access. Check the owner UUID and setup SQL.');return [x.payload,x.revision]}
 async function cloudWrite(d){let v=uid(),x=checkResult(await cloud.from(stateTable).update({payload:d,revision:v,updated_at:new Date().toISOString()}).eq('id',1).eq('revision',rev).select('revision').maybeSingle());if(!x)throw Error('Newer changes exist or access changed. Export your draft and reopen before merging.');return x.revision}
 async function cloudFile(id,b){let store=cloud.storage.from(bucket);if(b){checkResult(await store.upload(id,b,{contentType:b.type,upsert:false}));return id}return checkResult(await store.download(id))}
-function login(){lastRead=lastWrite=saveProblem="";readProblem=writing=formEdited=false;staffUser=null;team=[];panel=0;page='Login';db=empty();rev='';o=null;dirty=false;cloud=null;sessionStorage.removeItem('sg-curtain-auth-v1');$('print').textContent='';$('app').innerHTML='<section class="login"><h2>Shree Gayatri Handloom House</h2><small>Workshop · Department login</small><hr><a class="btn dark" href="?dept=sofa">Sofa Cover Login</a>'+btn('Curtain Login','curtainLogin()','orange')+'<small>Sofa opens the attached app with its existing data connection. Use browser Back to return.</small></section>'}
+function login(){clearDeviceSession();lastRead=lastWrite=saveProblem="";readProblem=writing=formEdited=false;staffUser=null;team=[];panel=0;page='Login';db=empty();rev='';o=null;dirty=false;cloud=null;sessionStorage.removeItem('sg-curtain-auth-v1');$('print').textContent='';$('app').innerHTML='<section class="login"><h2>Shree Gayatri Handloom House</h2><small>Workshop · Department login</small><hr><a class="btn dark" href="?dept=sofa">Sofa Cover Login</a>'+btn('Curtain Login','curtainLogin()','orange')+'<small>Sofa opens the attached app with its existing data connection. Use browser Back to return.</small></section>'}
 function loginForm(){let cfg=JSON.parse(localStorage.getItem(cfgKey)||'{}');$('app').innerHTML='<section class="login" style="margin-top:4vh"><h2>Curtain Department</h2><small>Supabase account</small><form onsubmit="event.preventDefault();connect()"><details '+(cfg.url?'':'open')+'><summary>Project settings</summary><label>Supabase project URL<input id="project" type="url" value="'+esc(cfg.url)+'"></label><label>Publishable key (sb_publishable_…)<input id="pub" autocomplete="off" value="'+esc(cfg.pub)+'"></label><small>Run curtain-access.sql once. Never enter a secret or service role key.</small></details><input type="hidden" id="access"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="pass" type="password" autocomplete="current-password" required></label><button class="dark">Sign in to Curtain</button></form><hr>'+btn('Open local trial','enter()','orange')+'<small>Unrestricted local trial. Records stay in this browser. They are separate from Supabase and the private online pilot.</small>'+btn('Back to departments','login()')+'</section>'}
-async function connect(){let url=$('project').value.trim().replace(/\/$/,''),pub=$('pub').value.trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!/^sb_publishable_[\w-]+$/.test(pub))return alert('Set the project URL and publishable key first. For immediate testing use Open local trial.');$('app').inert=true;try{if(!window.supabase)await new Promise((ok,no)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>no(Error('Cannot load Supabase. Check internet.'));document.head.append(s)});cloud=window.supabase.createClient(url,pub,{auth:{persistSession:false,detectSessionInUrl:false,autoRefreshToken:true,storageKey:'sg-curtain-auth-v1'}});checkResult(await cloud.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value}));if($('access').value!=='Admin'){let result=checkResult(await cloud.rpc('sg_staff_read_v2'));if(result.version!==4)throw Error('Admin must install the updated curtain-access.sql first.');if(result.profile.role!==$('access').value)throw Error('Use your assigned login. Ask admin to check your role.');applyStaff(result);localStorage.setItem(cfgKey,JSON.stringify({url,pub}));page='Staff';o=null;draw();return}let [d,v]=await cloudRead();localStorage.setItem(cfgKey,JSON.stringify({url,pub}));db=d||empty();rev=v;recordRead();page='Dashboard';draw()}catch(e){cloud?.auth.stopAutoRefresh();cloud=null;alert(e.message)}finally{$('app').inert=false}}
+async function connect(){let url=$('project').value.trim().replace(/\/$/,''),pub=$('pub').value.trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!/^sb_publishable_[\w-]+$/.test(pub))return alert('Set the project URL and publishable key first. For immediate testing use Open local trial.');$('app').inert=true;try{if(!window.supabase)await new Promise((ok,no)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>no(Error('Cannot load Supabase. Check internet.'));document.head.append(s)});cloud=window.supabase.createClient(url,pub,{auth:{persistSession:false,detectSessionInUrl:false,autoRefreshToken:true,storageKey:'sg-curtain-auth-v1'}});let signed=checkResult(await cloud.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value}));if($('access').value!=='Admin'){clearDeviceSession();deviceRole=$('access').value;deviceToken=browserCredential(url,signed.user.id);localStorage.setItem(cfgKey,JSON.stringify({url,pub}));await checkDevice(true);return}let [d,v]=await cloudRead();localStorage.setItem(cfgKey,JSON.stringify({url,pub}));db=d||empty();rev=v;recordRead();page='Dashboard';draw()}catch(e){clearDeviceSession();cloud?.auth.stopAutoRefresh();cloud=null;alert(e.message)}finally{$('app').inert=false}}
 async function logout(){if(!goOK())return;if(cloud){await cloud.auth.signOut({scope:'local'});cloud.auth.stopAutoRefresh()}login()}
 function draw(){formEdited=false;if(staffUser)return staffDraw();if(page==='Edit'&&tab===2)sync();if(page==='Login')return login();$('app').innerHTML=shell(db.orders);
-$('body').innerHTML=page==='Dashboard'?dash():page==='Orders'?queue():page==='Edit'?detail():page==='Design library'?library():settings();if(page==='Edit'){let el=document.querySelector('.tabs .orange');if(el)el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-el.parentElement.offsetLeft-40)}if(page==='Orders')showRows();if($('places'))initPlaces();document.querySelectorAll('[data-file]').forEach(preview)}
+$('body').innerHTML=page==='Dashboard'?dash():page==='Orders'?queue():page==='Edit'?detail():page==='Design library'?library():settings();if(page==='Edit'){let el=document.querySelector('.tabs .orange');if(el)el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-el.parentElement.offsetLeft-40)}if(page==='Orders')showRows();if($('deviceList'))listDevices();if($('places'))initPlaces();document.querySelectorAll('[data-file]').forEach(preview)}
 function orderTable(a){return table(['Order no.','Customer & mobile','Work','Delivery','Next work','Total','Balance','Review','Actions'],a.map(x=>[btn(x.no,'edit('+JSON.stringify(x.id)+')','link')+'<small>'+date(x.date)+'</small>',esc(x.name)+'<small>'+esc(x.phone+' · '+x.sales)+'</small>',esc(x.need||uniq(x.m.map(m=>m.type)).join(', ')),date(x.delivery)+(late(x)?'<small class="warn">Overdue</small>':''),esc(stage(x)),x.lines.length?rs(total(x)):'Draft',x.lines.length?rs(due(x)):'—',esc(statusText(x)),btn('Open','edit('+JSON.stringify(x.id)+')')]),'No matching orders. Use + New Order / Estimate to begin.')}
 const tailPending=x=>x.returned||x.done[12]||x.done[9]==='Skip'?0:sum(x.m.filter(sew),m=>m.n);
 function dash(){let a=db.orders,p=a.flatMap(x=>x.pay).filter(p=>p.date.startsWith(day().slice(0,7))),stat=(t,v,f)=>'<button onclick="'+esc(f)+'">'+tile(t==='Active orders'?'layers':t==='Upcoming deliveries'?'truck':t.startsWith('Today')?'list':t.startsWith('Balance')?'money':t.startsWith('Advance')?'wallet':'book')+'<span><small>'+t+'</small><b>'+v+'</b></span></button>',groups=(k,title)=>box(title,table([k==='sales'?'Salesman':'Tailor','Orders',k==='sales'?'Value':'Pending panna'],uniq(a.map(x=>x[k]||'Unassigned')).map(n=>{let b=a.filter(x=>(x[k]||'Unassigned')===n&&(k==='sales'||tailPending(x)>0));return [btn(n,'orders("All Orders",'+JSON.stringify([k,n])+')','link'),b.length,k==='sales'?rs(sum(b,total)):sum(b,tailPending)]}).filter(r=>r[1]),'Add an order and assign staff to see totals.'));
@@ -295,8 +295,8 @@ const rights={contact:'View phone, address and Maps pin',sales:'Create and edit 
 function settings(){
  let h=document.createElement('div');h.innerHTML=oldSettings()
  let sections=[...h.querySelectorAll(':scope > section')].map(e=>e.outerHTML)
- let buttons=['Orders','Shop settings','Google Reviews','Staff & permissions','Backup / Restore','Payment approvals ('+pendingMoney().length+')','WhatsApp messages']
- let content=[sections.at(-1),sections.slice(0,-2).join('')+masterEdit(),box('Google Reviews','<label>Google Business Profile review link<input id="reviewURL" type="url" value="'+esc(db.reviewLink)+'" oninput="dirty=true"></label>'+btn('Save review link','saveReview()','dark')+'<p>Used for every paid order. Customers can leave an honest review. Sent status is confirmed by staff.</p>'),cloud?box('Staff access',row(btn('Load staff & activity','loadTeam()','dark')+btn('Add staff','teamForm(-1)'))+'<p>Create each login in Supabase Authentication → Users. Copy the user UUID here. A login has no staff access until enabled below.</p><div id="editor"></div><div id="roster"></div>'):box('Supabase login required','Local trial has unrestricted access on this browser. Use separate Supabase accounts for protected staff access.'),sections.at(-2),approvals(),templatesUI()]
+ let buttons=['Orders','Shop settings','Google Reviews','Staff & permissions','Backup / Restore','Payment approvals ('+pendingMoney().length+')','WhatsApp messages','Device approval']
+ let content=[sections.at(-1),sections.slice(0,-2).join('')+masterEdit(),box('Google Reviews','<label>Google Business Profile review link<input id="reviewURL" type="url" value="'+esc(db.reviewLink)+'" oninput="dirty=true"></label>'+btn('Save review link','saveReview()','dark')+'<p>Used for every paid order. Customers can leave an honest review. Sent status is confirmed by staff.</p>'),cloud?box('Staff access',row(btn('Load staff & activity','loadTeam()','dark')+btn('Add staff','teamForm(-1)')+btn('Device approval','panel=7;draw()'))+'<p>Create each login in Supabase Authentication → Users. Copy the user UUID here. A login has no staff access until enabled below.</p><div id="editor"></div><div id="roster"></div>'):box('Supabase login required','Local trial has unrestricted access on this browser. Use separate Supabase accounts for protected staff access.'),sections.at(-2),approvals(),templatesUI(),devicePanel()]
  return '<h2>Admin Control Panel</h2>'+row(buttons.map((t,i)=>btn(t,'if(goOK()){panel='+i+';dirty=false;draw()}',i===panel?'orange':'')).join(''))+'<hr>'+content[panel]
 }
 function masterEdit(){return box('Edit saved designs and book names','<details><summary>Catalogue details</summary>'+db.books.map((b,i)=>field('Book name','db.books['+i+'].title',b.title)).join('')+db.designs.map((d,i)=>'<details><summary>'+esc(desc(d)||'Design '+(i+1))+'</summary>'+grid(designKeys.filter(k=>k!=='fabricPhotos').map(k=>field(k,'db.designs['+i+'].'+k,d[k])).join(''))+'</details>').join('')+btn('Save catalogue','saveSettings()')+'</details>')+box('Saved measurement rules','<p>Changes apply to future lines. Set a new type rule from Measurements.</p>'+Object.keys(db.rules).map(k=>'<b>'+esc(k)+'</b>'+grid(['extra','end','div','step'].map(f=>field(f,'db.rules['+JSON.stringify(k)+'].'+f,db.rules[k][f],'number')).join(''))).join('')+btn('Save rules','if(Object.values(db.rules).every(r=>+r.div>0&&+r.step>0))saveSettings();else alert("Check divisor and rounding")'))}
@@ -322,13 +322,13 @@ async function saveTeam(existing){try{
  $('editor').innerHTML='';recordWrite();msg('Permissions saved');await loadTeam()
  }catch(e){if(writing)failedWrite();alert(e.message)}}
 function applyStaff(r){recordRead();staffUser=r.profile;rev=r.revision;db={...empty(),...r.data};db.orders=db.orders.map(x=>({pay:[],lines:[],history:[],sent:{},m:[],done:{},...x}));dirty=false}
-async function staffRefresh(){if(!goOK())return;try{applyStaff(checkResult(await cloud.rpc('sg_staff_read_v2')));o=null;page='Staff';draw()}catch(e){alert(e.message);login()}}
+async function staffRefresh(){if(!goOK())return;try{let epoch=deviceEpoch,r=checkResult(await cloud.rpc('sg_device_read_v5',{token:deviceToken}));if(epoch!==deviceEpoch)return;applyStaff(r);o=null;page='Staff';draw()}catch(e){alert(e.message);login()}}
 async function staffWrite(op,arg){
  if(busy)return
  if(op!=='sales'&&(dirty||draft))return alert('Save order edits first.')
  busy=true;beginWrite();$('app').inert=true
- try{let oid=o.id;applyStaff(checkResult(await cloud.rpc('sg_staff_write_v2',{expected:rev,oid,op,arg})));recordWrite();o=structuredClone(db.orders.find(x=>x.id===oid));draft=false;if(!o||!can('sales')||op==='sales'&&tab===1)tab=0;if(!o)page='Staff';draw();msg(op==='request'||op==='sales'&&+arg.initial>0?'Submitted for Admin approval':'Saved')}
- catch(e){failedWrite();alert(e.message)}finally{busy=false;$('app').inert=false}
+ try{let oid=o.id,epoch=deviceEpoch,result=checkResult(await cloud.rpc('sg_device_write_v5',{token:deviceToken,expected:rev,oid,op,arg}));if(epoch!==deviceEpoch)return;applyStaff(result);recordWrite();o=structuredClone(db.orders.find(x=>x.id===oid));draft=false;if(!o||!can('sales')||op==='sales'&&tab===1)tab=0;if(!o)page='Staff';draw();msg(op==='request'||op==='sales'&&+arg.initial>0?'Submitted for Admin approval':'Saved')}
+ catch(e){failedWrite();if(/Device access denied/i.test(e.message))deviceDenied(e.message);else alert(e.message)}finally{busy=false;$('app').inert=false}
 }
 function staffStage(i,value){if(confirm(steps[i]+' · '+value+'? This does not add a receipt.'))staffWrite('stage',{step:i,value})}
 function staffReceipt(){let amount=round(+$('sa').value);if(!(amount>0&&$('sd').value))return alert('Check receipt');if(confirm('Submit '+rs(amount)+' for admin approval?'))staffWrite('request',{date:$('sd').value,amount,kind:$('sk').value,mode:$('sm').value,note:$('ss').value})}
@@ -349,7 +349,7 @@ function staffDraw(){
  h+='<h2>'+esc(o.no+' · '+o.name)+'</h2>'+(sales?row(Object.keys(pages).map(i=>btn(tabs[i],'jump('+i+')',+i===tab?'orange':'')).join('')):'')+
  '<div class="staffCols"><section>'+pages[tab]()+workButtons()+'</section><section>'+(sales||can('billing')?'<h3>Payment overview</h3><div id="summary">'+summary()+'</div>':'')+(sales?F('Next work due','task','date')+F('Promised delivery','delivery','date')+btn('Save order','saveOrder()','orange')+(!draft&&staffUser.role==='Sales'?(locked(o)?'<small>Sales deletion locked · ₹1,000 received</small>':can('earlyDelete')?btn('Delete order','salesDelete()','warn'):''):'')+'<small>Admin manages photos, dates of past steps and numbering. Submit further payments from Workflow. Only Admin can approve.</small>':'')+reviewBox()+'</section></div>'+lists()
  }
- $('app').innerHTML='<div class="staffWrap"><span id="saveState" role="status" aria-live="polite"></span><h2>Staff · '+esc(staffUser.label)+' <small>'+esc(staffUser.role)+'</small></h2>'+h+'</div>'
+ $('app').innerHTML='<div class="staffWrap"><span id="saveState" role="status" aria-live="polite"></span><small id="deviceWarning" class="warn"></small><h2>Staff · '+esc(staffUser.label)+' <small>'+esc(staffUser.role)+'</small></h2>'+h+'</div>'
  document.querySelectorAll('.staffWrap input[oninput^="o.no="],.staffWrap input[oninput^="o.date="],.staffWrap input[oninput^="o.slip="],.staffWrap button[onclick^="storeRule"]').forEach(e=>e.disabled=true)
  if($('places'))initPlaces()
 }
@@ -491,7 +491,94 @@ document.addEventListener('click',()=>queueMicrotask(paintState))
 window.addEventListener('offline',paintState)
 window.addEventListener('online',paintState)
 setInterval(paintState,350)
+let deviceToken='',deviceRole='',deviceEpoch=0,deviceBusy=false,deviceRows=[]
+function clearDeviceSession(){deviceEpoch++;deviceToken=deviceRole='';deviceBusy=false;deviceRows=[]}
+function deviceKind(){
+ let a=navigator.userAgent
+ let os=/iPhone/.test(a)?'iPhone':/iPad/.test(a)||(/Macintosh/.test(a)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(a)?'Android':/Windows/.test(a)?'Windows PC':/Mac/.test(a)?'Mac':'Computer'
+ let b=/Edg/.test(a)?'Edge':/Firefox|FxiOS/.test(a)?'Firefox':/Chrome|CriOS/.test(a)?'Chrome':/Safari/.test(a)?'Safari':'Browser'
+ return os+' · '+b
+}
+function browserCredential(url,user){
+ let key='sg-device-v5|'+url+'|'+user,v=localStorage.getItem(key)
+ if(!/^[0-9a-f]{64}$/.test(v||'')){
+  v=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('')
+  localStorage.setItem(key,v)
+  if(localStorage.getItem(key)!==v)throw Error('Allow browser storage for device approval.')
+ }
+ return v
+}
+const pairCode=id=>String(id).replace(/-/g,'').slice(0,12).toUpperCase().match(/.{1,4}/g)?.join('-')||''
+function deviceDenied(text){
+ const c=cloud
+ login()
+ if(c){c.auth.stopAutoRefresh();c.auth.signOut({scope:'local'}).catch(()=>{})}
+ alert(text)
+}
+function pendingScreen(d){
+ page='DevicePending'
+ $('app').innerHTML='<section class="login"><h2>Device '+esc(d.state.toLowerCase())+'</h2><p>'+esc(d.staff)+' · '+esc(logins[deviceRole])+'</p><p>'+esc(d.label)+'</p><small>Match this request code with Admin</small><h2>'+esc(pairCode(d.id))+'</h2><p>'+(d.state==='Pending'?'Waiting for Admin approval. This screen checks automatically.':'Access blocked. Contact Admin.')+'</p>'+btn('Check approval','checkDevice(false,true)','dark')+btn('Sign out','logout()')+'<small id="deviceWait"></small></section>'
+}
+async function checkDevice(register=false,manual=false){
+ if(!deviceToken||!cloud||deviceBusy)return
+ const epoch=deviceEpoch,c=cloud
+ deviceBusy=true
+ try{
+  let d=checkResult(await c.rpc('sg_device_status_v5',{token:deviceToken,selected_role:deviceRole,device_name:deviceKind(),register_device:register}))
+  if(epoch!==deviceEpoch)return
+  if(!['Approved','Pending','Rejected'].includes(d?.state))return deviceDenied(d?.state==='Removed'?'Device removed. Sign in again to request approval.':'Use the assigned role. Ask Admin to check staff access.')
+  if(d.state!=='Approved'){
+   if(staffUser)return deviceDenied('Device approval withdrawn. Contact Admin.')
+   pendingScreen(d);return
+  }
+  if(!staffUser){
+   let r=checkResult(await c.rpc('sg_device_read_v5',{token:deviceToken}))
+   if(epoch!==deviceEpoch)return
+   applyStaff(r);page='Staff';o=null;draw()
+  }
+  if($('deviceWarning'))$('deviceWarning').textContent=''
+ }catch(e){
+  if(epoch!==deviceEpoch)return
+  if(register)throw Error('Check Curtain device-approval.sql setup and login. '+e.message)
+  if(/Device access denied|JWT expired|Invalid JWT|Access disabled/i.test(e.message))return deviceDenied('Access unavailable. Sign in again.')
+  let el=$('deviceWait')||$('deviceWarning')
+  if(el)el.textContent='Approval check failed. Check your connection.'
+  if(manual)alert(e.message)
+ }finally{if(epoch===deviceEpoch)deviceBusy=false}
+}
+function devicePanel(){
+ if(!cloud)return box('Staff device approval','Sign in as Supabase Admin to manage staff devices. Local trial has no device protection.')
+ return box('Staff setup & device approval',row('<label>Staff login<select id="inviteRole">'+Object.keys(logins).filter(k=>k!=='Admin').map(k=>'<option value="'+k+'">'+esc(logins[k])+'</option>').join('')+'</select></label>'+btn('Copy staff setup link','shareSetup(false)')+btn('Send via WhatsApp','shareSetup(true)','dark')+btn('Refresh list','listDevices()'))+'<p>Enable the staff account in Staff & permissions first. Share the Curtain project URL and publishable key separately for first setup. Never share an Admin password or secret key.</p><small>Verify the staff name and request code on their screen before approving. Reject blocks access. Remove forgets approval and requires a new request.</small><div id="deviceList" aria-live="polite">Loading devices…</div>')
+}
+async function shareSetup(send){
+ let role=$('inviteRole').value,u=new URL(location.href)
+ if(u.protocol!=='https:')return alert('Open the published HTTPS app to share a setup link.')
+ u.search='';u.hash='staff='+role
+ if(send)return wa('','Shree Gayatri Handloom House · '+logins[role]+' login\n'+u.href+'\nApne account se login karein aur request code Admin ko dikhayein. Password ya OTP share na karein.')
+ try{await navigator.clipboard.writeText(u.href);msg('Staff link copied')}catch{prompt('Copy staff link',u.href)}
+}
+async function listDevices(){
+ const el=$('deviceList'),c=cloud
+ if(!el||!c||staffUser)return
+ try{
+  let rows=checkResult(await c.rpc('sg_device_list_v5'))
+  if(el!==$('deviceList')||c!==cloud)return
+  deviceRows=rows
+  el.innerHTML='<h3>'+rows.filter(d=>d.state==='Pending').length+' pending</h3>'+table(['Staff / role','Browser / request code','Requested · IST','Status','Actions'],rows.map(d=>[esc(d.staff)+'<small>'+esc(logins[d.role]||d.role)+'</small>',esc(d.label)+'<small>'+esc(pairCode(d.id))+'</small>',esc(when(d.requested)),esc(d.state)+(d.decided?'<small>'+esc(when(d.decided))+'</small>':''),row(['Approved','Rejected','Remove'].filter(v=>v!==d.state).map(v=>btn(({Approved:'Approve',Rejected:'Reject',Remove:'Remove'})[v],'decideDevice('+JSON.stringify(d.id)+','+JSON.stringify(d.state)+','+JSON.stringify(v)+')',v==='Approved'?'dark':v==='Remove'?'warn':'')).join(''))]),'No devices yet. A request appears after an enabled staff member signs in.')
+ }catch(e){el.innerHTML='<p class="warn">Check device-approval.sql setup. '+esc(e.message)+'</p>'}
+}
+async function decideDevice(id,old,decision){
+ const d=deviceRows.find(r=>r.id===id&&r.state===old)
+ if(!d)return listDevices()
+ let action=decision==='Approved'?'Approve only if the code matches their screen':decision==='Rejected'?'Block this browser':'Remove approval and require a new request'
+ if(!confirm(action+'?\n'+d.staff+' · '+d.label+'\n'+pairCode(id)))return
+ try{checkResult(await cloud.rpc('sg_device_decide_v5',{device_id:id,previous_state:old,decision}));msg('Device decision saved');await listDevices()}catch(e){alert(e.message);await listDevices()}
+}
+setInterval(()=>{if(deviceToken)checkDevice();if($('deviceList'))listDevices()},20000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&deviceToken)checkDevice()})
+
 login();
+if(/^#staff=(Sales|Cutting|Tailor|Fitter)$/.test(location.hash))curtainLogin(location.hash.slice(7));
 </script>
 <script id="departmentRouter">
 (function(){

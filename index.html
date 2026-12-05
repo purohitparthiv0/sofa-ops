@@ -107,9 +107,9 @@ async function cloudFile(id,b){let store=cloud.storage.from(bucket);if(b){checkR
 function login(){clearDeviceSession();lastRead=lastWrite=saveProblem="";readProblem=writing=formEdited=false;staffUser=null;team=[];panel=0;page='Login';db=empty();rev='';o=null;dirty=false;cloud=null;sessionStorage.removeItem('sg-curtain-auth-v1');$('print').textContent='';$('app').innerHTML='<section class="login"><h2>Shree Gayatri Handloom House</h2><small>Workshop · Department login</small><hr><a class="btn dark" href="?dept=sofa">Sofa Cover Login</a>'+btn('Curtain Login','curtainLogin()','orange')+'<small>Use the department switch on either login screen.</small></section>'}
 function loginForm(){let cfg=JSON.parse(localStorage.getItem(cfgKey)||'{}');$('app').innerHTML='<section class="login" style="margin-top:4vh"><h2>Curtain Department</h2><small>Supabase account</small><form onsubmit="event.preventDefault();connect()"><details '+(cfg.url?'':'open')+'><summary>Project settings</summary><label>Supabase project URL<input id="project" type="url" value="'+esc(cfg.url)+'"></label><label>Publishable key (sb_publishable_…)<input id="pub" autocomplete="off" value="'+esc(cfg.pub)+'"></label><small>Run curtain-access.sql once. Never enter a secret or service role key.</small></details><input type="hidden" id="access"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="pass" type="password" autocomplete="current-password" required></label><button class="dark">Sign in to Curtain</button></form><hr>'+btn('Open local trial','enter()','orange')+'<small>Unrestricted local trial. Records stay in this browser. They are separate from Supabase and the private online pilot.</small>'+btn('Back to departments','login()')+'</section>'}
 async function connect(){let url=$('project').value.trim().replace(/\/$/,''),pub=$('pub').value.trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!/^sb_publishable_[\w-]+$/.test(pub))return alert('Set the project URL and publishable key first. For immediate testing use Open local trial.');$('app').inert=true;try{if(!window.supabase)await new Promise((ok,no)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>no(Error('Cannot load Supabase. Check internet.'));document.head.append(s)});cloud=window.supabase.createClient(url,pub,{auth:{persistSession:false,detectSessionInUrl:false,autoRefreshToken:true,storageKey:'sg-curtain-auth-v1'}});let signed=checkResult(await cloud.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value}));if($('access').value!=='Admin'){clearDeviceSession();deviceRole=$('access').value;deviceToken=browserCredential(url,signed.user.id);localStorage.setItem(cfgKey,JSON.stringify({url,pub}));await checkDevice(true);return}let [d,v]=await cloudRead();localStorage.setItem(cfgKey,JSON.stringify({url,pub}));db=d||empty();rev=v;recordRead();page='Dashboard';draw()}catch(e){clearDeviceSession();cloud?.auth.stopAutoRefresh();cloud=null;alert(e.message)}finally{$('app').inert=false}}
-async function logout(){if(!goOK())return;if(cloud){await cloud.auth.signOut({scope:'local'});cloud.auth.stopAutoRefresh()}login()}
+async function logout(){if(!goOK())return;if(cloud?.pin){let c=cloud,role=deviceRole;login();pinScreen(role);await c.auth.signOut();return}if(cloud){await cloud.auth.signOut({scope:'local'});cloud.auth.stopAutoRefresh()}login()}
 function draw(){formEdited=false;if(staffUser)return staffDraw();if(page==='Edit'&&tab===2)sync();if(page==='Login')return login();$('app').innerHTML=shell(db.orders);
-$('body').innerHTML=page==='Dashboard'?dash():page==='Orders'?queue():page==='Edit'?detail():page==='Design library'?library():settings();if(page==='Edit'){let el=document.querySelector('.tabs .orange');if(el)el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-el.parentElement.offsetLeft-40)}if(page==='Orders')showRows();if($('deviceList'))listDevices();if($('places'))initPlaces();document.querySelectorAll('[data-file]').forEach(preview)}
+$('body').innerHTML=page==='Dashboard'?dash():page==='Orders'?queue():page==='Edit'?detail():page==='Design library'?library():settings();if(page==='Edit'){let el=document.querySelector('.tabs .orange');if(el)el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-el.parentElement.offsetLeft-40)}if(page==='Orders')showRows();if($('deviceList'))listDevices();if($('roster')&&cloud)loadTeam();if($('places'))initPlaces();document.querySelectorAll('[data-file]').forEach(preview)}
 function orderTable(a){return table(['Order no.','Customer & mobile','Work','Delivery','Next work','Total','Balance','Review','Actions'],a.map(x=>[btn(x.no,'edit('+JSON.stringify(x.id)+')','link')+'<small>'+date(x.date)+'</small>',esc(x.name)+'<small>'+esc(x.phone+' · '+x.sales)+'</small>',esc(x.need||uniq(x.m.map(m=>m.type)).join(', ')),date(x.delivery)+(late(x)?'<small class="warn">Overdue</small>':''),esc(stage(x)),x.lines.length?rs(total(x)):'Draft',x.lines.length?rs(due(x)):'—',esc(statusText(x)),btn('Open','edit('+JSON.stringify(x.id)+')')]),'No matching orders. Use + New Order / Estimate to begin.')}
 const tailPending=x=>x.returned||x.done[12]||x.done[9]==='Skip'?0:sum(x.m.filter(sew),m=>m.n);
 function dash(){let a=db.orders,p=a.flatMap(x=>x.pay).filter(p=>p.date.startsWith(day().slice(0,7))),stat=(t,v,f)=>'<button onclick="'+esc(f)+'">'+tile(t==='Active orders'?'layers':t==='Upcoming deliveries'?'truck':t.startsWith('Today')?'list':t.startsWith('Balance')?'money':t.startsWith('Advance')?'wallet':'book')+'<span><small>'+t+'</small><b>'+v+'</b></span></button>',groups=(k,title)=>box(title,table([k==='sales'?'Salesman':'Tailor','Orders',k==='sales'?'Value':'Pending panna'],uniq(a.map(x=>x[k]||'Unassigned')).map(n=>{let b=a.filter(x=>(x[k]||'Unassigned')===n&&(k==='sales'||tailPending(x)>0));return [btn(n,'orders("All Orders",'+JSON.stringify([k,n])+')','link'),b.length,k==='sales'?rs(sum(b,total)):sum(b,tailPending)]}).filter(r=>r[1]),'Add an order and assign staff to see totals.'));
@@ -296,7 +296,7 @@ function settings(){
  let h=document.createElement('div');h.innerHTML=oldSettings()
  let sections=[...h.querySelectorAll(':scope > section')].map(e=>e.outerHTML)
  let buttons=['Orders','Shop settings','Google Reviews','Staff & permissions','Backup / Restore','Payment approvals ('+pendingMoney().length+')','WhatsApp messages','Device approval']
- let content=[sections.at(-1),sections.slice(0,-2).join('')+masterEdit(),box('Google Reviews','<label>Google Business Profile review link<input id="reviewURL" type="url" value="'+esc(db.reviewLink)+'" oninput="dirty=true"></label>'+btn('Save review link','saveReview()','dark')+'<p>Used for every paid order. Customers can leave an honest review. Sent status is confirmed by staff.</p>'),cloud?box('Staff access',row(btn('Load staff & activity','loadTeam()','dark')+btn('Add staff','teamForm(-1)')+btn('Device approval','panel=7;draw()'))+'<p>Create each login in Supabase Authentication → Users. Copy the user UUID here. A login has no staff access until enabled below.</p><div id="editor"></div><div id="roster"></div>'):box('Supabase login required','Local trial has unrestricted access on this browser. Use separate Supabase accounts for protected staff access.'),sections.at(-2),approvals(),templatesUI(),devicePanel()]
+ let content=[sections.at(-1),sections.slice(0,-2).join('')+masterEdit(),box('Google Reviews','<label>Google Business Profile review link<input id="reviewURL" type="url" value="'+esc(db.reviewLink)+'" oninput="dirty=true"></label>'+btn('Save review link','saveReview()','dark')+'<p>Used for every paid order. Customers can leave an honest review. Sent status is confirmed by staff.</p>'),cloud?box('Staff access',row(btn('Load staff & activity','loadTeam()','dark')+btn('Add staff','teamForm(-1)')+btn('Device approval','panel=7;draw()'))+'<p>Create each login in Supabase Authentication → Users. Copy the user UUID here once. Enable the account, then use Set / Change PIN to create a personal setup link. Staff can use their PIN after device approval.</p><div id="editor"></div><div id="roster"></div>'):box('Supabase login required','Local trial has unrestricted access on this browser. Use separate Supabase accounts for protected staff access.'),sections.at(-2),approvals(),templatesUI(),devicePanel()]
  return '<h2>Admin Control Panel</h2>'+row(buttons.map((t,i)=>btn(t,'if(goOK()){panel='+i+';dirty=false;draw()}',i===panel?'orange':'')).join(''))+'<hr>'+content[panel]
 }
 function masterEdit(){return box('Edit saved designs and book names','<details><summary>Catalogue details</summary>'+db.books.map((b,i)=>field('Book name','db.books['+i+'].title',b.title)).join('')+db.designs.map((d,i)=>'<details><summary>'+esc(desc(d)||'Design '+(i+1))+'</summary>'+grid(designKeys.filter(k=>k!=='fabricPhotos').map(k=>field(k,'db.designs['+i+'].'+k,d[k])).join(''))+'</details>').join('')+btn('Save catalogue','saveSettings()')+'</details>')+box('Saved measurement rules','<p>Changes apply to future lines. Set a new type rule from Measurements.</p>'+Object.keys(db.rules).map(k=>'<b>'+esc(k)+'</b>'+grid(['extra','end','div','step'].map(f=>field(f,'db.rules['+JSON.stringify(k)+'].'+f,db.rules[k][f],'number')).join(''))).join('')+btn('Save rules','if(Object.values(db.rules).every(r=>+r.div>0&&+r.step>0))saveSettings();else alert("Check divisor and rounding")'))}
@@ -304,7 +304,7 @@ function corrections(){return '<details><summary>Edit completed dates and receip
 async function loadTeam(){try{
  let a=checkResult(await cloud.from('sg_team_v2').select('*').order('label')),log=checkResult(await cloud.from('sg_events_v2').select('*').order('at_time',{ascending:false}).limit(100))
  if(!$('roster'))return;team=a
- $('roster').innerHTML=table(['Staff','Role','Access','Orders',''],a.map((t,i)=>[esc(t.label),esc(t.role),t.active?'Enabled':'Disabled',t.all_orders?'All':t.assigned.length,btn('Edit permissions','teamForm('+i+')')]))+'<h3>Recent staff changes</h3>'+table(['Time · IST','Staff','Order','Action'],log.map(z=>[when(z.at_time),esc(z.staff),esc(z.order_no),esc(z.action)]))
+ $('roster').innerHTML=table(['Staff','Role','Access','Orders',''],a.map((t,i)=>[esc(t.label),esc(t.role),t.active?'Enabled':'Disabled',t.all_orders?'All':t.assigned.length,row(btn('Set / Change PIN','pinAdmin('+i+')','dark')+btn('Edit permissions','teamForm('+i+')'))]))+'<h3>Recent staff changes</h3>'+table(['Time · IST','Staff','Order','Action'],log.map(z=>[when(z.at_time),esc(z.staff),esc(z.order_no),esc(z.action)]))
  }catch(e){alert('Check curtain-access.sql setup. '+e.message)}}
 const tick=(k,v,t,b)=>'<label style="display:flex;align-items:center;gap:8px;margin:9px 0"><input style="width:17px;height:17px;flex:none" type="checkbox" name="'+k+'" value="'+esc(v)+'" '+(b?'checked':'')+'>'+esc(t)+'</label>'
 function teamForm(i){
@@ -373,7 +373,8 @@ function sofaLink(role,separate=false){
  const href='?dept=sofa'+(role==='Sales'?'&amp;switchRole=sales':'')
  return '<a class="btn deptJump" href="'+href+'" '+(separate?'target="_blank" rel="noopener" title="Open Sofa Cover in another tab"':'')+'>'+(separate?'Sofa Cover ↗':'Switch to Sofa Cover →')+'</a>'
 }
-function curtainLogin(role){
+function curtainLogin(role,emailOnly=false){
+ if(pinRoles.includes(role)&&!emailOnly)return pinScreen(role)
  if(!role){$('app').innerHTML='<section class="login"><h2>Curtain Department</h2>'+Object.entries(logins).map(([k,v])=>btn(v+' Login','curtainLogin('+JSON.stringify(k)+')',k==='Admin'?'dark':'')).join('')+'<hr>'+sofaLink() +btn('Back to departments','login()')+'</section>';return}
  loginForm()
  $('access').outerHTML='<input type="hidden" id="access" value="'+esc(role)+'">'
@@ -552,13 +553,13 @@ async function checkDevice(register=false,manual=false){
 }
 function devicePanel(){
  if(!cloud)return box('Staff device approval','Sign in as Supabase Admin to manage staff devices. Local trial has no device protection.')
- return box('Staff setup & device approval',row('<label>Staff login<select id="inviteRole">'+Object.keys(logins).filter(k=>k!=='Admin').map(k=>'<option value="'+k+'">'+esc(logins[k])+'</option>').join('')+'</select></label>'+btn('Copy staff setup link','shareSetup(false)')+btn('Send via WhatsApp','shareSetup(true)','dark')+btn('Refresh list','listDevices()'))+'<p>Enable the staff account in Staff & permissions first. Share the Curtain project URL and publishable key separately for first setup. Never share an Admin password or secret key.</p><small>Verify the staff name and request code on their screen before approving. Reject blocks access. Remove forgets approval and requires a new request.</small><div id="deviceList" aria-live="polite">Loading devices…</div>')
+ return box('Staff setup & device approval',row('<label>Staff login<select id="inviteRole">'+Object.keys(logins).filter(k=>k!=='Admin').map(k=>'<option value="'+k+'">'+esc(logins[k])+'</option>').join('')+'</select></label>'+btn('Copy staff setup link','shareSetup(false)')+btn('Send via WhatsApp','shareSetup(true)','dark')+btn('Refresh list','listDevices()'))+'<p>Enable the staff account in Staff & permissions first. For PIN login use Staff & permissions → Set / Change PIN → Create setup link. The generic links above open the role screen for an already configured browser. Never share an Admin password or secret key.</p><small>Verify the staff name and request code on their screen before approving. Reject blocks access. Remove forgets approval and requires a new request.</small><div id="deviceList" aria-live="polite">Loading devices…</div>')
 }
 async function shareSetup(send){
  let role=$('inviteRole').value,u=new URL(location.href)
  if(u.protocol!=='https:')return alert('Open the published HTTPS app to share a setup link.')
  u.search='';u.hash='staff='+role
- if(send)return wa('','Shree Gayatri Handloom House · '+logins[role]+' login\n'+u.href+'\nApne account se login karein aur request code Admin ko dikhayein. Password ya OTP share na karein.')
+ if(send)return wa('','Shree Gayatri Handloom House · '+logins[role]+' login\n'+u.href+'\nApne registered browser mein login karein. First setup ke liye Admin se personal link lein. PIN share na karein.')
  try{await navigator.clipboard.writeText(u.href);msg('Staff link copied')}catch{prompt('Copy staff link',u.href)}
 }
 async function listDevices(){
@@ -581,8 +582,100 @@ async function decideDevice(id,old,decision){
 setInterval(()=>{if(deviceToken)checkDevice();if($('deviceList'))listDevices()},20000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&deviceToken)checkDevice()})
 
+const pinKey='sg-pin-devices-v6',pinRoles=['Sales','Cutting','Tailor','Fitter']
+function linked(){try{return JSON.parse(localStorage.getItem(pinKey)||'[]')}catch{return []}}
+function validProject(c){return /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.url)&&/^sb_publishable_[\w-]+$/.test(c.pub)}
+async function pinRPC(c,name,args){
+ if(!validProject(c))throw Error('Invalid Curtain project')
+ const r=await fetch(c.url+'/rest/v1/rpc/sg_pin_'+name+'_v6',{method:'POST',headers:{apikey:c.pub,'Content-Type':'application/json'},body:JSON.stringify(args),cache:'no-store',credentials:'omit',redirect:'error'})
+ let data=await r.json()
+ if(!r.ok)throw Error(data.message||'Connection failed')
+ return data
+}
+function pinAdmin(i){
+ let t=team[i];if(!t||staffUser)return
+ $('editor').innerHTML=box('Staff PIN · '+t.label+' · '+(logins[t.role]||t.role),
+ '<p>Set a different PIN for each employee. Changing it signs out active PIN sessions and cancels unused setup links. Approved devices stay approved.</p>'+
+ grid('<label>New 4-digit PIN<input type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" id="newPin"></label><label>Confirm PIN<input type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" id="againPin"></label>')+
+ row(btn('Save / Change PIN','pinManage('+i+',"set")','dark')+btn('Disable PIN','pinManage('+i+',"disable")','warn'))+
+ '<hr><h3>First setup on a new device</h3><small>Set the PIN first. Send the link privately. Each new link replaces the previous unused link and expires in 15 minutes. Share the PIN separately.</small>'+
+ row(btn('Create setup link','pinManage('+i+',"invite")')+btn('Close',"$('editor').innerHTML=''"))+'<div id="pinResult"></div>')
+ $('editor').scrollIntoView({block:'nearest'})
+}
+async function pinManage(i,action){
+ let t=team[i],p=$('newPin'),q=$('againPin'),out=$('pinResult')
+ if(!t||!out||staffUser)return
+ if(action==='set'&&(!/^\d{4}$/.test(p.value)||q.value!==p.value))return alert('Enter the same four digits twice.')
+ if(action==='disable'&&!confirm('Disable PIN login for '+t.label+'? To block all access, disable the staff account.'))return
+ if(action==='invite'&&location.protocol!=='https:')return alert('Use the published HTTPS app.')
+ try{
+  let cfg=JSON.parse(localStorage.getItem(cfgKey)||'{}')
+  if(action==='invite'&&!validProject(cfg))throw Error('Sign in as Admin again.')
+  let res=checkResult(await cloud.rpc('sg_pin_admin_v6',{person:t.uid,action_name:action,new_pin:action==='set'?p.value:null}))
+  p.value=q.value=''
+  if(action!=='invite'){out.textContent=action==='set'?'PIN saved. Use the new PIN on approved devices.':'PIN login disabled.';return}
+  let u=new URL(location.href);u.search='';u.hash=new URLSearchParams({pair:res.code,url:cfg.url,pub:cfg.pub}).toString()
+  out.innerHTML='<label>Private setup link · one use<input readonly id="personalLink"></label>'+row(btn('Copy link','copyPersonal()')+btn('Send via WhatsApp','sendPersonal()'))
+  $('personalLink').value=u.href
+ }catch(e){alert('Check staff-pin.sql setup. '+e.message)}
+}
+async function copyPersonal(){let s=$('personalLink');try{await navigator.clipboard.writeText(s.value);msg('Copied')}catch{s.select();prompt('Copy setup link',s.value)}}
+function sendPersonal(){wa('','Shree Gayatri Handloom House · Curtain staff setup\n'+$('personalLink').value+'\n15 minute ke andar apne regular browser mein link kholein. Request code Admin ko dikhayein. PIN share na karein.')}
+function startPair(){
+ let h=new URLSearchParams(location.hash.slice(1)),c={url:h.get('url'),pub:h.get('pub')},invitation=h.get('pair')
+ history.replaceState(null,'',location.pathname)
+ if(!validProject(c)||! /^[0-9a-f]{64}$/.test(invitation))return alert('Invalid setup link.')
+ $('app').innerHTML='<section class="login"><h2>Curtain staff setup</h2><p>Only continue if your Admin sent this link. Check the project address with Admin.</p><small style="overflow-wrap:anywhere">'+esc(c.url)+'</small><button id="linkBrowser" class="dark">Request device approval</button>'+btn('Cancel','login()')+'</section>'
+ $('linkBrowser').onclick=async function(){
+  this.disabled=true
+  try{
+   const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('')
+   const d=await pinRPC(c,'pair',{invitation,token,device_name:deviceKind()})
+   let v={...c,token,id:d.id,staff:d.staff,role:d.role}
+   localStorage.setItem(pinKey,JSON.stringify([v,...linked().filter(z=>z.id!==d.id)]))
+   pairWait(v,d.state)
+  }catch(e){this.disabled=false;alert(e.message)}
+ }
+}
+function pairWait(v,state){
+ $('app').innerHTML='<section class="login"><h2>'+esc(v.staff)+' · '+esc(state)+'</h2><p>Show this request code to Admin</p><h2>'+esc(pairCode(v.id))+'</h2><small>After approval, select PIN login.</small>'+btn('PIN login','pinScreen('+JSON.stringify(v.role)+','+JSON.stringify(v.id)+')','dark')+btn('Back to departments','login()')+'</section>'
+}
+function pinScreen(role,selected){
+ const list=linked().filter(z=>z.role===role)
+ $('app').innerHTML='<section class="login"><h2>Shree Gayatri Handloom House</h2><small>Curtain Dept — Staff Sign In</small><hr><form onsubmit="event.preventDefault();pinSign()"><label>Department Role<select id="pinRole" onchange="pinScreen(this.value)">'+pinRoles.map(k=>'<option value="'+k+'" '+(k===role?'selected':'')+'>'+esc(logins[k])+'</option>').join('')+'</select></label>'+
+ (list.length?'<label '+(list.length===1?'style="display:none"':'')+'>Staff<select id="pinPerson">'+list.map(z=>'<option value="'+esc(z.id)+'" '+(z.id===selected?'selected':'')+'>'+esc(z.staff)+'</option>').join('')+'</select></label><label>4-digit PIN<input style="text-align:center;letter-spacing:8px;font-size:20px" type="password" id="staffPin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label><button class="dark">Sign In</button>':'<p>First use on this browser? Open your personal setup link from Admin → Staff & permissions → Set / Change PIN.</p>')+'</form><hr>'+sofaLink(role)+btn('Email login','curtainLogin('+JSON.stringify(role)+',true)')+btn('Change role','curtainLogin()')+'</section>'
+}
+function pinClient(v,ticket){
+ const call=(operation,args={})=>pinRPC(v,'call',{ticket,token:v.token,operation,...args})
+ return {pin:true,auth:{stopAutoRefresh(){},signOut:()=>call('logout').catch(()=>{})},async rpc(name,args={}){
+  try{
+   let {token,...rest}=args
+   if(name==='sg_device_status_v5')return {data:await call('status')}
+   if(name==='sg_device_read_v5')return {data:await call('read')}
+   if(name==='sg_device_write_v5')return {data:await call('write',rest)}
+   throw Error('Access denied')
+  }catch(error){return {error}}
+ }}
+}
+async function pinSign(){
+ let v=linked().find(z=>z.id===$('pinPerson').value&&z.role===$('pinRole').value),p=$('staffPin').value
+ if(!v||!/^\d{4}$/.test(p))return alert('Enter four digits.')
+ $('staffPin').value='';$('app').inert=true
+ try{
+  let r=await pinRPC(v,'login',{device_id:v.id,token:v.token,selected_role:v.role,passcode:p})
+  if(['Pending','Rejected'].includes(r.state))return pairWait(v,r.state)
+  if(!r.session){
+   if(r.state==='Removed'){localStorage.setItem(pinKey,JSON.stringify(linked().filter(z=>z.id!==v.id)));pinScreen(v.role);return alert('Device removed or role changed. Ask Admin for a new setup link.')}
+   return alert(r.state||'Sign in failed')
+  }
+  clearDeviceSession();deviceToken=v.token;deviceRole=v.role;cloud=pinClient(v,r.session)
+  applyStaff(checkResult(await cloud.rpc('sg_device_read_v5')));page='Staff';o=null;draw()
+ }catch(e){clearDeviceSession();cloud=null;alert(e.message)}finally{$('app').inert=false}
+}
+
 login();
-if(/^#staff=(Sales|Cutting|Tailor|Fitter)$/.test(location.hash))curtainLogin(location.hash.slice(7));
+if(/^#pair=/.test(location.hash))startPair();
+else if(/^#staff=(Sales|Cutting|Tailor|Fitter)$/.test(location.hash))curtainLogin(location.hash.slice(7));
 else if(new URLSearchParams(location.search).get('dept')==='curtain')curtainLogin();
 </script>
 <script id="departmentRouter">

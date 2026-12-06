@@ -104,10 +104,11 @@ function checkResult(r){if(r.error)throw new Error(r.error.message);return r.dat
 async function cloudRead(){const x=checkResult(await cloud.from(stateTable).select('payload,revision').eq('id',1).maybeSingle());if(!x)throw Error('No Curtain access. Check the owner UUID and setup SQL.');return [x.payload,x.revision]}
 async function cloudWrite(d){let v=uid(),x=checkResult(await cloud.from(stateTable).update({payload:d,revision:v,updated_at:new Date().toISOString()}).eq('id',1).eq('revision',rev).select('revision').maybeSingle());if(!x)throw Error('Newer changes exist or access changed. Export your draft and reopen before merging.');return x.revision}
 async function cloudFile(id,b){let store=cloud.storage.from(bucket);if(b){checkResult(await store.upload(id,b,{contentType:b.type,upsert:false}));return id}return checkResult(await store.download(id))}
-function login(){clearDeviceSession();lastRead=lastWrite=saveProblem="";readProblem=writing=formEdited=false;staffUser=null;team=[];panel=0;page='Login';db=empty();rev='';o=null;dirty=false;cloud=null;sessionStorage.removeItem('sg-curtain-auth-v1');$('print').textContent='';$('app').innerHTML='<section class="login"><h2>Shree Gayatri Handloom House</h2><small>Workshop · Department login</small><hr><a class="btn dark" href="?dept=sofa">Sofa Cover Login</a>'+btn('Curtain Login','curtainLogin()','orange')+'<small>Use the department switch on either login screen.</small></section>'}
+function login(){clearDeviceSession();lastRead=lastWrite=saveProblem="";readProblem=writing=formEdited=false;staffUser=null;team=[];panel=0;page='Login';db=empty();rev='';o=null;dirty=false;cloud=null;sessionStorage.removeItem('sg-curtain-auth-v1');$('print').textContent='';$('app').innerHTML='<section class="login"><h2>Shree Gayatri Handloom House</h2><small>Workshop · Department login</small><hr><a class="btn dark" href="?dept=sofa">Sofa Cover Login</a>'+btn('Curtain Login','curtainLogin()','orange')+(savedAdmin()?btn('Unlock Curtain Admin','unlockAdmin()'):'')+'<small>Use the department switch on either login screen.</small></section>'}
 function loginForm(){let cfg=JSON.parse(localStorage.getItem(cfgKey)||'{}');$('app').innerHTML='<section class="login" style="margin-top:4vh"><h2>Curtain Department</h2><small>Supabase account</small><form onsubmit="event.preventDefault();connect()"><details '+(cfg.url?'':'open')+'><summary>Project settings</summary><label>Supabase project URL<input id="project" type="url" value="'+esc(cfg.url)+'"></label><label>Publishable key (sb_publishable_…)<input id="pub" autocomplete="off" value="'+esc(cfg.pub)+'"></label><small>Run curtain-access.sql once. Never enter a secret or service role key.</small></details><input type="hidden" id="access"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="pass" type="password" autocomplete="current-password" required></label><button class="dark">Sign in to Curtain</button></form><hr>'+btn('Open local trial','enter()','orange')+'<small>Unrestricted local trial. Records stay in this browser. They are separate from Supabase and the private online pilot.</small>'+btn('Back to departments','login()')+'</section>'}
-async function connect(){let url=$('project').value.trim().replace(/\/$/,''),pub=$('pub').value.trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!/^sb_publishable_[\w-]+$/.test(pub))return alert('Set the project URL and publishable key first. For immediate testing use Open local trial.');$('app').inert=true;try{if(!window.supabase)await new Promise((ok,no)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>no(Error('Cannot load Supabase. Check internet.'));document.head.append(s)});cloud=window.supabase.createClient(url,pub,{auth:{persistSession:false,detectSessionInUrl:false,autoRefreshToken:true,storageKey:'sg-curtain-auth-v1'}});let signed=checkResult(await cloud.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value}));if($('access').value!=='Admin'){clearDeviceSession();deviceRole=$('access').value;deviceToken=browserCredential(url,signed.user.id);localStorage.setItem(cfgKey,JSON.stringify({url,pub}));await checkDevice(true);return}let [d,v]=await cloudRead();localStorage.setItem(cfgKey,JSON.stringify({url,pub}));db=d||empty();rev=v;recordRead();page='Dashboard';draw()}catch(e){clearDeviceSession();cloud?.auth.stopAutoRefresh();cloud=null;alert(e.message)}finally{$('app').inert=false}}
-async function logout(){if(!goOK())return;if(cloud?.pin){let c=cloud,role=deviceRole;login();pinScreen(role);await c.auth.signOut();return}if(cloud){await cloud.auth.signOut({scope:'local'});cloud.auth.stopAutoRefresh()}login()}
+async function connect(){let url=$('project').value.trim().replace(/\/$/,''),pub=$('pub').value.trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!/^sb_publishable_[\w-]+$/.test(pub))return alert('Set the project URL and publishable key first. For immediate testing use Open local trial.');$('app').inert=true;try{cloud=await curtainClient(url,pub);let signed=checkResult(await cloud.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value}));if($('access').value!=='Admin'){clearDeviceSession();deviceRole=$('access').value;deviceToken=browserCredential(url,signed.user.id);localStorage.setItem(cfgKey,JSON.stringify({url,pub}));await checkDevice(true);return}let [d,v]=await cloudRead();localStorage.setItem(cfgKey,JSON.stringify({url,pub}));db=d||empty();rev=v;recordRead();$('pass').value='';
+ if($('rememberAdmin')?.checked){enrollAdmin={email:signed.user.email,meta:{url,pub,owner:signed.user.id,salt:pack64(randBytes(32)),until:Date.now()+30*86400000}};setupUnlock()}else adminHome()}catch(e){clearDeviceSession();cloud?.auth.stopAutoRefresh();cloud=null;alert(e.message)}finally{$('app').inert=false}}
+async function logout(){if(!goOK())return;if(vaultLive||cloud&&!cloud.pin&&!staffUser&&!deviceToken&&savedAdmin())return leaveAdmin(false);if(cloud?.pin){let c=cloud,role=deviceRole;login();pinScreen(role);await c.auth.signOut();return}if(cloud){await cloud.auth.signOut({scope:'local'});cloud.auth.stopAutoRefresh()}login()}
 function draw(){formEdited=false;if(staffUser)return staffDraw();if(page==='Edit'&&tab===2)sync();if(page==='Login')return login();$('app').innerHTML=shell(db.orders);
 $('body').innerHTML=page==='Dashboard'?dash():page==='Orders'?queue():page==='Edit'?detail():page==='Design library'?library():settings();if(page==='Edit'){let el=document.querySelector('.tabs .orange');if(el)el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-el.parentElement.offsetLeft-40)}if(page==='Orders')showRows();if($('deviceList'))listDevices();if($('roster')&&cloud)loadTeam();if($('places'))initPlaces();document.querySelectorAll('[data-file]').forEach(preview)}
 function orderTable(a){return table(['Order no.','Customer & mobile','Work','Delivery','Next work','Total','Balance','Review','Actions'],a.map(x=>[btn(x.no,'edit('+JSON.stringify(x.id)+')','link')+'<small>'+date(x.date)+'</small>',esc(x.name)+'<small>'+esc(x.phone+' · '+x.sales)+'</small>',esc(x.need||uniq(x.m.map(m=>m.type)).join(', ')),date(x.delivery)+(late(x)?'<small class="warn">Overdue</small>':''),esc(stage(x)),x.lines.length?rs(total(x)):'Draft',x.lines.length?rs(due(x)):'—',esc(statusText(x)),btn('Open','edit('+JSON.stringify(x.id)+')')]),'No matching orders. Use + New Order / Estimate to begin.')}
@@ -138,11 +139,12 @@ function topSearch(v){if(!goOK())return;dirty=false;orders();query=v;$('q').valu
 function shell(a){
  const keys=['book','clock','money','check','alert','measure','bag','cut','person','truck'];
  const nav=(name,key,act,on,count)=>'<button class="'+(on?'active':'')+'" onclick="'+esc(act)+'">'+icon(key)+esc(name)+(count==null?'':'<b>'+count+'</b>')+'</button>';
- return `<header><button class="menu" aria-label="Toggle navigation" onclick="matchMedia('(max-width:950px)').matches?$('side').classList.toggle('show'):document.body.classList.toggle('fold')">${icon('menu')}</button><div class="lookup">${icon('search')}<input type="search" aria-label="Search orders" placeholder="Search order, customer, mobile or bill" onkeydown="if(event.key==='Enter')topSearch(this.value)"></div><button class="new" onclick="edit()">＋ New Order</button><a class="btn deptJump" href="?dept=sofa" target="_blank" rel="noopener" title="Open Sofa Cover in another tab">Sofa ↗</a><span class="push"></span><span id="saveState" role="status" aria-live="polite"></span><button class="account" title="Departments" onclick="goto('Login')">SG ﹀</button></header><aside id="side"><div class="brand"><span class="monogram">SG</span><div><b>Shree Gayatri</b><small>Handloom House</small></div></div>`+
+ return `<header><button class="menu" aria-label="Toggle navigation" onclick="matchMedia('(max-width:950px)').matches?$('side').classList.toggle('show'):document.body.classList.toggle('fold')">${icon('menu')}</button><div class="lookup">${icon('search')}<input type="search" aria-label="Search orders" placeholder="Search order, customer, mobile or bill" onkeydown="if(event.key==='Enter')topSearch(this.value)"></div><button class="new" onclick="edit()">＋ New Order</button><a class="btn deptJump" href="?dept=sofa" target="_blank" rel="noopener" title="Open Sofa Cover in another tab">Sofa ↗</a><span class="push"></span><span id="saveState" role="status" aria-live="polite"></span><button class="account" title="${vaultLive?'Lock Admin':'Departments'}" onclick="${vaultLive?'leaveAdmin(true)':"goto('Login')"}">${vaultLive?'Lock':'SG ﹀'}</button></header><aside id="side"><div class="brand"><span class="monogram">SG</span><div><b>Shree Gayatri</b><small>Handloom House</small></div></div>`+
  nav('Dashboard','home',"goto('Dashboard')",page==='Dashboard')+
  Object.keys(filters).filter(n=>!['Today','Next 7 days'].includes(n)).map((n,i)=>nav(n,keys[i],'orders('+JSON.stringify(n)+')',page==='Orders'&&filter===n||page==='Edit'&&i===0,a.filter(filters[n]).length)).join('')+
  '<hr><h3>Shop controls</h3>'+nav('Design library','layers',"goto('Design library')",page==='Design library')+nav('Admin Control Panel','settings',"goto('Settings & backup')",page==='Settings & backup')+
- '<div class="foot"><button onclick="goto(\'Login\')" title="Sign out / Departments">'+icon('exit')+'<span>Furnishing Dept<small>'+(cloud?'Supabase · Owner':online?'Private online':'Local only')+' · Departments</small></span></button></div></aside><main id="body"></main>'
+ (vaultLive?nav('Lock Admin','exit','leaveAdmin(true)',false):'')+
+ '<div class="foot"><button onclick="goto(\'Login\')" title="Sign out / Departments">'+icon('exit')+'<span>'+(savedAdmin()&&cloud?'Sign out & forget':'Furnishing Dept')+'<small>'+(cloud?'Supabase · Owner':online?'Private online':'Local only')+' · Departments</small></span></button></div></aside><main id="body"></main>'
 }
 function overviewCards(){
  const card=(k,title,i,body)=>'<section class="workcard"><h3>'+tile(k)+esc(title)+btn('View','jump('+i+')')+'</h3>'+body+'</section>';
@@ -382,6 +384,7 @@ function curtainLogin(role,emailOnly=false){
  document.querySelector('.login form button').textContent='Sign in as '+logins[role]
  if(role!=='Admin')document.querySelectorAll('.login > button.orange,.login > small:last-of-type').forEach(e=>e.remove())
  document.querySelector('.login form').insertAdjacentHTML('afterend',btn('Change role','curtainLogin()')+sofaLink(role))
+ if(role==='Admin')adminOptions()
 }
 const templateDefaults={
  Estimate:'{rooms}',
@@ -673,8 +676,99 @@ async function pinSign(){
  }catch(e){clearDeviceSession();cloud=null;alert(e.message)}finally{$('app').inert=false}
 }
 
+async function curtainClient(url,pub){if(!window.supabase)await new Promise((ok,no)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>no(Error('Cannot load Supabase. Check internet.'));document.head.append(s)});return window.supabase.createClient(url,pub,{auth:{persistSession:false,detectSessionInUrl:false,autoRefreshToken:true,storageKey:'sg-curtain-auth-v1'}});}
+const vaultName='sg-curtain-admin-unlock-v1',randBytes=n=>crypto.getRandomValues(new Uint8Array(n)),pack64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unpack64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),utf=s=>new TextEncoder().encode(s);
+let vaultLive=null,enrollAdmin=null,saveChain=Promise.resolve(),leavingAdmin=false;
+function savedAdmin(){try{return JSON.parse(localStorage.getItem(vaultName))}catch{return null}}
+function adminOptions(){
+ const f=document.querySelector('.login form'),v=savedAdmin();
+ f.querySelector('button').insertAdjacentHTML('beforebegin','<label style="display:flex;align-items:center;gap:9px"><input type="checkbox" style="width:auto;height:auto;margin:0" id="rememberAdmin">Remember this device</label><small>Personal device only. Anyone who can use this passkey may open Admin. Internet required.</small>');
+ if(v)f.insertAdjacentHTML('beforebegin',btn('Unlock Admin','unlockAdmin()','dark')+btn('Forget this browser','forgetAdmin()')+'<hr><small>Or sign in with your email and password</small>');
+}
+function forgetAdmin(){if(confirm('Remove quick unlock from this browser? The passkey may remain in your device settings.')){localStorage.removeItem(vaultName);curtainLogin('Admin')}}
+function adminHome(){enrollAdmin=null;page='Dashboard';draw()}
+function setupUnlock(second=false){
+ $('app').innerHTML='<section class="login"><h2>Remember this device</h2><p>'+(second?'Verify the same passkey once to finish.':'Use your device screen lock to protect quick access for up to 30 days. Your browser may offer to sync the passkey.')+'</p>'+btn(second?'Verify & finish':'Enable device unlock',second?'finishUnlock()':'createUnlock()','dark')+btn('Continue without setup','adminHome()')+'</section>'
+}
+async function createUnlock(){
+ $('app').inert=true;
+ try{
+ const m=enrollAdmin.meta;
+ const cred=await navigator.credentials.create({publicKey:{challenge:randBytes(32),rp:{name:'Shree Gayatri Curtain Admin'},user:{id:randBytes(32),name:enrollAdmin.email,displayName:'Curtain Admin'},pubKeyCredParams:[-7,-257].map(alg=>({type:'public-key',alg})),authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000,extensions:{prf:{eval:{first:unpack64(m.salt)}}}}});
+ if(cred.getClientExtensionResults().prf?.enabled===false)throw Error();
+ m.id=pack64(cred.rawId);setupUnlock(true)
+ }catch{alert('Setup cancelled or device unlock unsupported. You can continue with password login.')}finally{$('app').inert=false}
+}
+async function unlockKey(m){
+ const c=await navigator.credentials.get({publicKey:{challenge:randBytes(32),allowCredentials:[{type:'public-key',id:unpack64(m.id)}],userVerification:'required',timeout:60000,extensions:{prf:{eval:{first:unpack64(m.salt)}}}}});
+ const secret=c.getClientExtensionResults().prf?.results?.first;
+ if(!secret||secret.byteLength!==32||pack64(c.rawId)!==m.id||!(new Uint8Array(c.response.authenticatorData)[32]&4))throw Error();
+ return crypto.subtle.importKey('raw',secret,'AES-GCM',false,['encrypt','decrypt'])
+}
+const vaultCipher=(m,iv)=>({name:'AES-GCM',iv,additionalData:utf(JSON.stringify(m))});
+async function sealAdmin(l,s,initial=false){
+ if(!s?.refresh_token||s.user.id!==l.m.owner)throw Error();
+ const iv=randBytes(12),cipher=await crypto.subtle.encrypt(vaultCipher(l.m,iv),l.key,utf(s.refresh_token));
+ if(!initial&&(vaultLive!==l||savedAdmin()?.m?.id!==l.m.id))throw Error();
+ localStorage.setItem(vaultName,JSON.stringify({m:l.m,iv:pack64(iv),cipher:pack64(cipher)}))
+}
+function detachAdmin(){releaseAdminTab?.();releaseAdminTab=null;vaultLive?.sub?.unsubscribe();vaultLive=null}
+function watchAdmin(l){
+ vaultLive=l;
+ l.sub=cloud.auth.onAuthStateChange((event,s)=>{
+ if(vaultLive!==l)return;
+ if(event==='SIGNED_OUT'){if(savedAdmin()?.m?.id===l.m.id)localStorage.removeItem(vaultName);detachAdmin();if(!leavingAdmin)location.reload();return}
+ if(s&&['TOKEN_REFRESHED','SIGNED_IN','INITIAL_SESSION'].includes(event))saveChain=saveChain.then(()=>sealAdmin(l,s)).catch(()=>{if(vaultLive===l){detachAdmin();alert('Quick unlock could not be updated. Use your password next time.')}})
+ }).data.subscription
+}
+async function finishUnlock(){
+ $('app').inert=true;
+ try{
+ const m=enrollAdmin.meta,key=await unlockKey(m),s=checkResult(await cloud.auth.getSession()).session,l={m,key};
+ await reserveAdminTab();await sealAdmin(l,s,true);watchAdmin(l);adminHome()
+ }catch{alert('Quick unlock setup incomplete. Retry or continue with password login.')}finally{$('app').inert=false}
+}
+let releaseAdminTab;
+async function reserveAdminTab(){
+ if(!navigator.locks||releaseAdminTab)return;
+ await new Promise((ok,no)=>navigator.locks.request(vaultName,{ifAvailable:true},lock=>{
+  if(!lock){no(Error());return}
+  return new Promise(done=>{releaseAdminTab=done;ok()})
+ }).catch(no))
+}
+async function unlockAdmin(){
+ $('app').inert=true;
+ try{
+ const {m,iv,cipher}=savedAdmin(),cfg=JSON.parse(localStorage.getItem(cfgKey));
+ if(!validProject(m)||cfg?.url!==m.url||cfg.pub!==m.pub||!(Date.now()<m.until))throw Error();
+ const key=await unlockKey(m);await reserveAdminTab();const token=new TextDecoder().decode(await crypto.subtle.decrypt(vaultCipher(m,unpack64(iv)),key,unpack64(cipher)));
+ if(savedAdmin()?.m?.id!==m.id)throw Error();
+ cloud=await curtainClient(m.url,m.pub);
+ const s=checkResult(await cloud.auth.refreshSession({refresh_token:token})).session;
+ if(s?.user?.id!==m.owner||savedAdmin()?.m?.id!==m.id)throw Error();
+ const l={m,key};vaultLive=l;await sealAdmin(l,s);watchAdmin(l);
+ const [d,v]=await cloudRead();
+ if(vaultLive!==l)throw Error();
+ db=d||empty();rev=v;recordRead();adminHome()
+ }catch{detachAdmin();cloud?.auth.stopAutoRefresh();login();curtainLogin('Admin');alert('Admin stayed locked. Close other Admin tabs and check internet and device verification, or sign in with email and password and enable Remember again.')}finally{$('app').inert=false}
+}
+async function leaveAdmin(lock){
+ if(leavingAdmin||lock&&!goOK())return;
+ leavingAdmin=true;$('app').inert=true;$('app').textContent='Closing Admin…';$('print').textContent='';
+ const auth=cloud.auth;
+ await auth.stopAutoRefresh();await saveChain;detachAdmin();
+ if(!lock){
+ localStorage.removeItem(vaultName);
+ try{if((await auth.signOut({scope:'local'})).error)throw Error()}catch{alert('Browser unlock removed. Server sign-out could not be confirmed.')}
+ }
+ history.replaceState(null,'',location.pathname+(lock?'?dept=curtain#adminUnlock':'?dept=curtain'));location.reload()
+}
+window.addEventListener('pageshow',e=>{if(e.persisted&&(vaultLive||enrollAdmin))location.reload()});
+window.addEventListener('storage',e=>{if(vaultLive&&(!e.key||e.key===vaultName)&&savedAdmin()?.m?.id!==vaultLive.m.id)location.reload()});
+
 login();
-if(/^#pair=/.test(location.hash))startPair();
+if(location.hash==='#adminUnlock')curtainLogin('Admin');
+else if(/^#pair=/.test(location.hash))startPair();
 else if(/^#staff=(Sales|Cutting|Tailor|Fitter)$/.test(location.hash))curtainLogin(location.hash.slice(7));
 else if(new URLSearchParams(location.search).get('dept')==='curtain')curtainLogin();
 </script>

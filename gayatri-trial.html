@@ -77,7 +77,24 @@ main{padding:24px 26px;margin-top:24px;box-shadow:0 4px 22px #1b3d7105}
 @media(max-width:950px){header{height:60px;padding:0 10px}main{margin:10px;padding:15px}.split{grid-template-columns:1fr}.summary{position:static}.stats{grid-template-columns:1fr 1fr}.stats button:nth-child(n){grid-area:auto}.lookup{width:auto}.teamcards{gap:10px}}
 @media(max-width:580px){.teamcards,.over{grid-template-columns:1fr}.mini{min-height:65px;align-items:center}.stats button{padding:12px}.stats button b{font-size:16px}.titlebar strong{font-size:17px}.workcard>h3{margin:0;padding:12px}.split .workcard{padding:0 0 9px}.split .workcard>h3{margin:0;padding:10px}.teamcards .workcard{min-height:0}.person{padding:10px 14px}}
 }
-.staffWrap{max-width:1240px;margin:auto;padding:16px}.staffCols{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:16px;align-items:start}.staffWrap section{min-width:0;margin-top:12px}#editor:empty{display:none}@media(max-width:800px){.staffCols{display:block}.staffWrap{padding:9px}}#saveState{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:#215fa9;line-height:1.35;white-space:normal}#saveState:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}#saveState[data-tone="warn"]{color:#ad3619}#saveState[data-tone="local"]{color:#596778}.staffWrap #saveState{margin-bottom:8px}@media(max-width:760px){header:has(#saveState){height:86px;padding-bottom:26px}header #saveState{position:absolute;bottom:6px;left:12px;right:8px;font-size:12px}}@media print{#saveState{display:none}}.deptJump{white-space:nowrap;text-align:center;flex:none}.login .deptJump{display:block;width:100%;margin:10px 0;padding:11px}header .deptJump{color:var(--blue);border-color:#8db5ff;border-radius:8px;padding:8px 11px}header .lookup{min-width:0;flex-shrink:1}@media(max-width:760px){header .deptJump{font-size:12px;padding:7px}}@media print{.deptJump{display:none!important}}</style><div id="app"></div><div id="notice" role="status"></div><div id="print"></div>
+.staffWrap{max-width:1240px;margin:auto;padding:16px}.staffCols{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:16px;align-items:start}.staffWrap section{min-width:0;margin-top:12px}#editor:empty{display:none}@media(max-width:800px){.staffCols{display:block}.staffWrap{padding:9px}}#saveState{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:#215fa9;line-height:1.35;white-space:normal}#saveState:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}#saveState[data-tone="warn"]{color:#ad3619}#saveState[data-tone="local"]{color:#596778}.staffWrap #saveState{margin-bottom:8px}@media(max-width:760px){header:has(#saveState){height:86px;padding-bottom:26px}header #saveState{position:absolute;bottom:6px;left:12px;right:8px;font-size:12px}}@media print{#saveState{display:none}}.deptJump{white-space:nowrap;text-align:center;flex:none}.login .deptJump{display:block;width:100%;margin:10px 0;padding:11px}header .deptJump{color:var(--blue);border-color:#8db5ff;border-radius:8px;padding:8px 11px}header .lookup{min-width:0;flex-shrink:1}@media(max-width:760px){header .deptJump{font-size:12px;padding:7px}}@media print{.deptJump{display:none!important}}</style>
+<style id="counter-login-style">
+.login.counterSignIn{max-width:380px;margin:clamp(40px,18vh,170px) auto 24px;width:calc(100% - 32px);border:1px solid #d1d5db;border-radius:6px;padding:24px;box-shadow:0 1px 3px #11182714;color:#111827}
+.counterSignIn .loginHead{border-bottom:1px solid #e5e7eb;margin-bottom:16px;padding-bottom:12px}
+.counterSignIn .loginHead h2{font-size:16px;margin:0 0 3px}
+.counterSignIn .loginHead small,.counterSignIn small{color:#4b5563;font-size:12px}
+.counterSignIn label{display:block;font-size:12px;font-weight:600;color:#374151}
+.counterSignIn input,.counterSignIn select{border-color:#d1d5db;border-radius:4px;margin:4px 0 13px}
+.counterSignIn #pin{font-size:20px;text-align:center;letter-spacing:.35em;font-weight:700}
+.counterSignIn button.signSubmit{background:#111827;color:#fff;border-color:#111827;margin:0;min-height:44px;padding:9px}
+.counterSignIn button.signSubmit:hover{background:#1f2937;color:white}
+.counterSignIn .signTools{border-top:1px solid #e5e7eb;margin-top:14px;padding-top:12px}
+.counterSignIn .signTools summary{cursor:pointer;color:#4b5563;font-size:12px}
+.counterSignIn .signTools button{margin:9px 0;padding:8px;font-size:13px;white-space:normal}
+.counterSignIn .signTools p,#hint:not(:empty){margin:10px 0 0}
+.counterSignIn #hint[data-error="true"]{color:#9b2416}
+.counterSignIn .signNotice{margin:12px 0 0}
+</style><div id="app"></div><div id="notice" role="status"></div><div id="print"></div>
 <style>aside#side{overflow-y:auto;padding-bottom:28px}.switch8,.exit8{white-space:nowrap}button:focus-visible{outline:2px solid #075ed9}body:has(.login) .login{max-width:420px}input[type=checkbox]{width:17px;height:17px}#saveState{max-width:190px}summary{cursor:pointer}#devices8{overflow:auto}main{min-width:0}.row{flex-wrap:wrap}@media(max-width:760px){header .lookup{display:none!important}header{display:flex!important;gap:5px!important;padding:8px!important}header .switch8,header .exit8,header .new,header .menu{display:inline-flex!important;font-size:13px;padding:7px!important}header #saveState{font-size:10px;overflow-wrap:anywhere}input,select,textarea{max-width:100%;font-size:16px}main{overflow-wrap:anywhere}.login{width:94%!important}.scroll{max-width:100%;overflow-x:auto;min-width:0}.pair>*,section,.split>*,.listcard{min-width:0}td,th{overflow-wrap:normal}.scroll table{min-width:520px}main{overflow-x:auto}}@media print{body:not(:has(#print:not(:empty))) #app{display:block!important}header,aside,button{display:none!important}}</style><script>
 'use strict';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>crypto.randomUUID(),day=(n=0)=>new Date(Date.now()+19800000+n*86400000).toISOString().slice(0,10),date=s=>s?s.split('-').reverse().join('/'):'—',rs=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2}),sum=(a,f)=>a.reduce((s,x)=>s+Number(f(x)||0),0),round=n=>Math.round((n+Number.EPSILON)*100)/100,online=location.protocol!=='file:'&&document.documentElement.hasAttribute('data-hosted'),key='curtain_erp_v1';
@@ -337,15 +354,33 @@ async function api(action,p={}){
  let x=await r.json();if(x.expired){resetLogin();throw Error('Session ended. Sign in again.')}if(!r.ok||x.error)throw Error(x.error||x.message||'Connection failed');return x
 }
 function resetLogin(){for(let k of Object.keys(sessionStorage))if(k.startsWith('g8draft')||k.startsWith('g8-sofa-'))sessionStorage.removeItem(k);delete sessionStorage.g8;dirty=false;ticket='';location.reload()}
+function signHint(text,error=false){
+ const hint=$('hint');if(!hint)return;hint.textContent=text;hint.dataset.error=String(error)
+}
 function login(){
- page='Login';$('app').innerHTML='<section class="login"><h2>Shree Gayatri Handloom House</h2><small>Curtains & Sofa Cover · Trial</small><hr><form onsubmit="event.preventDefault();sign(\'login\')"><label>Department Role<select id="who">'+Object.entries(roles).map(([k,t])=>'<option value="'+k+'" '+(localStorage.g8role===k?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label>4-digit PIN<input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="text-align:center;letter-spacing:8px"></label><button class="dark">Sign In</button></form><p id="hint" role="status"></p>'+btn('Request device approval','sign("request")')+'<details '+(!cfg.url?'open':'')+'><summary>Connection & first Admin setup</summary>'+inp('Trial project URL','url',cfg.url)+inp('Publishable key','pub',cfg.pub)+inp('Browser name','label',localStorage.g8label||navigator.platform)+inp('One-time setup code','code','','password')+btn('Activate first Admin with PIN above','sign("setup")')+'</details></section>'
+ page='Login';$('app').innerHTML='<section class="login counterSignIn"><div class="loginHead"><h2>Shree Gayatri Handloom House</h2><small>Curtains &amp; Sofa Cover · Staff Sign In</small></div>'+
+ '<form onsubmit="event.preventDefault();sign(\'login\')"><label>Department Role<select id="who">'+Object.entries(roles).map(([k,t])=>'<option value="'+k+'" '+(localStorage.g8role===k?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+
+ '<label>4-Digit PIN<input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></label><button class="signSubmit" type="submit">Sign In</button></form>'+
+ '<p id="hint" role="status" aria-live="polite"></p>'+(!cfg.url||!cfg.pub?'<small class="signNotice">First time on this computer? Open Device setup below.</small>':'')+
+ '<details id="signTools" class="signTools"><summary>Device setup / approval</summary><p><small>Only for a new device or first-time Admin setup.</small></p>'+
+ inp('Trial project URL','url',cfg.url)+inp('Publishable key','pub',cfg.pub)+inp('Browser name','label',localStorage.g8label||navigator.platform)+
+ btn('Request device approval','sign("request")')+'<details><summary>First-time Owner setup</summary><p><small>Select Owner (Admin) and enter the new PIN above.</small></p>'+
+ inp('One-time setup code','code','','password')+btn('Activate first Admin','sign("setup")')+'</details></details></section>'
 }
 async function sign(action){
- $('app').inert=true;try{cfg={url:val('url').replace(/\/$/,''),pub:val('pub')};localStorage.g8cfg=J(cfg);localStorage.g8label=val('label');localStorage.g8role=val('who');
- let x=await api(action,{role:val('who'),pin:val('pin'),label:val('label'),code:val('code')});
- if(x.request){$('hint').textContent=x.approved?'Approved. Enter your PIN.':'Show Admin this request code · '+x.request.slice(0,8);return}
- sessionStorage.g8=ticket=x.ticket;await boot()
- }catch(e){err(e)}finally{$('app').inert=false}
+ const app=$('app');if(app.inert)return;
+ const pin=val('pin'),who=val('who'),label=val('label'),url=val('url').replace(/\/$/,''),pub=val('pub');
+ if(!url||!pub){$('signTools').open=true;signHint('Set the project URL and publishable key once on this device.',true);return}
+ if(action!=='request'&&!/^\d{4}$/.test(pin)){signHint('Enter your 4-digit PIN.',true);$('pin').focus();return}
+ if(action==='setup'&&(who!=='Admin'||!val('code'))){signHint('Select Owner (Admin) and enter the one-time setup code.',true);return}
+ signHint('');app.inert=true;
+ try{
+  cfg={url,pub};localStorage.g8cfg=J(cfg);localStorage.g8label=label;localStorage.g8role=who;
+  let x=await api(action,{role:who,pin:action==='request'?'':pin,label,code:action==='setup'?val('code'):''});
+  if(x.request){signHint(x.approved?'Approved. Enter your PIN.':'Show Admin this request code · '+x.request.slice(0,8));return}
+  sessionStorage.g8=ticket=x.ticket;await boot()
+ }catch(e){signHint(e.message||'Sign-in failed. Try again.',true)}
+ finally{app.inert=false}
 }
 async function logout(){if(!goOK()||busy)return;try{await api('logout')}catch{alert('Local sign-out. Server sign-out could not be verified.')}resetLogin()}
 function unpack(rows){

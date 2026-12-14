@@ -4,7 +4,7 @@
 </style>
 <header><span id="sg">SG</span><b>Shree Gayatri Handloom House</b><span id="user"></span><button hidden id="reload">Refresh</button><button hidden id="exit">Sign out</button></header>
 <main><div id="notice" role="status"></div>
-<a href="gayatri-integrated.html?v=08" onclick="if(account){request('payOut').catch(()=>{});clearDesk()}">← Department login</a><form id="login"><h1>Payment login</h1><label>Payment ID<input name="login" autocomplete="username" required maxlength="60"></label><label>4-digit PIN<input name="pin" type="password" autocomplete="off" inputmode="numeric" required pattern="[0-9]{4}" maxlength="4"></label><button class="primary">View payment requests</button></form>
+<a href="gayatri-integrated.html?v=09" onclick="if(account){request('payOut').catch(()=>{});clearDesk()}">← Department login</a><form id="login"><h1>Payment login</h1><label>Payment ID<input name="login" autocomplete="username" required maxlength="60"></label><label>4-digit PIN<input name="pin" type="password" autocomplete="off" inputmode="numeric" required pattern="[0-9]{4}" maxlength="4"></label><button class="primary">View payment requests</button></form>
 <section id="queue"></section></main>
 <script>
 const el=id=>document.getElementById(id)
@@ -21,7 +21,7 @@ function clearDesk(){
 }
 async function request(action,data={}){
  const config=JSON.parse(localStorage.g8cfg||'{}')
- if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.url)||!config.pub||!localStorage.g8device)throw Error('Open Trial 08 in this browser and complete device setup first.')
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.url)||!config.pub||!localStorage.g8device)throw Error('Open Trial 09 in this browser and complete device setup first.')
  const response=await fetch(config.url+'/rest/v1/rpc/gayatri_flow9',{method:'POST',headers:{apikey:config.pub,'Content-Type':'application/json'},redirect:'error',signal:AbortSignal.timeout(20000),body:JSON.stringify({action,p:{dev:localStorage.g8device,session:account?.session,...data}})})
  const result=await response.json()
  if(result.expired)clearDesk()
@@ -81,7 +81,7 @@ el('login').onsubmit=e=>{
  e.target.elements.pin.value=''
  perform(async()=>{
   const result=await request('payLogin',data)
-  if(!result.session)throw Error('Check Trial 08 SQL installation.')
+  if(!result.session)throw Error('Check Trial 09 SQL installation.')
   await showQueue(result)
  })
 }

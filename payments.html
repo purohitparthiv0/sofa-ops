@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment Requests · Shree Gayatri</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172b46;font:16px/1.5 system-ui}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#fff;padding:16px 5%;border-bottom:1px solid #dbe2ec}header b{margin-right:auto}main{max-width:800px;margin:26px auto;padding:12px}form{border:1px solid #dde5ee;background:white;border-radius:15px;padding:24px;margin-bottom:14px;box-shadow:0 3px 10px #18385508}#login{max-width:420px;margin:8vh auto 20px}h1,h2{font-size:22px;margin:0 0 12px}label{display:block;font-size:14px;flex:1;min-width:180px}input,button,select{padding:12px;border-radius:8px;background:white;border:1px solid #ccd6e4;font:inherit;color:inherit}input,select{display:block;width:100%;margin:6px 0 16px;font-size:16px}button{cursor:pointer;font-weight:600}button:disabled{opacity:.55}.primary{background:#095dcc;color:white;border-color:#095dcc}#login button{width:100%}small{color:#536985}#notice{white-space:pre-wrap;text-align:center;color:#074f98}strong{margin-left:auto;font-size:22px}#sg{color:white;background:#135dc4;padding:9px;border-radius:8px} [hidden]{display:none!important}
-</style>
+input[type=number]{appearance:textfield!important;-moz-appearance:textfield!important}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none!important;margin:0}</style>
 <header><span id="sg">SG</span><b>Shree Gayatri Handloom House</b><span id="user"></span><button hidden id="reload">Refresh</button><button hidden id="exit">Sign out</button></header>
 <main><div id="notice" role="status"></div>
-<a href="gayatri-integrated.html?v=09" onclick="if(account){request('payOut').catch(()=>{});clearDesk()}">← Department login</a><form id="login"><h1>Payment login</h1><label>Payment ID<input name="login" autocomplete="username" required maxlength="60"></label><label>4-digit PIN<input name="pin" type="password" autocomplete="off" inputmode="numeric" required pattern="[0-9]{4}" maxlength="4"></label><button class="primary">View payment requests</button></form>
+<a href="gayatri-integrated.html?v=10" onclick="if(account){request('payOut').catch(()=>{});clearDesk()}">← Department login</a><form id="login"><h1>Payment login</h1><label>Payment ID<input name="login" autocomplete="username" required maxlength="60"></label><label>4-digit PIN<input name="pin" type="password" autocomplete="off" inputmode="numeric" required pattern="[0-9]{4}" maxlength="4"></label><button class="primary">View payment requests</button></form>
 <section id="queue"></section></main>
 <script>
 const el=id=>document.getElementById(id)
@@ -21,7 +21,7 @@ function clearDesk(){
 }
 async function request(action,data={}){
  const config=JSON.parse(localStorage.g8cfg||'{}')
- if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.url)||!config.pub||!localStorage.g8device)throw Error('Open Trial 09 in this browser and complete device setup first.')
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.url)||!config.pub||!localStorage.g8device)throw Error('Open Trial 10 in this browser and complete device setup first.')
  const response=await fetch(config.url+'/rest/v1/rpc/gayatri_flow9',{method:'POST',headers:{apikey:config.pub,'Content-Type':'application/json'},redirect:'error',signal:AbortSignal.timeout(20000),body:JSON.stringify({action,p:{dev:localStorage.g8device,session:account?.session,...data}})})
  const result=await response.json()
  if(result.expired)clearDesk()
@@ -81,7 +81,7 @@ el('login').onsubmit=e=>{
  e.target.elements.pin.value=''
  perform(async()=>{
   const result=await request('payLogin',data)
-  if(!result.session)throw Error('Check Trial 09 SQL installation.')
+  if(!result.session)throw Error('Check Trial 10 SQL installation.')
   await showQueue(result)
  })
 }
@@ -103,4 +103,16 @@ if(once)perform(async()=>{
 el('exit').onclick=()=>{request('payOut').catch(()=>{});clearDesk();el('notice').textContent=''}
 el('reload').onclick=()=>perform(load)
 window.addEventListener('pagehide',clearDesk)
+</script><script>document.addEventListener('wheel',e=>{
+ const el=document.activeElement
+ if(el?.matches('input[type=number],select,input[type=date],input[type=time],input[type=datetime-local]')&&!e.ctrlKey){
+  if(el===e.target&&e.cancelable){e.preventDefault();let box=el.parentElement
+   while(box&&!(box.scrollHeight>box.clientHeight&&/auto|scroll/.test(getComputedStyle(box).overflowY)))box=box.parentElement
+   ;(box||window).scrollBy(0,e.deltaY*(e.deltaMode===1?16:1))
+  }else el.blur()
+ }
+},{passive:false,capture:true})
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input[type=number]')&&['ArrowUp','ArrowDown'].includes(e.key))e.preventDefault()
+},true)
 </script></html>

@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment Requests · Shree Gayatri</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172b46;font:16px/1.5 system-ui}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#fff;padding:16px 5%;border-bottom:1px solid #dbe2ec}header b{margin-right:auto}main{max-width:800px;margin:26px auto;padding:12px}form{border:1px solid #dde5ee;background:white;border-radius:15px;padding:24px;margin-bottom:14px;box-shadow:0 3px 10px #18385508}#login{max-width:420px;margin:8vh auto 20px}h1,h2{font-size:22px;margin:0 0 12px}label{display:block;font-size:14px;flex:1;min-width:180px}input,button,select{padding:12px;border-radius:8px;background:white;border:1px solid #ccd6e4;font:inherit;color:inherit}input,select{display:block;width:100%;margin:6px 0 16px;font-size:16px}button{cursor:pointer;font-weight:600}button:disabled{opacity:.55}.primary{background:#095dcc;color:white;border-color:#095dcc}#login button{width:100%}small{color:#536985}#notice{white-space:pre-wrap;text-align:center;color:#074f98}strong{margin-left:auto;font-size:22px}#sg{color:white;background:#135dc4;padding:9px;border-radius:8px} [hidden]{display:none!important}
+input[type=number]{appearance:textfield!important;-moz-appearance:textfield!important}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none!important;margin:0}</style>
+<header><span id="sg">SG</span><b>Shree Gayatri Handloom House</b><span id="user"></span><button hidden id="reload">Refresh</button><button hidden id="exit">Sign out</button></header>
+<main><div id="notice" role="status"></div>
+<a href="gayatri-final.html" onclick="if(account){request('payOut').catch(()=>{});clearDesk()}">← Department login</a><form id="login"><h1>Payment login</h1><label>Payment ID<input name="login" autocomplete="username" required maxlength="60"></label><label>4-digit PIN<input name="pin" type="password" autocomplete="off" inputmode="numeric" required pattern="[0-9]{4}" maxlength="4"></label><button class="primary">View payment requests</button></form>
+<section id="queue"></section></main>
+<script>
+const el=id=>document.getElementById(id)
+const escapeText=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let account,timeout,busy=false
+function clearDesk(){
+ clearTimeout(timeout)
+ account=null
+ el('user').textContent=''
+ el('queue').replaceChildren()
+ el('exit').hidden=el('reload').hidden=true
+ el('login').hidden=false
+ el('login').reset()
+}
+async function request(action,data={}){
+ const config=JSON.parse(localStorage.g8cfg||'{}')
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.url)||!config.pub||!localStorage.g8device)throw Error('Open Final 10 in this browser and complete device setup first.')
+ const response=await fetch(config.url+'/rest/v1/rpc/gayatri_flow9',{method:'POST',headers:{apikey:config.pub,'Content-Type':'application/json'},redirect:'error',signal:AbortSignal.timeout(20000),body:JSON.stringify({action,p:{dev:localStorage.g8device,session:account?.session,...data}})})
+ const result=await response.json()
+ if(result.expired)clearDesk()
+ if(!response.ok||result.error)throw Error(result.error||result.message||'Check connection and refresh.')
+ return result
+}
+async function perform(fn){
+ if(busy)return
+ busy=true
+ el('notice').textContent=''
+ try{await fn()}catch(e){el('notice').textContent=e.message}
+ finally{busy=false}
+}
+async function load(){
+ const current=account
+ const {requests}=await request('payQueue')
+ if(!current||current!==account)return
+ el('queue').innerHTML='<h1>Payment requests · '+requests.length+'</h1>'+(requests.length?'':'All requests handled.')
+ for(const item of requests){
+  const form=document.createElement('form')
+  const amount='₹'+Number(item.amount).toLocaleString('en-IN')
+  form.innerHTML='<div class="row"><b>'+escapeText(item.no)+' · '+escapeText(item.customer)+'</b><strong>'+amount+'</strong></div><small>'+escapeText([item.kind,item.by,item.at.replace('T',' ')+' IST'].join(' · '))+'</small><p class="row"><label>Payment mode<select name="mode"><option value="">Choose mode</option><option>Cash</option><option>UPI</option><option>Bank</option><option>Card</option><option>Cheque</option><option>Other</option></select></label><label>Reference / rejection reason<input name="ref" maxlength="100"></label></p><div class="row">'+(account.accept?'<button class="primary" value="accept">Accept '+amount+'</button>':'')+(account.reject?'<button value="reject">Reject</button>':'')+'</div>'
+  if(item.kind==='Advance'&&item.suggested!=null){
+   const money=v=>'₹'+Number(v).toLocaleString('en-IN',{maximumFractionDigits:2})
+   const summary=document.createElement('p')
+   summary.textContent='Suggested '+money(item.suggested)+' · Balance after approval '+money(item.balanceBefore-item.amount)
+   form.querySelector('p').before(summary)
+   if(account.accept&&item.amount<item.suggested){
+    form.querySelector('p.row').after(Object.assign(document.createElement('label'),{
+     innerHTML:'<input type="checkbox" name="release" style="display:inline;width:auto"> Accept rounded advance and release work. Remaining balance stays due.<br><small>Leave unchecked for part payment. Work stays on hold.</small><br><br>'
+    }))
+   }
+  }
+  form.onsubmit=e=>{
+   e.preventDefault()
+   if(!e.submitter)return
+   perform(async()=>{
+    const accept=e.submitter.value==='accept'
+    const {mode,ref}=Object.fromEntries(new FormData(form))
+    if(accept&&!mode)throw Error('Choose the actual payment mode.')
+    if(!accept&&!ref.trim())throw Error('Enter a rejection reason.')
+    const releaseRound=accept&&!!form.elements.release?.checked
+    const outcome=accept&&form.elements.release?(releaseRound?' · Release work':' · Part payment, hold work'):''
+    if(!confirm(item.no+' · '+item.customer+' · '+amount+' · '+(accept?'Received via '+mode:'Reject')+outcome+'?'))return
+    const result=await request('payDecide',{order:item.order,rev:item.rev,payment:item.payment,accept,releaseRound,mode:accept?mode:'',ref})
+    form.remove()
+    el('notice').textContent=item.no+' · '+amount+(accept?' accepted':' rejected')+' · '+current.name+' · '+result.time+' IST'
+    await load()
+   })
+  }
+  el('queue').append(form)
+ }
+}
+el('login').onsubmit=e=>{
+ e.preventDefault()
+ const data=Object.fromEntries(new FormData(e.target))
+ e.target.elements.pin.value=''
+ perform(async()=>{
+  const result=await request('payLogin',data)
+  if(!result.session)throw Error('Check Final 10 SQL installation.')
+  await showQueue(result)
+ })
+}
+async function showQueue(result){
+  account=result
+  el('login').hidden=true
+  el('user').textContent=account.name
+  el('exit').hidden=el('reload').hidden=false
+  timeout=setTimeout(()=>{clearDesk();el('notice').textContent='Session ended. Sign in again.'},600000)
+  await load()
+}
+const once=sessionStorage.getItem('sgPayOnce')
+sessionStorage.removeItem('sgPayOnce')
+if(once)perform(async()=>{
+ const next=JSON.parse(once)
+ if(next.session&&next.until>Date.now())await showQueue(next)
+})
+
+el('exit').onclick=()=>{request('payOut').catch(()=>{});clearDesk();el('notice').textContent=''}
+el('reload').onclick=()=>perform(load)
+window.addEventListener('pagehide',clearDesk)
+</script><script>document.addEventListener('wheel',e=>{
+ const el=document.activeElement
+ if(el?.matches('input[type=number],select,input[type=date],input[type=time],input[type=datetime-local]')&&!e.ctrlKey){
+  if(el===e.target&&e.cancelable){e.preventDefault();let box=el.parentElement
+   while(box&&!(box.scrollHeight>box.clientHeight&&/auto|scroll/.test(getComputedStyle(box).overflowY)))box=box.parentElement
+   ;(box||window).scrollBy(0,e.deltaY*(e.deltaMode===1?16:1))
+  }else el.blur()
+ }
+},{passive:false,capture:true})
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input[type=number]')&&['ArrowUp','ArrowDown'].includes(e.key))e.preventDefault()
+},true)
+</script></html>

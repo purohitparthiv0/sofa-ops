@@ -1,0 +1,1670 @@
+<!doctype html><html lang="en-IN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Gayatri • Offline curtain trial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#192b43;font:14px/1.5 "Segoe UI",Arial,sans-serif;--muted:#627187;--blue:#285bcc;--line:#dce4ee;--nav:#192b43;--green:#147159;font-variant-numeric:tabular-nums}button,input,select,textarea,a.btn{font:inherit;color:inherit;max-width:100%}button,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:1px solid #d6dfea;background:#fff;font-weight:600;border-radius:8px;padding:10px 14px;min-height:42px;text-decoration:none;line-height:1.3}button:hover,a.btn:hover{filter:brightness(.96);border-color:#8497b6}button:active{transform:translateY(1px)}.primary{background:var(--blue);color:white;border-color:var(--blue)}.light{background:#edf3ff;color:#234fa7;border-color:#dae5ff}.green{background:#e7f6ec;color:#166143;border-color:#c7ead6}.danger{color:#a32f32;background:#fff6f6}.plain{border:0;background:transparent;color:#2958af;padding:5px;min-height:34px}.icon{width:19px;height:19px;display:inline-block;flex-shrink:0;vertical-align:middle}aside{background:#fff;border-right:1px solid var(--line);position:fixed;left:0;top:0;width:228px;bottom:0;color:#4d5d72;display:flex;flex-direction:column;padding:25px 15px;overflow:auto;z-index:3}.brand{display:flex;align-items:center;gap:11px;margin:0 5px 36px}.brand b{color:#192b43;font:26px Georgia;display:block}.brand small{color:#4d5d72;font-size:12px}.brand svg{width:40px;color:#285bcc}aside button{width:100%;justify-content:flex-start;background:none;color:inherit;border:0;gap:12px;min-height:45px;margin:2px 0;font-weight:500}aside button.active,aside button:hover{background:#e5edff;color:#244fad}aside button.active{box-shadow:inset 3px 0 #285bcc;font-weight:600}.cap{display:block;font-size:11px;letter-spacing:1.4px;font-weight:700;color:#76869a;text-transform:uppercase}aside .cap{color:#64748b;padding:0 13px;margin:16px 0 8px}aside .bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}header,main{margin-left:228px}header{min-height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 3%;gap:16px}#searchWrap{display:flex;gap:8px;align-items:center;width:min(42vw,430px);border-radius:9px;background:#f2f5f9;padding:0 13px;color:#6c7c91}#searchWrap input{border:none;background:transparent;margin:0;padding-left:0}main{padding:28px 3.2% 80px;max-width:1730px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.8px;line-height:1.22}h2{font-size:18px;letter-spacing:-.35px}h3{font-size:15px}p{margin:5px 0}small,.muted{color:var(--muted);font-size:13px}.row,.between,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.actions{margin-top:14px}.heading{margin-bottom:22px}.box,.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0;box-shadow:0 2px 4px #1b345004;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 22px}.stat{display:block;text-align:left;margin:0;padding:17px;font-size:13px;font-weight:500;color:#55667e}.stat strong{display:block;font-size:26px;color:#162a43;margin-top:6px}.stat .icon{color:#365ba8}.stat:nth-child(2) .icon{color:#a56a0d}.stat:nth-child(3) .icon{color:#a94732}.stat:nth-child(4) .icon{color:#08755e}.split{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(288px,1fr);gap:19px;align-items:start}.panelTitle{margin-bottom:14px}.tag{display:inline-flex;align-items:center;gap:5px;background:#edf2f9;color:#435c80;font-size:12px;padding:4px 9px;font-weight:600;border-radius:6px;white-space:normal}.amber{background:#fff3d8;color:#88500c}.red,.error{background:#ffedeb;color:#9c3430}.good{background:#e4f5eb;color:#176849}.badge{margin-left:auto;background:#edf3fa;color:#4d5d72;font-size:12px;min-width:22px;border-radius:5px;padding:3px 6px}.job{display:grid;grid-template-columns:minmax(138px,1.1fr) minmax(130px,1fr) auto;gap:12px;align-items:center;padding:17px 0;border-top:1px solid #e7ebf1}.job:last-child{padding-bottom:2px}.job b,.log b{display:block}.job small,.log small{display:block;margin-top:4px}.job button{font-size:13px}.aslink{padding:0;min-height:0;background:none;border:none;text-align:left;font-size:15px!important;justify-content:flex-start}.feature{background:#e8f0fe;border:1px solid #d4e2fd}.feature .cap{color:#35599a}.feature h2{font-size:21px;margin:10px 0 4px}.feature p{color:#455e83;margin-bottom:14px}.log{border-top:1px solid var(--line);padding:12px 0}.log:last-child{padding-bottom:0}.notice,.error{padding:12px 14px;border-radius:8px;margin:10px 0;font-size:13px}.note{background:#f1f5fa;color:#435671}.note strong{color:#132c54}.task{border-left:4px solid #325fbd}.task h2{margin:5px 0}.task .primary{margin-top:5px}.split>div{min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 15px;margin:10px 0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}label{font-size:13px;color:#415771;font-weight:600;min-width:0;display:block}input,select,textarea{padding:11px 12px;border-radius:7px;border:1px solid #cbd5e1;width:100%;font-size:15px!important;background:#fff;color:#182a41!important;font-weight:400!important;display:block;margin-top:4px;min-height:44px}input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid #aac5ff;outline-offset:1px}textarea{min-height:86px;resize:vertical}.check{display:flex;align-items:center;gap:8px}.check input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--blue)}dialog{width:670px;max-width:96vw;max-height:94dvh;overflow:auto;border:0;border-radius:15px;padding:0;color:inherit;box-shadow:0 24px 100px #0c24444d}dialog::backdrop{background:#10254280}dialog form{padding:20px 24px 0}dialog h2{font-size:21px}.formhead{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}footer{position:sticky;bottom:0;background:#fff;padding:14px 0;margin-top:14px;border-top:1px solid var(--line);z-index:2}.total{font-size:22px;font-weight:700}summary{cursor:pointer;font-weight:600;padding:10px 0;color:#294f85}details{margin-top:9px}hr{border:0;border-top:1px solid var(--line);margin:16px 0}.pair{padding:6px 0;display:flex;justify-content:space-between;gap:15px}.pair>span{color:#566980}.tabs{margin:10px 0 18px;gap:6px}.tabs button{min-height:36px;font-size:13px}.empty{padding:19px 0;color:var(--muted)}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#183f38;color:white;max-width:90%;z-index:6;border-radius:10px;padding:12px 20px;box-shadow:0 4px 18px #061d2922}#toast:empty,.mobile,[hidden],#paper{display:none!important}.wrap,.log,.job,.box,pre{overflow-wrap:anywhere}pre{white-space:pre-wrap;font:inherit}.steps{display:flex;gap:5px;margin:16px 0}.steps span{height:5px;background:#e3e9f0;border-radius:10px;flex:1}.steps .ok{background:#379373}.steps .now{background:#3867ce}.pill{padding:7px 10px;border-radius:7px;background:#f4f6f9;font-size:13px}.amount{font-size:17px}.alertdot{width:8px;height:8px;border-radius:50%;background:#d18515;display:inline-block}.banner{font-size:13px;display:flex;gap:8px;align-items:center}.smallspace{margin-top:10px}.iconOnly{padding:8px;min-height:38px}.fit{align-items:start}.sheet{width:100%;border-collapse:collapse}.sheet td,.sheet th{text-align:left;padding:10px;border-bottom:1px solid #dee4ec}.sheet th{background:#eef3fa}.sheet td:last-child{text-align:right}.scroll{overflow-x:auto}
+.catalogue{border:0;border-block:1px solid var(--line);padding:2px 0 12px;margin:17px 0 12px;min-width:0}.catalogue legend{font-weight:650;color:var(--nav);padding:0 10px 0 0}.catalogue legend span{font-size:12px;font-weight:400;color:var(--muted);margin-left:5px}.catalogue .grid{margin:6px 0 0}.catalogueReadout{color:#415771;font-size:14px;overflow-wrap:anywhere}
+@media(min-width:651px){.catalogueInputs{grid-template-columns:repeat(4,minmax(0,1fr))}.catalogueInputs label:nth-child(-n+2){grid-column:span 2}}
+@media(max-width:1180px){.split{grid-template-columns:minmax(0,1fr) 290px}aside{width:198px;padding:20px 10px}header,main{margin-left:198px}.job{grid-template-columns:1fr 1fr}.job>div:last-child{grid-column:1/-1}.stat{padding:13px}.stat strong{font-size:22px}}
+@media(max-width:960px){.mobile{display:inline-flex!important}aside{display:none}aside.shown{display:flex;width:245px;box-shadow:0 0 0 100vw #13274455}main,header{margin-left:0}.split{grid-template-columns:1fr}.job{grid-template-columns:1fr 1fr auto}.job>div:last-child{grid-column:auto}header{padding:10px 15px;gap:8px}#searchWrap{width:auto;flex:1}main{padding:20px 16px 60px}.desktop{display:none!important}header .row{flex-wrap:nowrap}header .light{font-size:12px;padding:6px 8px}#searchWrap{min-width:0}#searchWrap input{min-width:0}}
+@media(max-width:650px){.job{grid-template-columns:1.1fr 1fr}.job>div:last-child{grid-column:1/-1}.job>div:last-child button{min-height:39px}.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:12px}.stat strong{font-size:21px}.box{padding:16px}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{gap:10px}dialog form{padding:16px 15px 0}.heading{margin-bottom:14px}input,select,textarea{font-size:16px!important}.banner{font-size:12px}#searchWrap input{font-size:14px!important}.row{gap:7px}.tag{font-size:11px}h2{font-size:17px}footer button{flex:1}.brand{margin-bottom:14px}.pair{flex-wrap:wrap}.smallspace{margin-top:6px}}
+
+/* Price books and the data-entry grid */
+aside .brand{margin-bottom:18px}aside button{font-size:13.5px;padding-inline:11px;gap:9px}
+aside .cap{margin:12px 0 6px}
+.rateSheet{margin:14px 0}.rateSheet th{color:#50627b;font-size:13px;text-align:left}
+.rateSheet td{font-size:14px}.rateSheet td:last-child,.rateSheet th:last-child{text-align:right}
+.rateSheet td small{display:block;margin-top:3px}.rateSheet td .row{justify-content:flex-end}
+.rateSheet tbody tr:hover{background:#fafbfd}
+.widthPrices{display:flex;gap:8px;flex-wrap:wrap}
+.widthPrices span{display:inline-flex;background:#f1f5fb;border-radius:7px;color:var(--nav);padding:8px 11px;gap:12px;font-weight:600;white-space:nowrap}
+.widthPrices b{color:#3e5d89;font-weight:500;border-right:1px solid #cad6e8;padding-right:10px}
+dialog:has(#skuRows),dialog:has(.rateSheet){width:900px}
+#skuRows{margin:8px 0 12px}#pasteArea{padding:10px 0}#pasteArea button{margin-top:8px}
+.skuHeader,.skuRow{display:grid;grid-template-columns:1.12fr 1fr 1fr 1fr 40px;align-items:center;gap:8px}
+.skuHeader{color:#415771;font-size:13px;margin:14px 0 0}
+.skuRow{margin:6px 0}.skuRow label>span{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.skuRow input{margin:0;padding:9px}.skuRow input[name$="_rate"]{font-weight:600!important}
+.skuRow button,.sofaRow button{font-size:18px;color:#835451;min-height:44px}
+.sofaRow{display:grid;grid-template-columns:1fr 1fr 44px;gap:10px;align-items:end;margin:12px 0}
+.rateSelector{padding:12px 14px;margin:14px 0 0;border-radius:10px;background:#f2f6fc}
+.rateSelector .check{margin:0}.rateSelector .notice{margin:10px 0 0}
+.rateSelector:has(#rateDropdowns:not([hidden]))+.catalogue{padding:0;border:0;margin:10px 0}
+.rateSelector:has(#rateDropdowns:not([hidden]))+.catalogue legend{display:none}
+.rateSelector:has(#rateDropdowns:not([hidden]))+.catalogue .catalogueInputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.catalogue input[readonly],input[name=rate][readonly]{background:#f6f7fa}
+@media(max-width:760px){
+ .skuHeader{display:none}.skuRow{grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;padding:10px;align-items:end;gap:10px;margin:10px 0}
+ .skuRow label>span{position:static;clip-path:none;width:auto;height:auto}.skuRow input{margin-top:4px}
+ .rateSheet{min-width:540px}.rateList .rateSheet,.rateList .rateSheet :is(tbody,tr,td){display:block;min-width:0}
+ .rateList .rateSheet thead{display:none}.rateList .rateSheet tr{border-top:1px solid var(--line);padding:12px 0}
+ .rateList .rateSheet td{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:right;padding:6px 0;border:0;flex-wrap:wrap}
+ .rateList .rateSheet td[data-label]::before{content:attr(data-label);font-size:13px;color:var(--muted)}
+ .rateList .rateSheet td:last-child{justify-content:flex-end}.widthPrices{gap:4px}.widthPrices span{padding:6px 8px;gap:6px}.widthPrices b{padding-right:6px}
+}
+@media(max-width:490px){
+ .skuRow{grid-template-columns:1fr 1fr}.rateSelector .grid{grid-template-columns:1fr}
+ .rateSelector:has(#rateDropdowns:not([hidden]))+.catalogue .catalogueInputs{grid-template-columns:1fr 1fr}
+}
+@media print{body>*{display:none!important}body #paper{display:block!important}body{background:white;color:black}#paper{padding:10px}#paper h1{font:26px Georgia}#paper section{break-inside:avoid}#paper pre{white-space:pre-wrap}}
+body{font-size:16px}label,.tag,.muted,aside button,.job button,.notice,.stat,small{font-size:14px}.cap{font-size:12px}button{cursor:pointer}aside{padding:19px 13px}aside button{min-height:40px;margin:1px 0;font-weight:550}.brand b{font-weight:600}aside .brand{margin-bottom:14px}.brand small,.stat small,.job small,.ownerRow small{display:block}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#526884 50%),linear-gradient(135deg,#526884 50%,transparent 50%);background-position:calc(100% - 17px) 51%,calc(100% - 12px) 51%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+.ownerRow,.sheetBar,.sheetTop,.roomHeading,.lockStrip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lockStrip{margin:-8px 0 18px;justify-content:flex-start}.lockStrip button{min-height:34px}
+.ownerRow{border-top:1px solid var(--line);padding:14px 0}.ownerRow>div{flex:1;min-width:130px}
+.adminCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.adminCards .box{margin:0;display:flex;flex-direction:column}.adminCards .row{margin-top:auto;padding-top:15px}
+.adminTabs{gap:7px}.adminTabs button{border-radius:8px;font-size:15px}.permission{border-top:1px solid var(--line);margin-top:16px;padding-top:8px}.permission .check,dialog .check{padding:7px 0}.check input{flex:none}
+.sheetBar{margin-bottom:16px}.sheetTop{padding:20px 22px;border:1px solid #d2def0;border-radius:12px;background:#fff;margin-bottom:16px;box-shadow:0 2px 5px #192b4305}.sheetTop>div:first-child{flex:1;min-width:min(300px,100%)}.sheetTop h2{font-size:24px;line-height:1.3;margin:3px 0;color:#142841}.sheetTop p{color:#415771;font-size:15px}.sheetTop>div{min-width:0}.sheetTotals{display:flex;gap:25px}.sheetTotals div{font-size:14px;color:#526582}.sheetTotals b{display:block;font-size:22px;letter-spacing:-.5px;font-weight:650;color:#192b43}.sheetTotals div:nth-child(2) b{color:#147159}.sheetTotals div:last-child b{color:#244fad}
+.billNotes,.receipts{font-size:14px;margin:9px 0;color:#415772;white-space:pre-wrap}.receipts{margin:-4px 0 14px}.roomGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));align-items:start;gap:14px}
+.roomBlock,.clientRows{border:1px solid #d5dfed;border-radius:12px;background:#fff;overflow:hidden;min-width:0}.quoteSheet{overflow-wrap:anywhere}.roomHeading,.roomFoot{padding:12px 15px;background:#e5edff;color:#234b9f}.roomHeading h2,.roomHeading strong{font-size:17px}.roomBlock article{padding:14px 15px 10px;font-size:15px}.roomBlock article+article{border-top:1px solid var(--line)}.roomBlock article p{color:#536680;font-size:14px}.measureCell{background:#f1f5fa;border-radius:5px;margin:8px 0 4px;padding:6px 9px;font-size:14px;font-weight:600}
+.chargeRows{width:100%;border-collapse:collapse;font-size:14px}.chargeRows td{padding:6px 0;vertical-align:top;border-bottom:1px solid #edf1f7}.chargeRows tr:last-child td{border:0}.chargeRows td:nth-child(2){color:#526582;text-align:right;padding-inline:7px}.chargeRows td:last-child{text-align:right;font-weight:600}
+.roomFoot{background:#f7f9fd;border-top:1px solid var(--line);padding-block:7px}.roomFoot .pair span{color:#192b43}.workMemo{white-space:pre-wrap}.clientSheet{max-width:1020px;margin:auto}.clientRows .pair{padding:18px 22px;font-size:18px}.clientRows .pair+.pair{border-top:1px solid var(--line)}.clientRows .pair span{color:#192b43}.copyMark{margin-bottom:10px;font-size:14px}.box .pair,.box .log{overflow-wrap:anywhere}
+@media(min-width:1500px){.roomGrid{grid-template-columns:repeat(auto-fit,minmax(min(23%,315px),1fr))}}
+@media(max-width:1060px){.sheetTop>div:first-child{flex-basis:100%}.sheetTop>div:last-child{width:100%}.sheetTotals{justify-content:space-between;gap:12px}.adminCards{grid-template-columns:1fr}.sheetBar{gap:9px}}
+@media(max-width:650px){.heading h1{font-size:24px}.sheetTop{padding:15px}.sheetBar button{font-size:14px;padding:8px 10px}.sheetBar .row{gap:6px}.sheetTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sheetTotals b{font-size:clamp(15px,4vw,20px)}.sheetTotals div{font-size:13px}.sheetTop p{font-size:14px}.sheetBar>div:nth-child(2){width:100%}.sheetBar>div:nth-child(2) button{flex:1}.ownerRow{gap:7px}.adminTabs{display:grid;grid-template-columns:1fr 1fr}.adminTabs button{padding:8px;font-size:14px}header .row{gap:6px}header #access button{padding:6px 9px}header #access .icon{display:none}.banner{white-space:nowrap}.box .job>div:last-child .row{gap:7px}.box .job button{padding-inline:10px}.roomBlock article{padding-inline:12px}.clientRows .pair{padding:15px}.lockStrip{gap:6px}.job .aslink{padding:0}.check{min-height:42px}.stat{overflow-wrap:anywhere}}
+@media(max-width:410px){header .banner{display:none}.sheetBar .row{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.sheetBar .row:first-child button:first-child{grid-column:1/-1}.sheetBar .row button:only-child{grid-column:1/-1}.sheetTotals{display:flex;flex-wrap:wrap}}
+@media print{
+ @page {size:landscape;margin:9mm}
+ body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #paper{padding:0}#paper .roomGrid{display:block;columns:3;column-gap:10px}#paper .roomBlock{display:inline-block;width:100%;margin:0 0 8px;break-inside:avoid}#paper .roomBlock article{padding:6px 9px;break-inside:avoid}#paper .roomHeading,#paper .roomFoot{padding:6px 9px}#paper .sheetTop{padding:8px 12px;margin-bottom:9px}
+ #paper .roomBlock article,#paper .roomBlock article p,#paper .chargeRows,#paper .measureCell,#paper .receipts,#paper small{font-size:10pt}#paper .chargeRows td{padding-block:3px}#paper .roomHeading h2,#paper .roomHeading strong{font-size:12pt}
+}
+</style></head><body><aside id="side"></aside><header><button class="mobile" data-a="menu" aria-label="Menu">☰</button><div id="searchWrap"></div><div class="row"><div id="access"></div><button class="desktop" data-a="feedback">Feedback</button><div class="banner"><span class="alertdot"></span><b>Trial V5</b><span class="desktop"> · Offline copy · Saved here</span></div></div></header><main id="root"></main><dialog id="modal"><form id="form"></form></dialog><div id="toast" role="status"></div><div id="paper"></div>
+
+<script>
+(function(g){
+'use strict';
+const receivers=['Parthiv Bhai','Jagdishbhai','Ghanshyambhai'],paymentModes=['UPI','Cash','Card','Bank transfer'];
+const roles=['Owner','Salesman','Measurement','Cutting Master','Tailor','Fitter'];
+const types=['Arabian','Three Plates','Roman','Roller','Zebra','Mattress','Sofa Cloth','Bed Back','Sofa Foam','Sofa Making','Cushion Cover','Mosquito Net','Wallpaper','Carpet','Ring','American Pleat','Sheer','Other'];
+const clone=x=>JSON.parse(JSON.stringify(x)), need=(ok,msg)=>{if(!ok)throw Error(msg)}, num=x=>Number(x), rnd=x=>Math.round((x+1e-9)*100)/100;
+const text=(x,n=300)=>String(x??'').trim().slice(0,n);
+// Catalogue identifiers are text. In particular, 007 and 7 may refer to different shades.
+const catalogueFields=Object.freeze({company:'Company Name',book:'Book Name',designNo:'D. No.',shadeNo:'Shade No.',srNo:'Sr. No.',astarCode:'Astar Code'});
+const catalogueOf=l=>Object.fromEntries(Object.keys(catalogueFields).map(k=>[k,text(l[k]??l.spec?.[k],100)]));
+const positive=(x,msg)=>{const n=num(x);need(Number.isFinite(n)&&n>0&&n<=1e7,msg);return n};
+const money=x=>{const n=num(x);need(Number.isFinite(n)&&n>=0&&n<=1e8,'Rate/amount invalid');return rnd(n)};
+const inches=(n,u)=>n/({cm:2.54,mm:25.4,in:1,ft:1/12}[u]||1);
+const stocked=t=>!['Mattress','Roller','Zebra','Other'].includes(t);
+const fixedArea=t=>['Roller','Zebra','Mosquito Net'].includes(t);
+const sewn=(t,r)=>r?.mode!=='area'&&(['Arabian','Three Plates','Ring','American Pleat','Sheer'].includes(t)||(t==='Roman'&&r&&['fabric','roman'].includes(r.mode)));
+const needsQC=(t,r)=>sewn(t,r)||t==='Sofa Cloth';
+const seed={
+ Arabian:{mode:'panna',cover48:19,cover54:24,extra:10,end:5,div:39,step:.5,min:0},
+ 'Three Plates':{mode:'fabric',cover48:22,cover54:26,extra:10,end:0,div:39,step:.25,min:0},
+ Roman:{mode:'roman',cover48:46,cover54:52,extra:10,end:0,div:39,step:.25,min:0,mechanismMin:12}, Roller:{mode:'area',min:12},
+ Zebra:{mode:'area',min:12}, 'Mosquito Net':{mode:'area',min:12},
+ 'Sofa Cloth':{mode:'manual',step:0,min:0}
+};
+// Upgrade defaults only. Saved rule snapshots and historical quotations remain intact.
+function normalizeRules(rules){
+ for(const [t,r] of Object.entries(rules)){
+  if(fixedArea(t))Object.assign(r,{mode:'area',min:12,step:0})
+  if(t==='Roman'&&r.mode!=='roman')Object.assign(r,{mode:'roman',cover48:46,cover54:52,extra:10,end:0,div:39,step:.25,min:0,mechanismMin:12})
+  if(t==='Roman')r.mechanismMin=12
+  r.billingVersion=3
+ }
+ return rules
+}
+function state(){return {v:0,next:1,rules:normalizeRules(Object.fromEntries(types.map(t=>[t,{mode:'piece',cover48:20,cover54:22,extra:0,end:0,div:39,step:0,min:0,...seed[t],version:1}]))),orders:[],stock:[]}}
+function size(p){
+ const u=text(p.unit,4)||'in';need(['in','cm','mm','ft'].includes(u),'Choose measurement unit');
+ const pieces=positive(p.pieces,'Enter pieces');need(Number.isInteger(pieces)&&pieces<=999,'Pieces must be a whole number from 1 to 999');
+ return {w:positive(p.w,'Enter width'),h:positive(p.h,'Enter height/length'),unit:u,pieces,mechanismRate:money(p.mechanismRate||0),coverage:p.coverage?positive(p.coverage,'Enter positive coverage in inches'):undefined,roll:String(p.roll)==='54'?'54':'48',thick:text(p.thick,60),panna:p.panna?positive(p.panna,'Invalid panna'):0,qty:p.qty?positive(p.qty,'Invalid manual quantity'):0,note:text(p.note)}
+}
+// Round the billing dimensions only. Never replace the actual dimensions sent to the workshop.
+function roundUp(value,step) {
+ const units=value/step, whole=Math.round(units)
+ return Math.max(1,Math.abs(units-whole)<=Number.EPSILON*Math.max(1,units)*8?whole:Math.ceil(units))*step
+}
+function channelSize(d){
+ const width=inches(d.w,d.unit),three=roundUp(width,3),each=roundUp(three/12,.5)
+ return {three,each,feet:each*d.pieces}
+}
+function price(d,r,rate,lining=0,extra=0){
+ const w=inches(d.w,d.unit),h=inches(d.h,d.unit)
+ if(r.mode==='roman'){
+  const cloth=price(d,{...r,mode:'fabric'},rate,lining,extra),mechanism=price({...d,qty:0},{...r,mode:'area',min:r.mechanismMin??12},d.mechanismRate||0);
+  return {...cloth,mechanism,total:rnd(cloth.total+mechanism.total)}
+ }
+ if(r.mode==='area'&&r.billingVersion>=2){
+  const billW=roundUp(w,3),billH=roundUp(h,3),area=billW*billH/144
+  const per=r.billingVersion>=3?roundUp(Math.max(area,r.min),.5):Math.max(area,r.min),qty=per*d.pieces,base=rnd(qty*rate)
+  return {qty,unit:'sq ft',base,lining:0,extra,total:rnd(base+extra),panna:0,billW,billH,area,per,min:r.min,pieces:d.pieces}
+ }
+ const fabric=['panna','fabric'].includes(r.mode)
+ const coverage=d.coverage||(d.roll==='54'?r.cover54:r.cover48)
+ const panna=fabric?(d.panna||roundUp(w/coverage,1)):0
+ if(fabric)need(Number.isInteger(panna)&&panna>0&&panna<=99,'Panna should be between 1 and 99 per piece')
+ const raw=fabric?((h+r.extra)*panna+r.end)/r.div:r.mode==='area'?w*h/144:r.mode==='piece'?1:0
+ const per=r.step&&raw?roundUp(raw,r.step):raw,qty=d.qty||rnd(Math.max(r.min,per)*d.pieces)
+ need(qty>0,'Enter manual billable quantity for this product')
+ return {qty,unit:r.mode==='area'?'sq ft':r.mode==='piece'?'pcs':'m',base:rnd(qty*rate),lining:rnd(qty*lining),extra,total:rnd(qty*(rate+lining)+extra),panna,
+  ...(fabric?{coverage,totalPanna:panna*d.pieces,channelSize:channelSize(d)}:{})}
+}
+const sum=(o,k)=>{const base=rnd(o.lines.reduce((v,l)=>v+(l[k]?.total||0),0)+(k==='final'?Number(o.adjustment)||0:0));return k==='final'?rnd(base+rnd(base*(Number(o.taxPct)||0)/100)):base};
+const approved=o=>rnd(o.pay.reduce((n,p)=>n+(p.status==='approved'?p.amount:0),0));
+const delivered=o=>o.lines.length>0&&o.lines.every(l=>l.delivered);
+const due=o=>Math.max(0,rnd(sum(o,'final')-approved(o)));
+const ask80=o=>{
+ const paid=approved(o),total=sum(o,'final')
+ const target=o.agreedTotal??(o.confirmed?rnd(total*.8):paid+rnd((total-paid)*.8))
+ return Math.max(0,rnd(target-paid))
+};
+const fabricJob=l=>needsQC(l.type,l.roughRule);
+const readyForCheck=l=>l.measure==='confirmed'&&!l.pending&&!l.cut&&!l.delivered;
+const canReserve=l=>stocked(l.type)&&l.final?.unit==='m'&&readyForCheck(l)&&!l.stock&&!l.arrived&&l.qc!=='passed';
+const gate=l=>l.measure==='confirmed'&&!l.pending&&l.qc==='passed';
+const counter=r=>['Owner','Salesman'].includes(r);
+const ids=(a,id,msg)=>{const z=a.find(x=>x.id===id);need(z,msg);return z};
+function view(s,actor){
+ const r=actor.role, key=actor.key;
+ if(counter(r))return {v:s.v,rules:r==='Owner'?s.rules:undefined,orders:s.orders,stock:r==='Owner'?s.stock:[]};
+ return {v:s.v,orders:s.orders.filter(o=>o.token&&(!o.closed)&& (r==='Measurement'?o.visit?.staff===key:r==='Fitter'?o.lines.some(l=>l.fitter===key):r==='Tailor'?o.lines.some(l=>l.tailor===key):o.confirmed&&ask80(o)===0&&o.lines.some(fabricJob))).map(o=>({id:o.id,no:o.no,rev:o.rev,visit:r==='Measurement'?o.visit:null,contact:['Measurement','Fitter'].includes(r)?o.contact:null,lines:o.lines.filter(l=>r==='Tailor'?l.tailor===key:r==='Fitter'?l.fitter===key:r==='Cutting Master'?fabricJob(l):true).map(l=>({
+  id:l.id,room:l.room,type:l.type,...catalogueOf(l),design:l.design,shade:l.shade,
+  actual:l.actual,measure:l.measure,channel:l.channel,track:l.track,pending:l.pending,arrived:l.arrived,
+  // Only workshop quantities, never quote amounts or rates.
+  qty:l.final?.qty,unit:l.final?.unit,panna:l.final?.panna,order:l.order,qc:l.qc,cut:l.cut,
+  handover:l.handover,stitch:l.stitch,finished:l.finished,rework:l.rework,delivered:l.delivered,tailor:l.tailor,due:l.tailorDue
+ }))}))};
+}
+const role=(a,...allowed)=>need(allowed.includes(a.role),'Not permitted for this role');
+const locked=o=>!!(o?.confirmed||o?.measuredAt||o?.lines?.some(l=>l.actual))
+function buildLine(x,p,makeId){
+  const t=text(p.type),r=x.rules[t];need(r,'Choose product');const d=size(p),rate=money(p.rate);
+  return {id:makeId(),type:t,room:text(p.room,100)||t,...catalogueOf(p),design:text(p.design,100),shade:text(p.shade,100),rough:d,roughRate:rate,roughLining:money(p.lining),roughExtra:money(p.extra),roughRule:clone(r),roughQuote:{...price(d,r,rate,money(p.lining),money(p.extra)),version:r.version},track:p.track===true&&sewn(t,r),install:p.install===true&&t!=='Mattress',measure:'pending'}
+}
+function apply(s,a,act,p,env){
+ const x=clone(s),stamp=env.now||new Date().toISOString(),makeId=env.id;
+ if(act==='new'){
+  role(a,'Owner','Salesman');const name=text(p.name,80),phone=text(p.phone,16);need(name,'Enter customer name or enquiry label');need(!phone||/^\d{10}$/.test(phone),'Enter a 10-digit mobile');
+  x.orders.unshift({id:makeId(),no:'CT-'+String(x.next++).padStart(4,'0'),rev:1,created:stamp,salesman:text(p.salesman,80),contact:{name,phone},lines:[],pay:[],logs:[],token:false,closed:false});x.v++;return x
+ }
+ if(act==='rule'){
+  role(a,'Owner'); const r=x.rules[p.type];need(r,'Unknown product');need(p.version===r.version,'Rule changed. Refresh and retry.');
+  const mode=text(p.mode);need(['panna','fabric','roman','area','manual','piece'].includes(mode),'Choose a valid billing mode');
+  const rule={mode,version:r.version+1};
+  for(const k of ['cover48','cover54','div'])rule[k]=positive(p[k],'Coverage and conversion divisor must be positive');
+  for(const k of ['extra','end','step','min']){rule[k]=num(p[k]);need(Number.isFinite(rule[k])&&rule[k]>=0&&rule[k]<=9999,'Invalid calculation setting')}
+  normalizeRules({[p.type]:rule});x.rules[p.type]=rule;x.v++;return x
+ }
+ if(act==='stock'){
+  role(a,'Owner');const item=text(p.name,100);need(item,'Enter fabric / stock reference');
+  x.stock.push({id:makeId(),name:item,qty:positive(p.qty,'Enter available metres'),reserved:0});x.v++;return x
+ }
+ const o=ids(x.orders,p.order,'Order not found');need(!o.closed,'Closed order is read-only');need(p.rev===o.rev,'Order changed. Refresh before saving.');
+ const l=p.line?ids(o.lines,p.line,'Line not found'):null;
+ const crew=(r,k)=>need(env.staff.some(m=>m.role===r&&m.key===k&&m.active!==false),'Select an approved '+r+' login');
+ const isFitter=()=>{role(a,'Fitter');need(l&&l.fitter===a.key,'Not assigned to you')};
+ const paidUp=()=>need(o.confirmed&&ask80(o)===0,'Confirm estimate and collect 80% advance first');
+ const quote=()=>{need(o.token&&o.lines.length&&o.lines.every(z=>z.actual),'All actual measurements required');need(!o.confirmed,'Confirmed estimate is locked')};
+ function estimate(z,rule,rate,lining,extra){
+  need(l,'Line required');const d=z==='rough'?l.rough:l.actual;need(d,'Measurement missing');
+  l[z+'Rate']=rate;l[z+'Lining']=lining;l[z+'Extra']=extra;
+  l[z==='rough'?'roughQuote':'final']={...price(z==='final'?{...d,qty:l.finalBillQty||0}:d,rule,rate,lining,extra),version:rule.version};l[z+'Rule']=clone(rule)
+ }
+ switch(act){
+ case 'contact':role(a,'Owner','Salesman');need(!locked(o),'Measurement locked. Owner permission required.');{const phone=text(p.phone,12);need(/^\d{10}$/.test(phone),'Enter 10-digit mobile');const address=text(p.address,550);need(address,'Enter site address');const name=text(p.name,80);need(name,'Enter customer name');const map=text(p.map,500);need(!map||/^https:\/\//i.test(map),'Map link must start with https://');o.contact={name,phone,address,map};break}
+ case 'line':role(a,'Owner','Salesman');need(!locked(o),'Measurement locked. Owner permission required.');o.lines.push(buildLine(x,p,makeId));break;
+ case 'recordAdvance':role(a,'Owner','Salesman');{
+  need(!x.advanceApproval,'Advance approval is enabled');
+  const waiting=o.pay.find(z=>z.status==='pending');
+  need(!waiting||waiting.kind==='Advance','Resolve the pending payment first');
+  const n=rnd(positive(p.amount,'Enter the advance received'));
+  need(n>0&&n===Number(p.amount),'Use up to two decimal places');
+  need(o.confirmed&&n<=ask80(o)&&n<=due(o),'Amount exceeds the remaining advance');
+  need(receivers.includes(p.receiver),'Select who received the advance');
+  need(paymentModes.includes(p.mode),'Select payment mode');
+  if(waiting)waiting.status='superseded';
+  const receipt=o.no+'-R'+(1+o.pay.filter(z=>z.status==='approved').length);
+  o.pay.push({id:makeId(),kind:'Advance',amount:n,by:p.receiver,mode:p.mode,reference:text(p.reference,100),direct:true,status:'approved',at:stamp,approvedAt:stamp,receipt});
+  break}
+ case 'requestPay':role(a,'Owner','Salesman');{
+  const type=p.kind,n=rnd(positive(p.amount,'Amount required'));
+  need(!o.pay.some(j=>j.status==='pending'),'Resolve the pending payment first');
+  if(type==='Token')need(sum(o,'roughQuote')>=1000&&!o.token&&n===1000&&o.contact.address&&o.lines.length,'Token is ₹1,000; complete the order form first');
+  else if(type==='Advance'){need(x.advanceApproval,'Record the received advance directly');need(o.confirmed&&n<=ask80(o),'Enter a payment up to the remaining advance')}
+  else if(type==='Balance')need(delivered(o)&&n<=due(o),'Balance can be received only after last fitting/delivery');
+  else throw Error('Unknown payment');
+  o.pay.push({id:makeId(),kind:type,amount:n,mode:text(p.mode,30)||'Cash',status:'pending',at:stamp});break}
+ case 'approvePay':role(a,'Owner');{
+  const y=ids(o.pay,p.payment,'Payment not found');need(y.status==='pending','Payment already handled');
+  need(y.kind!=='Advance'||x.advanceApproval,'Record the received advance directly');
+  if(p.accept!==true){y.status='rejected';break}
+  if(y.kind==='Token')need(o.contact.address&&sum(o,'roughQuote')>=1000,'Recheck order details before booking');if(y.kind==='Advance')need(y.amount<=ask80(o),'Advance has changed; reject and re-enter this payment');
+  if(y.kind==='Balance')need(delivered(o)&&y.amount<=due(o),'Balance has changed; reject and re-enter this payment');
+  y.status='approved';y.approvedAt=stamp;y.receipt=o.no+'-R'+(o.pay.filter(z=>z.status==='approved').length);if(y.kind==='Token')o.token=true;break}
+ case 'visit':role(a,'Owner','Salesman');need(o.token&&!locked(o),'Visit assignment is locked after measurement');crew('Measurement',p.staff);need(text(p.when),'Visit date and time required');o.visit={staff:p.staff,when:text(p.when,40)};break;
+ case 'actual':role(a,'Measurement');need(o.token&&!o.confirmed&&o.visit?.staff===a.key,'Not your measurement job');need(l&&!l.actual,'Site size already saved. Owner permission required.');o.measuredAt??=stamp;l.actual=size({...l.rough,...p,qty:0});l.measure=l.track?'site':'confirmed';l.final=null;break;
+ case 'final':role(a,'Owner','Salesman');quote();l.finalBillQty=p.billQty?positive(p.billQty,'Invalid override'):0;estimate('final',l.finalRule||x.rules[l.type],money(p.rate),money(p.lining),money(p.extra));break;
+ case 'previewApply':role(a,'Owner');need(!o.confirmed,'Confirmed estimate is locked');{
+  const phase=p.phase==='final'?'final':'rough',r=x.rules[l.type];
+  need(p.ruleVersion===r.version,'Calculation rule changed; preview again');
+  if(phase==='final')quote();else need(!locked(o),'Measurement locked');estimate(phase,r,l[phase+'Rate']||0,l[phase+'Lining']||0,l[phase+'Extra']||0);break}
+ case 'confirm':role(a,'Owner','Salesman');quote();need(o.lines.every(z=>z.final)&&sum(o,'final')>=Math.max(1000,approved(o)),'Prepare all final estimates before confirmation');o.agreedTotal=rnd(approved(o)+rnd((sum(o,'final')-approved(o))*.8));o.confirmed=true;o.confirmedAt=stamp;break;
+ case 'reserve':role(a,'Owner');paidUp();{
+  need(canReserve(l),'Stock cannot be reserved for this item now');
+  const z=ids(x.stock,p.stock,'Choose a stock item');
+  need(z.qty-z.reserved+1e-7>=l.final.qty,'Insufficient available stock');
+  z.reserved=rnd(z.reserved+l.final.qty);l.stock=z.id;l.reservedQty=l.final.qty;l.order='reserved';break}
+ case 'assignFit':role(a,'Owner','Salesman');paidUp();need(l.install||l.track,'No fitting needed');crew('Fitter',p.staff);l.fitter=p.staff;l.fitWhen=text(p.when,40);break;
+ case 'verify':isFitter();paidUp();need(l.track&&!l.cut,'No open channel check');l.channel=true;{
+  if(p.same===true){need(!l.pending,'A mismatch awaits approval');l.measure='confirmed'}
+  else{l.pending=size({...l.actual,...p,qty:0});l.measure='hold';l.reviewed=false}break}
+ case 'recheck':role(a,'Salesman');need(l.measure==='hold'&&l.pending,'No mismatch pending');l.reviewed=true;l.reviewNote=text(p.note);break;
+ case 'correct':role(a,'Owner');need(l.reviewed&&l.pending&&(!l.cut),'Salesman must recheck the measurement');{
+  const corrected=l.pending,r=l.finalRule;
+  if(l.order==='reserved'){
+   const z=ids(x.stock,l.stock,'Reserved stock is missing'),n=price({...corrected,qty:l.finalBillQty||0},r,l.finalRate,l.finalLining,l.finalExtra).qty,inc=rnd(n-l.reservedQty);
+   need(z.qty-z.reserved+1e-7>=inc,'Not enough stock for correction');z.reserved=rnd(z.reserved+inc);l.reservedQty=n
+  }
+  // This explicit approval is the only post-confirmation estimate revision.
+  o.revisions??=[];o.revisions.push({line:l.id,old:l.final,reason:text(l.reviewNote)||'Site measurement mismatch',at:stamp});
+  l.actual=corrected;l.pending=null;l.measure='confirmed';estimate('final',r,l.finalRate,l.finalLining,l.finalExtra);
+  need(sum(o,'final')>=approved(o),'New total below receipts. Recheck size before approval.');o.agreedTotal=rnd(1000+rnd((sum(o,'final')-1000)*.8));
+  if(l.qc==='passed')l.qc='hold';break}
+ case 'fabric':role(a,'Cutting Master');paidUp();
+  need(fabricJob(l)&&readyForCheck(l),'Confirm the size before checking fabric');
+  l.qc=p.pass===true?'passed':'hold';l.fabricNote=text(p.note);break;
+ case 'cut':role(a,'Cutting Master');paidUp();need(sewn(l.type,l.roughRule)&&gate(l)&&!l.cut,'Fabric and measurement must pass first');l.cut=true;break;
+ case 'tailor':role(a,'Salesman');need(l.cut&&!l.delivered,'Cutting is not complete');crew('Tailor',p.staff);if(l.handover)need(l.finished==='rework','Tailor already assigned');l.tailor=p.staff;l.tailorDue=text(p.when,40);l.handover=true;l.stitch=false;l.finished=null;break;
+ case 'stitch':role(a,'Tailor');need(l.handover&&l.tailor===a.key&&!l.finished,'Not an open assigned slip');l.stitch=true;break;
+ case 'finish':role(a,'Salesman');need(l.handover&&l.stitch&&!l.delivered&&l.finished!=='pass','Tailor handover required');l.finished=p.pass===true?'pass':'rework';l.rework=p.pass===true?'':text(p.note);need(p.pass===true||l.rework,'Enter reason for rework');break;
+ case 'arrived':role(a,'Owner','Salesman');paidUp();need(!fabricJob(l)&&readyForCheck(l)&&!l.arrived&&!l.stock,'Item is not awaiting receipt');l.arrived=true;break;
+ case 'deliver':
+  paidUp(); need(!l.delivered,'Already delivered');if(l.install){isFitter()}else role(a,'Owner','Salesman');
+  need(sewn(l.type,l.roughRule)?l.finished==='pass'&&l.measure==='confirmed':fabricJob(l)?gate(l):l.arrived||l.order==='reserved','Item not ready');
+  l.delivered=stamp;break;
+ case 'close':role(a,'Owner');need(delivered(o)&&due(o)===0&&!o.pay.some(y=>y.status==='pending'),'All items delivered and payments approved first');o.closed=true;break;
+ default:throw Error('Unknown action')
+ }
+ o.rev++;x.v++;o.logs.push({act,role:a.role,at:stamp,line:l?.id||null});return x
+}
+const api={locked,buildLine,receivers,paymentModes,catalogueFields,catalogueOf,normalizeRules,channelSize,fixedArea,inches,roles,types,state,size,price,apply,view,counter,delivered,due,approved,ask80,sum,sewn,stocked,canReserve,needsQC,clone};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.Workflow=api
+})(globalThis);
+
+
+</script>
+<script>
+function mattressPrice(m){
+ const raw=m.rate??'',s=String(m.discountPct??'').trim();
+ if(!s)return {net:m.rate};
+ const parts=s.split('+').map(x=>x.trim().replace(/%$/,'').trim());
+ const decimal=x=>/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(x);
+ if(parts.some(x=>!decimal(x)||Number(x)>100))return {error:'Enter discounts from 0 to 100, e.g. 15+15.'};
+ if(!decimal(String(raw))||!Number.isFinite(+raw))return {error:'Enter the mattress MRP.'};
+ // Keep exact decimal fractions until the final unit price is rounded to paise.
+ function fraction(x){let [a,b='']=String(x).split('.');return [BigInt(a+b),10n**BigInt(b.length)]}
+ let [num,den]=fraction(raw),steps=[];
+ for(const x of parts){
+   const [p,q]=fraction(x),base=100n*q;
+   if(p>base)return {error:'Each discount must be at most 100%.'};
+   num*=base-p;den*=base;
+   steps.push(Number((200n*num+den)/(2n*den))/100)
+ }
+ return {net:steps.at(-1),steps,parts,raw:+raw}
+}
+
+'use strict'
+
+// Reference prices live inside the counter's existing trial record. Orders copy values at selection time.
+const RateDesk=(()=>{
+ const pages={
+  'Add Full Catalogue':['books','Add book','Company, book, SKU or shade'],
+  'Carpet Rates':['carpets','Add carpet rate','Brand or quality'],
+  'Sofa Cover Rates':['sofas','Add design','Design name or width']
+ }
+ const units={m:'Fabric ₹ / m',area:'Rate ₹ / sq ft',mechanism:'Roman mechanism ₹ / sq ft',piece:'Rate ₹ / piece'}
+ const widths=['26','36','52']
+ const properties={weight:'Weight (GSM)',endUse:'End use',composition:'Composition',washCare:'Wash care',notes:'Lining / care notes'}
+ const fields=['srNo','designNo','shadeNo','rate']
+ const labels=['SKU / Sr. No.','D. No.','Shade No.','Rate ₹']
+ const empty=()=>({books:[],carpets:[],sofas:[]})
+ const clean=v=>String(v??'').trim().replace(/\s+/g,' ')
+ const norm=v=>clean(v).toLowerCase()
+ const textCode=(v,label,required=false,max=100)=>{
+  need(v==null||typeof v==='string'||typeof v==='number','Invalid '+label)
+  const s=clean(v)
+  need(!required||s,'Enter '+label)
+  need(s.length<=max,label+' exceeds '+max+' characters')
+  return s
+ }
+ function price(v,label='Rate'){
+  const value=String(v??'').trim()
+  need(/^(?:\d+|\d*\.\d{1,2})$/.test(value)&&Number(value)>0&&Number(value)<=10000000,label+' must be positive, with up to 2 decimals')
+  return Math.round(Number(value)*100)/100
+ }
+ const unique=values=>[...new Map(values.map(v=>[norm(v),v])).values()].sort(sortText)
+ const sortText=(a,b)=>String(a).localeCompare(String(b),'en-IN',{numeric:true,sensitivity:'base'})
+ const keyOf=(kind,item)=>JSON.stringify((kind==='books'?[item.company,item.book]:kind==='carpets'?[item.brand,item.quality]:[item.design]).map(norm))
+ function normalise(kind,v){
+  need(v&&typeof v==='object','Missing rate entry')
+  if(kind==='books'){
+   const company=textCode(v.company,'Company Name',true),book=textCode(v.book,'Book Name',true)
+   need(typeof v.unit==='string'&&Object.hasOwn(units,v.unit),'Select a rate unit')
+   const roll=String(v.roll||'')
+   need(v.unit!=='m'||['48','54'].includes(roll),'Choose a panna width')
+   const item={company,book,unit:v.unit,roll:v.unit==='m'?roll:''}
+   for(const [k,label] of Object.entries(properties)){
+    const val=textCode(v[k],label,false,400)
+    if(val)item[k]=val
+   }
+   need(Array.isArray(v.rows),'Add a SKU row')
+   const rows=[],seen=new Set()
+   for(const [i,raw] of v.rows.entries()){
+    need(raw&&typeof raw==='object','Check row '+(i+1))
+    if(!fields.some(k=>clean(raw[k])))continue
+    const row={}
+    for(const [j,k] of fields.entries()){
+     if(k==='rate')row.rate=price(raw.rate,'Row '+(i+1)+' rate')
+     else {
+      const value=textCode(raw[k],'row '+(i+1)+' '+labels[j],k==='srNo')
+      if(value)row[k]=value
+     }
+    }
+    const id=norm(row.srNo)
+    need(!seen.has(id),'Row '+(i+1)+' repeats SKU '+row.srNo+' in this book')
+    seen.add(id);rows.push(row)
+   }
+   need(rows.length,'Enter at least one SKU and rate')
+   return {...item,rows}
+  }
+  if(kind==='carpets')return {brand:textCode(v.brand,'Brand',true),quality:textCode(v.quality,'Quality',true),mrp:price(v.mrp,'MRP'),rate:price(v.rate,'Final rate')}
+  need(kind==='sofas','Unknown rate list')
+  const design=textCode(v.design,'Design name',true),rates={}
+  need(Array.isArray(v.sizes),'Choose widths')
+  for(const z of v.sizes){
+   const w=String(z.width)
+   need(widths.includes(w),'Select 26″, 36″ or 52″')
+   need(!Object.hasOwn(rates,w),'Width '+w+'″ is repeated')
+   rates[w]=price(z.rate,w+'″ final rate')
+  }
+  need(Object.keys(rates).length,'Enter at least one width and rate')
+  return {design,sizes:widths.filter(w=>rates[w]!=null).map(width=>({width,rate:rates[width]}))}
+ }
+ function put(lists,kind,v,index=-1){
+  const item=normalise(kind,v),list=lists[kind],identity=keyOf(kind,item)
+  need(index===-1||Number.isInteger(index)&&list[index],'Entry changed. Reopen the list.')
+  need(!list.some((z,i)=>i!==index&&keyOf(kind,z)===identity),'Already in this list. Use Edit to add entries or change rates.')
+  if(index===-1)list.push(item);else list[index]=item
+  return item
+ }
+ function parsePaste(s){
+  const rows=[]
+  for(const [i,line] of String(s).replace(/\r/g,'').split('\n').entries()){
+   if(!line.trim())continue
+   const cells=line.split('\t').map(v=>v.trim())
+   need([2,4,5].includes(cells.length),'Excel row '+(i+1)+' needs 2, 4 or 5 columns, separated by tabs')
+   const keys=cells.length===2?['srNo','rate']:cells.length===4?fields:['srNo','designNo','shadeNo','legacyAstar','rate']
+   const row=Object.fromEntries(keys.map((k,j)=>[k,cells[j]]))
+   need(row.srNo,'Missing SKU in Excel row '+(i+1))
+   delete row.legacyAstar
+   row.rate=price(row.rate,'Excel row '+(i+1)+' rate')
+   rows.push(row)
+  }
+  need(rows.length,'Paste the rows first')
+  return rows
+ }
+ function merge(lists,data){
+  need(data?.format==='gayatri-rates-1','Select a Gayatri rates backup')
+  const result=clone(lists)
+  for(const book of result.books)for(const row of book.rows)delete row.astarCode
+  for(const kind of Object.keys(empty())){
+   const incoming=data.lists?.[kind]
+   need(Array.isArray(incoming),'Incomplete backup')
+   const byKey=new Map(result[kind].map(z=>[keyOf(kind,z),z]))
+   for(const v of incoming){
+    const item=normalise(kind,v),id=keyOf(kind,item),prior=byKey.get(id)
+    if(prior){
+     need(JSON.stringify(prior)===JSON.stringify(item),'Different rates already saved for '+(item.book||item.design||item.quality)+'. No entries imported.')
+    }else{result[kind].push(item);byKey.set(id,item)}
+   }
+  }
+  return result
+ }
+ const isPage=n=>Object.hasOwn(pages,n)
+ const searchHint=n=>isPage(n)?pages[n][2]:'Name, order or mobile'
+ const input=(k,label,v='',attrs='')=>field(k,label,v,'text','maxlength="100" autocomplete="off" '+attrs)
+ const amount=(k,label,v='')=>field(k,label,v,'number','step="0.01" min="0.01" max="10000000" required inputmode="decimal"')
+ const dataList=(id,arr)=>'<datalist id="'+id+'">'+unique(arr).map(x=>'<option value="'+E(x)+'"></option>').join('')+'</datalist>'
+ const rateLabelFor=z=>units[z.unit]+(z.roll?' · '+z.roll+'″':'')
+ const skuLabel=z=>[z.srNo,z.designNo?'D. '+z.designNo:'',z.shadeNo?'Shade '+z.shadeNo:'',rs(z.rate)].filter(Boolean).join(' · ')
+ const parts=z=>Object.entries(properties).filter(([k])=>z[k]).map(([k,label])=>label+' '+z[k]).join(' · ')
+ const identity=(kind,item)=>kind==='books'?[item.company,item.book].join(' · '):kind==='carpets'?[item.brand,item.quality].join(' · '):item.design
+ function matches(kind,z,q){
+  if(!q)return true
+  if(norm(identity(kind,z)).includes(q))return true
+  if(kind==='books')return z.rows.some(r=>norm([r.srNo,r.designNo,r.shadeNo].join(' ')).includes(q))
+  return kind==='sofas'&&z.sizes.some(a=>a.width===q)
+ }
+ const prices=z=>'<div class="widthPrices">'+z.sizes.map(y=>'<span><b>'+y.width+'″</b>'+rs(y.rate)+'</span>').join('')+'</div>'
+ const table=(cols,body)=>'<div class="scroll"><table class="sheet rateSheet"><thead><tr>'+cols.map(c=>'<th>'+E(c)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'
+ const cells=(arr,columns=[])=>'<tr>'+arr.map((c,j)=>'<td'+(columns[j]?' data-label="'+E(columns[j])+'"':'')+'>'+c+'</td>').join('')+'</tr>'
+ let offset=0
+ function render(){
+  const [kind,add]=pages[page],lists=db.rateLists,list=lists[kind],q=norm(search)
+  const results=list.map((z,i)=>({z,i})).filter(({z})=>matches(kind,z,q)).sort((a,b)=>sortText(identity(kind,a.z),identity(kind,b.z)))
+  const count=results.length,limit=40
+  if(offset>=count)offset=0
+  const rows=results.slice(offset,offset+limit),edit=i=>canManageRates()?b('Edit','rateListEdit',i,'light'):''
+  let body='',counter=''
+  if(kind==='books'){
+   const n=list.reduce((a,z)=>a+z.rows.length,0)
+   counter=unique(list.map(z=>z.company)).length+' companies · '+list.length+' books · '+n+' SKUs'
+   body=table(['Company / Book','Billing','SKUs',''],rows.map(({z,i})=>cells([
+    '<b>'+E(z.book)+'</b>'+small(z.company),E(rateLabelFor(z)),z.rows.length,row(b('View SKUs','rateListView',i)+edit(i))
+   ],['','Billing','SKUs'])).join(''))
+  }else if(kind==='carpets'){
+   counter=list.length+' carpet rates'
+   body=table(['Brand','Quality','MRP','Final rate',''],rows.map(({z,i})=>cells(['<b>'+E(z.brand)+'</b>',E(z.quality),rs(z.mrp),'<b>'+rs(z.rate)+'</b>',edit(i)],['Brand','Quality','MRP','Final rate'])).join(''))
+  }else{
+   counter=list.length+' designs'
+   body=table(['Design name','Width & final rate',''],rows.map(({z,i})=>cells(['<b>'+E(z.design)+'</b>',prices(z),edit(i)],['Design name'])).join(''))
+  }
+  const first=kind==='books'?'Add the company and book once, then enter the rate for each SKU. You can paste rows from Excel.':kind==='carpets'?'Add a brand, quality, MRP and final rate.':'Add a design and its available rates for 26″, 36″ or 52″.'
+  const pager=count>limit?between((offset?b('Previous','rateListPage',offset-limit):'')+small((offset+1)+'–'+Math.min(offset+limit,count)+' of '+count)+(offset+limit<count?b('Next','rateListPage',offset+limit):'')):''
+  return head(page,counter,canManageRates()?p(add,'rateListNew','','plus'):tag('View only'))+box('',between('<h2>'+E(q?'Results for “'+search+'”':kind==='books'?'Catalogue books':'Rate list')+'</h2>'+small('Search above by '+pages[page][2].toLowerCase()))+(count?body+pager:'<div class="empty">'+E(q?'No matches. Clear the search to see all entries.':first)+'</div>'),'rateList')+
+   (canManageRates()?box('',between('<div><h3>Back up all three lists</h3>'+small('Saved in this browser only. Export after entry or before switching devices. Orders are excluded.')+'</div>'+row(b('Export rates','rateListExport')+b('Import rates','rateListImport')))):'')
+ }
+ function viewBook(i,all=false){
+  const z=db.rateLists.books[i],q=all?'':norm(search)
+  const matchAll=norm(identity('books',z)).includes(q)
+  const rows=z.rows.filter(r=>matchAll||norm([r.srNo,r.designNo,r.shadeNo].join(' ')).includes(q))
+  openForm(z.company+' · '+z.book,between(tag(rateLabelFor(z))+(canManageRates()?b('Edit book','rateListEdit',i,'light'):''))+small(parts(z))+
+   table(labels,rows.map(r=>cells(fields.map(k=>k==='rate'?'<b>'+rs(r.rate)+'</b>':E(r[k]||'—')))).join(''))+
+   small(rows.length+' of '+z.rows.length+' SKUs')+(rows.length<z.rows.length?b('View all','rateListAll',i):''),null)
+ }
+ let sequence=0
+ function skuRow(r={},persisted=false){
+  const n=sequence++
+  const inputs=fields.map((k,j)=>'<label><span>'+labels[j]+'</span><input name="sku_'+n+'_'+k+'" value="'+E(r[k]??'')+'" autocomplete="off" '+(k==='rate'?'type="number" inputmode="decimal" step="0.01" min="0.01" max="10000000"':'type="text" maxlength="100"')+'></label>').join('')
+  return '<div class="skuRow" id="rateRow'+n+'" data-saved="'+Number(persisted)+'">'+inputs+b('×','rateListRemove',n,'iconOnly')+'</div>'
+ }
+ function sofaRow(z={},persisted=false){
+  const n=sequence++
+  return '<div class="sofaRow" id="rateRow'+n+'" data-saved="'+Number(persisted)+'">'+select('width_'+n,'Width',widths.map(w=>[w,w+'″']),z.width)+amount('price_'+n,'Final rate ₹',z.rate)+b('×','rateListRemove',n,'iconOnly')+'</div>'
+ }
+ function fromForm(kind,v){
+  if(kind==='books'){
+   const rows=Object.keys(v).filter(k=>/^sku_\d+_srNo$/.test(k)).map(key=>{
+    const prefix=key.slice(0,-4)
+    return Object.fromEntries(fields.map(k=>[k,v[prefix+k]]))
+   })
+   need(!v.pasteRows,'Click Add pasted rows before saving')
+   return {...v,rows}
+  }
+  if(kind==='sofas')return {design:v.design,sizes:Object.keys(v).filter(k=>/^width_\d+$/.test(k)).map(k=>({width:v[k],rate:v['price_'+k.slice(6)]}))}
+  return v
+ }
+ function editor(index=-1){
+  const [kind,add]=pages[page],list=db.rateLists[kind],newItem=index===-1,z=newItem?{}:list[index]
+  need(z,'Entry missing')
+  let body='',title=newItem?add:'Edit '+({books:'book',carpets:'carpet rate',sofas:'design'})[kind]
+  sequence=0
+  if(kind==='books'){
+   const options=Object.entries(units)
+   body=grid(input('company','Company Name',z.company,'required list="companies"')+input('book','Book Name / Collection',z.book,'required')+
+    select('unit','Rate applies to',options,z.unit||'m')+select('roll','Panna width',[['54','54″ / 137 cm'],['48','48″ / 122 cm']],z.roll||'54'))+dataList('companies',list.map(x=>x.company))+
+    details('More label details',grid(Object.entries(properties).map(([k,label])=>field(k,label,z[k],'text','maxlength="400"')).join('')))+
+    '<hr>'+between('<h3>Serial numbers & rates</h3>'+b('Paste from Excel','rateListPasteShow','','light'))+
+    '<div id="pasteArea" hidden>'+hint('Copy rows without headers. Use SKU and Rate, or SKU, D. No., Shade No. and Rate. Old 5-column sheets are accepted; astar codes are ignored.')+area('pasteRows','Paste cells from Excel','',4)+b('Add pasted rows','rateListPaste','','light')+'</div>'+
+    '<div class="skuHeader">'+labels.map(h=>'<b>'+h+'</b>').join('')+'</div><div id="skuRows">'+(newItem?[{}, {}, {}]:z.rows).map(v=>skuRow(v,!newItem)).join('')+'</div>'+
+    row(b('Add SKU','rateListRow','','light','plus')+b('Add 10 rows','rateListTen')+small('Blank rows are skipped.'))
+  }else if(kind==='carpets'){
+   body=grid(input('brand','Brand',z.brand,'required list="carpetBrands"')+input('quality','Quality',z.quality,'required')+amount('mrp','MRP ₹',z.mrp)+amount('rate','Final rate ₹',z.rate))+dataList('carpetBrands',list.map(a=>a.brand))
+  }else{
+   body=input('design','Design name',z.design,'required')+'<div id="sofaSizes">'+(z.sizes||[{width:'26'}]).map(y=>sofaRow(y,!newItem)).join('')+'</div>'+b('Add width','rateListWidth','','light','plus')
+  }
+  if(newItem)body+='<div class="smallspace">'+check('keepEntering','Save and open next entry')+'</div>'
+  openForm(title,body,v=>{
+   need(!volatile,'Saving unavailable. Open the trial directly in Chrome and allow site storage. Your entered rates have not been saved.')
+   need(canManageRates(),'Catalogue changes require owner access');const item=put(db.rateLists,kind,fromForm(kind,v),index);audit((newItem?'Added ':'Edited ')+identity(kind,item))
+   if(newItem){search='';$('#search').value='';offset=0}
+   return identity(kind,item)+' saved'+(kind==='books'?' · '+item.rows.length+' SKUs':'')
+  },kind==='books'?'Save book':'Save rate')
+  const rows=$('#skuRows')
+  // Large book edits stay in the dialog if the operator cancels a close.
+  if(form.addEventListener){
+   const editorNode=form.querySelector('.formhead')
+   const saved=JSON.stringify(values())
+   const dirty=()=>dlg.open&&editorNode.isConnected&&JSON.stringify(values())!==saved
+   const discard=()=>!dirty()||confirm('Discard unsaved entries in this form?')
+   const cancel=e=>{if(!discard())e.preventDefault()}
+   const unload=e=>{if(dirty()){e.preventDefault();e.returnValue=''}}
+   dlg.addEventListener('cancel',cancel)
+   for(const button of form.querySelectorAll('[data-a="dismiss"]')){
+    button.onclick=e=>{if(!discard())e.stopPropagation()}
+   }
+   window.addEventListener('beforeunload',unload)
+   function cleanup(){
+    if(dlg.open&&editorNode.isConnected)return
+    dlg.removeEventListener('close',cleanup)
+    dlg.removeEventListener('cancel',cancel);window.removeEventListener('beforeunload',unload)
+   }
+   dlg.addEventListener('close',cleanup)
+  }
+  if(kind==='books'){
+   const u=form.elements.namedItem('unit'),roll=form.elements.namedItem('roll')
+   function toggle(){roll.closest('label').hidden=roll.disabled=u.value!=='m'}
+   u.onchange=toggle;toggle()
+   rows.onpaste=e=>{
+    const data=e.clipboardData?.getData('text/plain')
+    if(!data?.includes('\t'))return
+    e.preventDefault()
+    const target=form.elements.namedItem('pasteRows')
+    target.value=data;$('#pasteArea').hidden=false
+    try{handle('rateListPaste','')}catch(err){$('#err').innerHTML=hint(err.message,'red')}
+   }
+   rows.onkeydown=e=>{
+    if(e.key!=='Enter'||e.isComposing||e.target.tagName!=='INPUT')return
+    e.preventDefault()
+    const inputs=Array.from(rows.querySelectorAll('input')),next=inputs[inputs.indexOf(e.target)+1]
+    if(next)next.focus();else appendRows([{}])
+   }
+  }
+  if(kind==='sofas')widthButton()
+ }
+ function continueEntry(v){
+  if(!isPage(page)||!v.keepEntering)return
+  editor()
+  const el=k=>form.elements.namedItem(k)
+  el('keepEntering').checked=true
+  if(page==='Add Full Catalogue'){
+   el('company').value=v.company
+   el('unit').value=v.unit
+   el('roll').value=v.roll||'54'
+   el('unit').onchange()
+   el('book').focus()
+  }else if(page==='Carpet Rates'){
+   el('brand').value=v.brand;el('quality').focus()
+  }else el('design').focus()
+ }
+ function appendRows(rows){
+  const next=sequence
+  $('#skuRows').insertAdjacentHTML('beforeend',rows.map(r=>skuRow(r)).join(''))
+  $('#rateRow'+next).querySelector('input').focus()
+ }
+ function widthButton(){
+  form.querySelector('[data-a="rateListWidth"]').hidden=$('#sofaSizes').children.length>=3
+ }
+ function backupImport(){
+  let parsed=null
+  openForm('Import rate lists',hint('Adds missing entries to all three lists. Existing orders stay unchanged. Conflicting entries stop the import.')+
+   field('backup','Rates backup','','file','required accept=".json,application/json"')+'<div id="importInfo" role="status"></div>'+pin()+field('reason','Reason','','text','required'),v=>{
+    auth(v);need(v.reason,'Enter a reason');need(parsed,'Choose a valid rates backup first')
+    need(!volatile,'Saving unavailable. Open the trial directly in Chrome and allow site storage.')
+    db.rateLists=merge(db.rateLists,parsed)
+    db.rateImports??=[];db.rateImports.push({at:now(),reason:v.reason,by:'Owner'})
+    return 'Rates imported'
+   },'Import rates')
+  const input=form.elements.namedItem('backup'),info=$('#importInfo')
+  input.onchange=async()=>{
+   const file=input.files[0];parsed=null;info.textContent=''
+   if(!file)return
+   try{
+    need(file.size<=10000000,'Rates file is too large')
+    const incoming=JSON.parse(await file.text())
+    if(input.files[0]!==file)return
+    const res=merge(db.rateLists,incoming)
+    const diff=Object.keys(res).map(k=>res[k].length-db.rateLists[k].length)
+    info.textContent='New entries · '+diff[0]+' books, '+diff[1]+' carpet rates, '+diff[2]+' sofa designs'
+    parsed=incoming
+   }catch(e){if(input.files[0]===file)info.textContent=e.message}
+  }
+ }
+ function handle(a,v){
+  switch(a){
+   case 'rateListNew':return editor()
+   case 'rateListEdit':return editor(Number(v))
+   case 'rateListView':return viewBook(Number(v))
+   case 'rateListAll':return viewBook(Number(v),true)
+   case 'rateListRow':return appendRows([{}])
+   case 'rateListTen':return appendRows(Array.from({length:10},()=>({})))
+   case 'rateListPasteShow':$('#pasteArea').hidden=false;form.elements.namedItem('pasteRows').focus();return
+   case 'rateListPaste':{
+    const input=form.elements.namedItem('pasteRows'),batch=parsePaste(input.value)
+    for(const r of $('#skuRows').children){
+     if(!Array.from(r.querySelectorAll('input')).some(el=>el.value.trim()))r.dataset.empty='1'
+    }
+    $('#skuRows').querySelectorAll('[data-empty="1"]').forEach(r=>r.remove())
+    input.value='';$('#pasteArea').hidden=true;$('#err').textContent='';return appendRows(batch)
+   }
+   case 'rateListRemove':{
+    const r=$('#rateRow'+Number(v))
+    if(r.dataset.saved==='1'&&!confirm('Remove this row when you save?'))return
+    r.remove()
+    if($('#sofaSizes'))widthButton()
+    return
+   }
+   case 'rateListWidth':{
+    const used=Array.from($('#sofaSizes').querySelectorAll('select')).map(el=>el.value)
+    need(used.length<3,'All widths added')
+    $('#sofaSizes').insertAdjacentHTML('beforeend',sofaRow({width:widths.find(w=>!used.includes(w))}))
+    widthButton();$('#sofaSizes').lastElementChild.querySelector('input').focus();return
+   }
+   case 'rateListPage':offset=Number(v);draw();scrollTo(0,0);return
+   case 'rateListExport':return download('Gayatri-rates-'+day()+'.json',JSON.stringify({format:'gayatri-rates-1',lists:db.rateLists},null,2),'application/json')
+   case 'rateListImport':return backupImport()
+  }
+ }
+ const basis=(type,r)=>r.mode==='area'?(type==='Roman'?'mechanism':'area'):r.mode==='piece'?'piece':'m'
+ const forCompany=(books,company,unit)=>books.filter(z=>(!unit||z.unit===unit)&&norm(z.company)===norm(company)).sort((a,b)=>sortText(a.book,b.book))
+ function lookup(books,unit,company,book,srNo){
+  const found=forCompany(books,company,unit).find(z=>norm(z.book)===norm(book))
+  const sku=found?.rows.find(r=>norm(r.srNo)===norm(srNo))
+  if(!sku)return null
+  const codes=W.catalogueOf({...sku,company:found.company,book:found.book})
+  delete codes.astarCode
+  return {...codes,rate:sku.rate,...(found.roll?{roll:found.roll}:{})}
+ }
+ function picker(books,existing){
+  if(!books.length)return {html:'',sync(){},validate(){}}
+  const html='<div id="rateSelector" class="rateSelector">'+between('<b>Book rates</b>'+check('manualRates','Manual entry',existing))+
+   '<div id="rateDropdowns">'+grid(input('pickCompany','Company Name','','list="pickCompanies"')+select('pickBook','Book Name',[]))+
+   '<datalist id="pickCompanies"></datalist>'+select('pickSKU','SKU / Sr. No.',[])+'<div id="rateChoice" aria-live="polite"></div></div></div>'
+  const el=k=>form.elements.namedItem(k)
+  const opts=(target,items,placeholder)=>{
+   target.innerHTML='<option value="">'+E(placeholder)+'</option>'+items.map(([v,label,disabled])=>'<option value="'+E(v)+'"'+(disabled?' disabled':'')+'>'+E(label)+'</option>').join('')
+   target.value='';target.disabled=!items.length
+  }
+  let previousUnit,previousCompany,previousBook,previousSKU,selectedBook,linked=false,hasBooks=false
+  function clear(){
+   for(const k of Object.keys(W.catalogueFields))if(k!=='astarCode')el(k).value=''
+   el('rate').value=''
+   $('#rateChoice').textContent=''
+  }
+  function sync(type,r){
+   const unit=basis(type,r),byCompany=el('pickCompany'),byBook=el('pickBook'),bySKU=el('pickSKU')
+   if(previousUnit!==unit){
+    if(linked)clear()
+    const companies=unique(books.map(b=>b.company))
+    hasBooks=books.some(b=>b.unit===unit)
+    $('#pickCompanies').innerHTML=companies.map(name=>'<option value="'+E(name)+'"></option>').join('')
+    byCompany.value='';previousCompany=undefined;previousUnit=unit
+   }
+   const active=hasBooks&&!el('manualRates').checked
+   $('#rateSelector').hidden=!hasBooks
+   $('#rateDropdowns').hidden=!active
+   for(const k of Object.keys(W.catalogueFields)){
+    el(k).readOnly=active&&['company','book','srNo'].includes(k)
+    el(k).closest('label').hidden=active&&['company','book','srNo'].includes(k)
+   }
+   el('rate').readOnly=active
+   if(active!==linked){
+    if(active){clear();byCompany.value='';previousCompany=undefined}
+    linked=active
+   }
+   if(!active)return
+   if(previousCompany!==norm(byCompany.value)){
+    previousCompany=norm(byCompany.value)
+    const matches=forCompany(books,previousCompany)
+    const options=matches.map(z=>[z.book,z.book+(z.unit===unit?'':' · '+units[z.unit]),z.unit!==unit])
+    opts(byBook,options,matches.length?(matches.some(z=>z.unit===unit)?'Choose book':'Different billing unit'):previousCompany?'No matching books':'Choose company first')
+    previousBook=undefined
+   }
+   if(previousBook!==byBook.value){
+    previousBook=byBook.value
+    selectedBook=forCompany(books,byCompany.value,unit).find(z=>z.book===byBook.value)
+    const rows=selectedBook?[...selectedBook.rows].sort((a,b)=>sortText(a.srNo,b.srNo)):[]
+    opts(bySKU,rows.map(z=>[z.srNo,skuLabel(z)]),rows.length?'Choose SKU / serial number':'Choose book first')
+    previousSKU=undefined
+   }
+   if(previousSKU!==bySKU.value){
+    previousSKU=bySKU.value;clear()
+    if(!selectedBook||!previousSKU)return
+    const match=lookup(books,unit,byCompany.value,byBook.value,previousSKU)
+    need(match,'Select a valid SKU')
+    for(const [k,value] of Object.entries(match))el(k).value=String(value)
+    $('#rateChoice').innerHTML=hint(rateLabelFor(selectedBook)+' · '+rs(match.rate)+(selectedBook.notes?' · '+selectedBook.notes:''),'good')
+   }
+  }
+  function validate(v){
+   if(!linked)return
+   const match=lookup(books,basis(v.type,db.rules[v.type]),v.pickCompany,v.pickBook,v.pickSKU)
+   need(match,'Select company, book and SKU, or choose Manual entry')
+   need(!match.roll||String(v.roll)===match.roll,'Panna width differs from this book. Switch to Manual entry to change it.')
+   Object.assign(v,match,{designNo:v.designNo??match.designNo,shadeNo:v.shadeNo??match.shadeNo})
+  }
+  return {html,sync,validate}
+ }
+ return {empty,continueEntry,normalise,put,parsePaste,fromForm,merge,isPage,searchHint,render,handle,picker,lookup,basis,forCompany,prices,resetPage:()=>offset=0}
+})()
+
+// Local rehearsal of the measurement role. Real separate-device accounts require server-side authentication
+// and a shared state endpoint; never regard a client-side trial PIN as an access control.
+const MeasurementDesk=(()=>{
+ let active=false
+ const isActive=()=>active
+ const orders=()=>db.orders.filter(o=>o.token&&!o.closed&&!o.confirmed&&o.visit?.staff==='Measurement')
+ function assigned(id){const o=orders().find(z=>z.id===id);need(o,'This order is not in the measurement queue');return o}
+ function quote(o){
+  need(o.lines.length&&o.lines.every(l=>l.actual),'Enter every actual window size first')
+  const rooms=new Map()
+  for(const l of o.lines){
+   const q=rateCalc({...l.spec,...l.actual,qty:l.spec.qty||''},l.roughRule).q
+   rooms.set(l.room,rnd((rooms.get(l.room)||0)+q.total))
+  }
+  const amount=rnd([...rooms.values()].reduce((a,b)=>a+b,0))
+  return {rooms:[...rooms],amount,text:['Site estimate · '+o.no,o.contact.name,...[...rooms].map(([r,n])=>r+' — '+rs(n)),'Total '+rs(amount),'Subject to counter confirmation. GST extra if applicable.'].join('\n')}
+ }
+ function login(){
+  openForm('Measurement staff · trial login',hint('Separate staff screen for same-browser practice. Live phone-to-counter sync requires a cloud connection.')+field('staffPin','Measurement trial PIN','','password','required inputmode="numeric"')+small('Practice PIN: 2468'),v=>{
+   need(v.staffPin==='2468','Incorrect measurement trial PIN')
+  },'Sign in')
+  const original=saveForm
+  saveForm=(v,o)=>{original(v,o);active=true;page='Measurement Staff';selected='';return 'Measurement desk opened'}
+ }
+ function render(){
+  const name=db.staff.Measurement?.[0]||'Measurement staff',o=selected?orders().find(x=>x.id===selected):null
+  const notice=hint('Practice on this browser. Staff phone and counter will need a shared cloud database.','amber')
+  if(!o)return head('Measurement visits',name,b('Sign out','measureLogout'))+notice+box('Assigned site visits',each(orders(),o=>box('',between('<div><b>'+E(title(o))+'</b><p>'+E(o.contact.address)+'</p>'+small(date(o.visit.when))+'</div>'+p('Open visit','measureOpen',o.id))+small(o.lines.filter(l=>l.actual).length+' / '+o.lines.length+' measured')),'No assigned visits'))
+  const complete=o.lines.length&&o.lines.every(l=>l.actual)
+  return head(title(o),o.contact.address,b('All visits','measureBack'))+notice+box('Window measurements',each(o.lines,l=>'<div class="log">'+between('<b>'+E(ref(l))+'</b>'+tag(l.actual?'Measured':'Pending',l.actual?'good':'amber'))+small(dim(l.actual||l.rough))+(l.actual?tag('Locked · contact owner','good'):row(b('Enter measurement','measureSize',l.id,'light')))+'</div>'))+(complete?box('Site estimate',quote(o).rooms.map(([r,n])=>pair(r,rs(n))).join('')+pair('Total',rs(quote(o).amount))+small('Subject to counter confirmation. GST extra if applicable.')+row(p('Share estimate','measureShare')+b('Print','measurePrint'))):box('Site estimate',small('Enter all actual sizes to generate the estimate.')))
+ }
+ function measure(o,l){
+  const d=l.actual||l.rough
+  openForm('Site measurement',hint(ref(l))+grid(num('w','Width',d.w)+num('h','Height',d.h)+select('unit','Unit',['in','cm','mm','ft'],d.unit))+area('note','Measurement notes',d.note||'',2)+check('checked','Size checked on site'),(v,current)=>{
+   need(v.checked,'Confirm the size check')
+   const a=assigned(current.id),actual=W.size({...d,w:v.w,h:v.h,unit:v.unit,note:v.note,qty:0})
+   rateCalc({...l.spec,...actual,qty:l.spec.qty||''},l.roughRule)
+   const saved=act(a,'actual',{line:l.id,...actual},'Measurement');line(saved,l.id).measuredBy=a.visit.name||db.staff.Measurement[0];log(saved,(db.staff.Measurement?.[0]||'Measurement')+' measured '+ref(l)+' · '+dim(actual))
+   return 'Measurement saved'
+  },'Save size',v=>{
+   const q=rateCalc({...l.spec,...d,w:v.w,h:v.h,unit:v.unit,qty:l.spec.qty||''},l.roughRule).q
+   return hint('Estimate '+rs(q.total)+' · '+q.qty+' '+q.unit)
+  })
+ }
+ function handle(a,v){
+  if(!active){need(a==='measureLogin','Sign in first');return login()}
+  switch(a){
+   case 'menu':$('#side').classList.toggle('shown');return
+   case 'dismiss':return dlg.close()
+   case 'measureBack':selected='';return draw()
+   case 'measureOpen':assigned(v);selected=v;return draw()
+   case 'measureLogout':return openForm('Return to counter',pin(),v=>{auth(v);active=false;selected='';page='Today'},'Sign out')
+   case 'measureSize':{const o=assigned(selected),l=line(o,v);need(l&&!l.actual,'Saved measurements require an owner correction at the counter');return measure(o,l)}
+   case 'measurePrint':{const o=assigned(selected);$('#paper').innerHTML='<h1>Shree Gayatri Furnishing Hub</h1><pre>'+E(quote(o).text)+'</pre>';return window.print()}
+   case 'measureShare':{const o=assigned(selected),s=quote(o).text;return openForm('Share site estimate',hint('Room totals only. Confirm the number before opening WhatsApp.')+phone('to','Customer mobile',o.contact.phone)+area('body','Message',s,6)+b('Open WhatsApp','measureWhatsApp'),null)}
+   case 'measureWhatsApp':{const v=values();need(ten(v.to),'Enter ten-digit mobile');return window.open('https://wa.me/91'+v.to+'?text='+encodeURIComponent(v.body),'_blank','noopener,noreferrer')}
+   default:throw Error('Unavailable in measurement mode')
+  }
+ }
+ return {isActive,restore:v=>active=v,orders,quote,login,render,handle}
+})()
+
+// V5. Owner permissions in this offline rehearsal are local UI controls, not server authentication.
+let sheetMode='',ownerUntil=0,ownerTimer,formTitle='',requiresOwnerForm=false,ownerSection='Overview'
+const verifiedInputs=new WeakSet(),newSecrets=new WeakMap()
+function ownerActive(){return Date.now()<ownerUntil}
+function endOwner(){ownerUntil=0;clearTimeout(ownerTimer);ownerSection='Overview'}
+function touchOwner(){
+ ownerUntil=Date.now()+10*60000
+ clearTimeout(ownerTimer)
+ ownerTimer=setTimeout(()=>{if(!ownerActive()){endOwner();if(dlg.open)dlg.close();if(page==='Owner Centre')page='Today';draw();toast('Owner access locked after 10 minutes')}},600050)
+}
+function captureMode(){return {until:ownerUntil,mode:sheetMode,staff:MeasurementDesk.isActive(),section:ownerSection}}
+function restoreMode(a){ownerUntil=a.until;sheetMode=a.mode;ownerSection=a.section;MeasurementDesk.restore(a.staff)}
+function actorName(){return MeasurementDesk.isActive()?(db?.staff?.Measurement?.[0]||'Measurement'):ownerActive()?'Owner':'Counter'}
+function canManageRates(){return ownerActive()||db.permissions?.rates!==false}
+function ownerPinField(){return field('pin','Owner PIN','','password','required inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="off"')}
+function checkOwner(v){need(db.ownerAuth?verifiedInputs.has(v):v.pin==='1234','Incorrect owner PIN')}
+async function pinSecret(pinValue,salt){
+ const enc=s=>Uint8Array.from(s,c=>c.charCodeAt(0))
+ const material=await crypto.subtle.importKey('raw',enc(pinValue),'PBKDF2',false,['deriveBits'])
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc(salt),iterations:180000},material,256)
+ return Array.from(new Uint8Array(bits),v=>v.toString(16).padStart(2,'0')).join('')
+}
+async function preflightPin(v){
+ const conf=db.ownerAuth
+ if(conf){need(await pinSecret(v.pin,conf.salt)===conf.hash,'Incorrect owner PIN');verifiedInputs.add(v)}
+ else checkOwner(v)
+ if(v.newPin){
+  need(/^\d{4,8}$/.test(v.newPin)&&v.newPin===v.repeatPin&&v.newPin!==v.pin,'Enter a different matching PIN of 4–8 digits')
+  const salt=uid();newSecrets.set(v,{salt,hash:await pinSecret(v.newPin,salt)})
+ }
+}
+function audit(what,o,by=actorName()){
+ db.auditTrail??=[];db.auditTrail.unshift({at:now(),by,what,no:o?.no||''})
+}
+function migrateNames(data){
+ const fix=s=>typeof s==='string'?s.replace(/\bParthiv\b(?!\s+Bhai\b)/gi,'Parthiv Bhai'):s
+ for(const crew of Object.values(data.staff||{}))crew[0]=fix(crew[0])
+ for(const o of data.orders||[]){
+  o.salesman=fix(o.salesman)
+  if(o.visit)o.visit.name=fix(o.visit.name)
+  for(const l of o.lines||[])for(const k of ['fitterName','tailorName','measuredBy'])if(l[k])l[k]=fix(l[k])
+  for(const y of o.pay||[])if(y.by)y.by=fix(y.by)
+  for(const a of o.events||[]){a.n=fix(a.n);if(a.by)a.by=fix(a.by)}
+ }
+ for(const e of data.auditTrail||[])e.by=fix(e.by)
+}
+function renderAccess(){
+ const h=$('#access')
+ if(!h)return
+ h.innerHTML=MeasurementDesk.isActive()?'':ownerActive()?b('Lock owner','ownerLock','','light','owner'):b('Admin','ownerOpen','','light','owner')
+}
+function quoteFor(l){return l.final||(l.actual?rateCalc({...l.spec,...l.actual,qty:l.spec.qty||''},l.roughRule).q:l.roughQuote)}
+function lineFees(l){return l.actual&&!l.final?rateCalc({...l.spec,...l.actual,qty:l.spec.qty||''},l.roughRule).fees:l.fees||{}}
+function estimatePhase(o){return finalised(o)?'Final':o.lines.some(l=>l.actual)?o.lines.every(l=>l.actual)?'Measured':'Part measured':'Rough'}
+function recordRevision(o,v,what,old){
+ const reason=v.changeReason?.trim()
+ o.rev++;db.v++
+ if(W.locked(o)){
+  o.measuredAt??=now()
+  o.revisions??=[];o.revisions.push({at:now(),by:'Owner',what,reason,old:clone(old),before:total(o)})
+  log(o,'Owner approved · '+what+' · '+reason)
+ }
+}
+function permitEdit(o,v){
+ need(o&&!o.closed,'Closed or cancelled order is read-only')
+ if(W.locked(o)){auth(v);need(v.changeReason?.trim(),'Enter the reason for this one change')}
+}
+function lockStrip(o){
+ if(o.cancelled)return hint('Cancelled · '+o.cancelled.reason+' · Refund note: '+o.cancelled.refund,'red')
+ if(o.closed)return hint('Closed · read-only')
+ return '<div class="lockStrip">'+(W.locked(o)?tag('Measurement locked','amber')+small('Each change needs owner PIN and reason.'):tag('Editable','good')+small('Locks on the first saved site size.'))+
+ (o.revisions?.length?b('Revision history','ownerHistory','','plain'):'')+(ownerActive()?b('Order controls','ownerOrder','','light'):'')+'</div>'
+}
+function ownerFields(o,l,product=false){
+ if(!W.locked(o))return ''
+ return '<div class="permission">'+hint('Owner approval for this save only. The order stays locked.','amber')+
+ (product&&o.confirmed?check('verifiedSize',l?'I verified the site size and revised charges':'I verified this new item at the site'):'')+
+ (l&&o.confirmed?check('allowRework',product?'If specifications change, reopen this item for production. Rates alone keep progress.':'Remove this item from production and reconcile its reserved stock.'):'')+
+ grid(field('changeReason','Reason for change','','text','required maxlength="300"')+pin())+'</div>'
+}
+function checkOrderMoney(o){
+ const quote=total(o)
+ need(Number.isFinite(quote)&&quote>=approved(o),'New total is below payments received. Correct receipts first.')
+ if(o.token||pending(o)?.kind==='Token')need(quote>=1000&&o.lines.length,'The order must still cover the ₹1,000 token')
+ if(o.confirmed){
+  o.agreedTotal=rnd(1000+rnd((quote-1000)*.8))
+  const y=pending(o)
+  if(y&&(y.kind==='Advance'&&y.amount>W.ask80(o)||y.kind==='Balance'&&(!W.delivered(o)||y.amount>due(o)))){
+   y.status='superseded';log(o,'Unpaid '+y.kind+' request withdrawn after revision')
+  }
+ }
+}
+function releaseReservation(l){
+ if(!l.stock)return
+ const stock=object(db.stock,l.stock)
+ need(stock&&stock.reserved+1e-7>=l.reservedQty,'Check the reserved roll before revising this item')
+ stock.reserved=rnd(stock.reserved-l.reservedQty)
+ if(l.cut||l.delivered)stock.qty=rnd(stock.qty-l.reservedQty)
+}
+function workSpec(l){
+ const s=l.spec,d=l.actual||l.rough
+ return JSON.stringify([l.type,l.room,l.opening,l.design,l.shade,...Object.values(W.catalogueOf(l)),+d.w,+d.h,d.unit,+d.pieces,d.roll,+d.coverage||0,+d.panna||0,+s.qty||0,s.thick||'',s.channel||'',!!s.fit,!!s.stitch,+s.lining>0])
+}
+function reviseProduct(o,input,replace=''){
+ permitEdit(o,input)
+ const old=replace?line(o,replace):null
+ need(!replace||old,'Product no longer exists')
+  const rule=old?.type===input.type&&!(old.type==='Roman'&&old.roughRule.mode==='area')?old.roughRule:db.rules[input.type]
+ need(rule,'Choose a product')
+ const v=cleanProduct(input,rule)
+ if(byWidth(rule)&&v.coverage==null)v.coverage=String(v.roll)==='54'?rule.cover54:rule.cover48
+ const c=rateCalc(v,rule)
+ need(v.room&&v.opening,'Enter room and window / reference')
+ need(!o.lines.some(l=>l.id!==replace&&nm(l.room)===nm(v.room)&&nm(l.opening)===nm(v.opening)&&l.type===v.type),'This window and product already exist. Edit that line or change the reference.')
+ if(v.qty||v.panna){need(v.override,'Give a reason for the quantity override');auth(input)}
+ delete v.pin
+ const built=W.buildLine({rules:{[v.type]:rule}},{...v,...c.d,rate:c.rate,lining:c.lining,extra:c.extra,track:W.sewn(v.type,rule)&&rule.mode!=='roman',install:!!v.fit},()=>replace||uid())
+ Object.assign(built,{opening:v.opening,spec:{...v,...W.catalogueOf(built)},fees:c.fees,channelType:v.channel||'',instructions:v.note||''})
+ if(old?.actual||o.confirmed){
+  built.actual={...built.rough,qty:0,note:old?.actual?.note||''}
+  built.measuredBy=old?.measuredBy||'Owner'
+  built.measure=built.track?'site':'confirmed'
+  if(old?.actual)built.rough={...old.rough}
+ }
+ let changed=false,newLine=built
+ if(o.confirmed){
+  need(input.verifiedSize,'Verify the measured size and revised price')
+  const changedSpec=old&&workSpec(old)!==workSpec(built)
+  if(changedSpec){
+   need(input.allowRework,'Confirm that the changed item will reopen for production')
+   changed=true
+  }
+  if(old&&!changed){
+   newLine={...old,...built,measure:old.measure}
+   if(old.pending)newLine.pending={...old.pending,mechanismRate:c.d.mechanismRate}
+  }
+  Object.assign(newLine,{final:{...c.q,version:rule.version},finalRule:clone(rule),finalBillQty:+v.qty||0,finalRate:c.rate,finalLining:c.lining,finalExtra:c.extra})
+ }
+ const was=old?quoteFor(old).total:0
+ const what=(old?'Edited ':'Added ')+ref(newLine)+' · '+rs(was)+' to '+rs(c.q.total)
+ recordRevision(o,input,what,old||{})
+ if(changed){releaseReservation(old);log(o,'Reopened for production · '+ref(newLine))}
+ if(old)o.lines.splice(o.lines.indexOf(old),1,newLine);else o.lines.push(newLine)
+ checkOrderMoney(o)
+ if(!W.locked(o))log(o,what)
+ else o.revisions.at(-1).after=total(o)
+ return o
+}
+function removeProduct(o,id,v){
+ permitEdit(o,v)
+ const l=line(o,id);need(l,'Product no longer exists')
+ if(o.confirmed)need(v.allowRework,'Confirm the removal of this production item')
+ const what='Removed '+ref(l)+' · '+rs(quoteFor(l).total)
+ recordRevision(o,v,what,l);releaseReservation(l);o.lines=o.lines.filter(z=>z.id!==id)
+ checkOrderMoney(o)
+ if(!W.locked(o))log(o,what);else o.revisions.at(-1).after=total(o)
+ return 'Product removed'
+}
+// One compact sheet, with a deliberately separate room-only customer renderer.
+function moneySummary(o){
+ const net=rnd(rooms(o).reduce((n,r)=>n+r[1],0)+(o.adjustment||0))
+ return '<div class="sheetTotals">'+[['Grand total',total(o)],['Received',approved(o)],['Balance',due(o)]].map(([k,v])=>'<div>'+E(k)+'<b>'+rs(v)+'</b></div>').join('')+'</div>'+
+ (o.adjustment||o.taxPct?'<div class="billNotes">'+E([o.adjustment?'Discount '+rs(-o.adjustment):'',o.taxPct?'GST '+o.taxPct+'% · '+rs(rnd(total(o)-net)):''].filter(Boolean).join('   ·   '))+'</div>':'')
+}
+function chargeRows(l){
+ const q=quoteFor(l),f=lineFees(l),s=l.spec,d=l.actual||l.rough
+ const rows=[]
+ function charge(name,qty,rate,amount){rows.push('<tr><td>'+E(name)+'</td><td>'+E(qty)+(rate!=null?' × '+rs(rate):'')+'</td><td>'+rs(amount)+'</td></tr>')}
+ charge(q.unit==='m'&&W.sewn(l.type,l.roughRule)?l.type==='Sheer'?'Sheer':'Cloth':l.type,q.qty+' '+q.unit,l.finalRate??l.roughRate,q.base)
+ if(q.lining)charge('Astar',q.qty+' m',l.finalLining??l.roughLining,q.lining)
+ if(q.mechanism)charge('Mechanism',q.mechanism.qty+' sq ft',d.mechanismRate,q.mechanism.total)
+ if(f.stitch)charge('Stitching',q.totalPanna??q.panna*d.pieces,s.stitchRate,f.stitch)
+ if(f.channel)charge(l.channelType||'Channel',(q.channelSize?.feet??W.channelSize(d).feet)+' ft',s.channelRate,f.channel)
+ if(f.fit)charge('Fitting','',null,f.fit)
+ if(f.other)charge('Other','',null,f.other)
+ return '<table class="chargeRows"><tbody>'+rows.join('')+'</tbody></table>'
+}
+function roomBlock(o,name,amount){
+ const lines=o.lines.filter(l=>l.room===name)
+ return '<section class="roomBlock"><div class="roomHeading"><h2>'+E(name)+'</h2><strong>'+rs(amount)+'</strong></div>'+lines.map(l=>{
+  const q=quoteFor(l),d=l.actual||l.rough,c=W.catalogueOf(l)
+  const info=[c.company,c.book,c.srNo?'Sr. '+c.srNo:'',c.designNo?'D. '+c.designNo:'',c.shadeNo?'Shade '+c.shadeNo:'',l.design,l.shade,c.astarCode?'Astar '+c.astarCode:''].filter(Boolean)
+  return '<article><div class="between"><strong>'+E(l.opening+' · '+l.type)+'</strong><b>'+rs(q.total)+'</b></div>'+
+   (info.length?'<p>'+E(info.join(' · '))+'</p>':'')+'<div class="measureCell">'+E([dim(d),d.pieces+' pc',q.panna?(q.totalPanna??q.panna*d.pieces)+' panna':'',l.delivered?'Delivered':l.actual?'Measured':'Rough'].filter(Boolean).join(' · '))+'</div>'+
+   (l.pending?hint('Fitter hold · '+dim(l.pending),'red'):'')+chargeRows(l)+
+   (l.instructions?'<p class="workMemo">'+E(l.instructions)+'</p>':'')+'</article>'
+ }).join('')+'<div class="roomFoot">'+pair('Room total',rs(amount))+'</div></section>'
+}
+function sheetContent(o,customer){
+ const list=rooms(o)
+ const meta=[o.no,estimatePhase(o)+' estimate',date(o.created),'Due '+date(o.dueDate)]
+ const heading='<div class="sheetTop"><div><small>Shree Gayatri Furnishing Hub</small><h2>'+E(o.contact.name)+'</h2><p>'+E(meta.join(' · '))+'</p>'+(!customer?small([o.contact.phone,o.contact.address,o.salesman?'Sales · '+o.salesman:'',o.visit?'Measurement · '+o.visit.name:''].filter(Boolean).join(' · ')):'')+'</div><div>'+moneySummary(o)+'</div></div>'
+ const receipts=o.pay.filter(y=>y.status==='approved').map(y=>E([y.kind,rs(y.amount),date(y.approvedAt||y.at),y.by].filter(Boolean).join(' · ')))
+ return '<div class="quoteSheet'+(customer?' clientSheet':'')+'">'+heading+
+ (o.cancelled?hint('Cancelled','red'):'')+
+ (customer?'<div class="clientRows">'+each(list,([name,num])=>pair(name,rs(num)),'No products yet')+'</div>':
+ (receipts.length?'<div class="receipts">'+receipts.join(' &nbsp; | &nbsp; ')+'</div>':'')+
+ '<div class="roomGrid">'+each(list,([name,amt])=>roomBlock(o,name,amt),'No products yet')+'</div>'+
+ (o.requirements?'<p class="billNotes">'+E(o.requirements)+'</p>':''))+'</div>'
+}
+function glancePage(o,customer){
+ return '<div class="sheetBar">'+row(b('Back to order','backOrder')+b('Workshop sheet','glance',o.id,customer?'':'light')+b('Customer view','customerView','',customer?'light':''))+
+ row(customer&&!o.cancelled?b('WhatsApp estimate','msg','estimate','green','chat')+p('Print estimate','printSheet'):p('Print workshop sheet','printSheet'))+'</div>'+sheetContent(o,customer)
+}
+function printSheet(o,customer){
+ $('#paper').innerHTML='<div class="copyMark">'+(customer?'CUSTOMER ESTIMATE':'WORKSHOP COPY · INTERNAL')+' · TRIAL</div>'+sheetContent(o,customer)
+ window.print()
+}
+function ownerLogin(){
+ openForm('Owner Centre',hint('Unlock admin tools for this browser. Access locks after 10 minutes of inactivity.')+pin(),v=>{auth(v);touchOwner();ownerSection='Overview';sheetMode='';selected='';page='Owner Centre';search='';$('#search').value='';return 'Owner access opened'},'Open Owner Centre')
+}
+function ownerForm(...args){openForm(...args);requiresOwnerForm=true}
+function ownerView(){
+ if(!ownerActive())return box('Owner Centre',p('Sign in','ownerOpen'))
+ const active=db.orders.filter(o=>!o.closed),orders=db.orders.filter(o=>!o.cancelled),confirmed=orders.filter(o=>o.confirmed)
+ const sums=(os,fn)=>rnd(os.reduce((n,o)=>n+fn(o),0))
+ const tabs=['Overview','Orders & payments','Controls','Activity & backup']
+ const top=head('Owner Centre','Shree Gayatri Furnishing Hub · Curtain Department',b('Lock & return','ownerLock','','light','owner'))+'<div class="tabs row adminTabs">'+tabs.map(t=>b(t,'ownerTab',t,t===ownerSection?'primary':'')).join('')+'</div>'
+ const ownerRow=o=>'<div class="ownerRow"><div>'+b(title(o),'open',o.id,'aslink')+small(next(o).label+' · '+date(o.dueDate))+'</div><b>'+rs(total(o))+'</b>'+b('Manage','ownerManage',o.id,'light')+'</div>'
+ if(ownerSection==='Overview'){
+  const cards=[['Open orders',active.length],['Confirmed sales',rs(sums(confirmed,total))],['Received',rs(sums(orders,approved))],['To collect',rs(sums(confirmed,due))]]
+  const approvals=active.filter(o=>pending(o)||['confirm','correct'].includes(next(o).id)),issues=active.filter(o=>late(o)||next(o).group==='Holds')
+  return top+'<div class="stats">'+cards.map(([k,n])=>'<div class="stat">'+E(k)+'<strong>'+E(n)+'</strong></div>').join('')+'</div>'+
+   '<div class="split"><div>'+box('Waiting for you',each(approvals,o=>job(o),'No approvals waiting'))+box('Overdue & on hold',each(issues,ownerRow,'No delayed work'))+'</div><div>'+
+   box('Collections by receiver',owners.map(n=>pair(n,rs(sums(orders,o=>o.pay.filter(y=>y.status==='approved'&&y.by===n).reduce((amt,y)=>amt+y.amount,0))))).join('')+small('Includes token and balance receipts. Cancelled orders are excluded.'))+
+   box('Workshop load',[...new Set(active.map(o=>next(o).group))].map(g=>pair(g,active.filter(o=>next(o).group===g).length)).join('')+row(b('Open workshop','nav','Workshop')))+
+   box('Approvals',pair('Advance collection',db.advanceApproval?'Approval':'Direct')+b('Edit setting','advanceSetting','','plain'))+'</div></div>'
+ }
+ if(ownerSection==='Orders & payments'){
+  return top+box('Orders',each(active,ownerRow,'No active orders'))+box('Outstanding after confirmation',each(confirmed.filter(o=>due(o)>0),o=>pair(title(o),rs(due(o))),'No balance due'))+
+  box('Cancellations',each(db.orders.filter(o=>o.cancelled),o=>'<div class="log">'+b(title(o),'open',o.id,'aslink')+small(o.cancelled.reason+' · '+o.cancelled.refund)+'</div>','No cancellations'))
+ }
+ if(ownerSection==='Controls')return top+'<div class="adminCards">'+
+ box('Staff access',pair('Counter catalogue entry',canCounter('rates')?'Allowed':'Owner only')+pair('Counter advances',canCounter('receipts')?'Allowed':'Owner only')+pair('Measurement login',canCounter('measure')?'Allowed':'Off')+row(b('Permissions','ownerAccess','','light')+b('Contacts','contacts')))+
+ box('Pricing & catalogue',pair('Catalogue books',db.rateLists.books.length)+pair('Product formulas',W.types.length)+row(b('Catalogue','nav','Add Full Catalogue')+b('Edit formulas','nav','Settings')))+
+ box('Payments & stock',pair('Advance approval',db.advanceApproval?'On':'Off')+pair('Fabric rolls',db.stock.length)+row(b('Advance setting','advanceSetting')+b('Receive','stock')+b('Adjust stock','ownerAdjust')))+
+ box('WhatsApp & access',pair('Owner PIN',db.ownerAuth?'Custom':'Trial default')+pair('Session lock','10 minutes')+row(b('Change PIN','ownerPin','','light')+b('WhatsApp defaults','prefs')))+
+ '</div>'
+ const events=(db.auditTrail||[]).concat(db.orders.flatMap(o=>(o.events||[]).map(e=>({at:e.at,no:o.no,by:e.by||'Trial',what:e.n})))).sort((a,b)=>b.at.localeCompare(a.at))
+ return top+box('Local backup',hint('Keep the JSON file on a trusted device. This trial does not sync between browsers.')+row(p('Export backup','ownerBackup')+b('Restore backup','ownerRestore')+b('Export activity CSV','ownerCsv')))+box('Recent activity',each(events.slice(0,120),a=>'<div class="log">'+small([time(a.at),a.by,a.no].filter(Boolean).join(' · '))+'<p>'+E(a.what)+'</p></div>'))
+}
+function canCounter(k){return db.permissions?.[k]!==false}
+function ownerManage(o){
+ need(o&&!o.closed,'Select an open order')
+ ownerForm(title(o),pair('Order value',rs(total(o)))+pair('Received',rs(approved(o)))+pair('Balance',rs(due(o)))+row(b('At a glance','glance',o.id)+b('Open order','open',o.id))+
+  (o.confirmed?row(b('Adjust discount & GST','ownerDiscount',o.id)):'')+'<hr><h3>Receipts</h3>'+
+  each(o.pay.filter(y=>y.status==='approved'),y=>'<div class="log">'+between(E(y.kind+' · '+rs(y.amount))+b('Correct','ownerReceipt',o.id+'|'+y.id,'plain'))+small([y.by,y.mode,y.receipt].join(' · '))+'</div>','No receipts')+'<hr>'+b('Cancel order','ownerCancel',o.id,'danger'),null)
+}
+function reasonPin(){return grid(field('reason','Reason','','text','required maxlength="300"')+pin())}
+function verifyChange(v){auth(v);need(v.reason?.trim(),'Enter a reason')}
+function ownerAction(a,value=''){
+ if(a==='ownerOpen')return ownerActive()?go('Owner Centre'):ownerLogin()
+ if(a==='ownerLock'){endOwner();go('Today');return}
+ if(a==='ownerHistory')return openForm('Revision history',each([...(order().revisions||[])].reverse(),r=>'<div class="log">'+small(time(r.at)+' · Owner')+'<p>'+E(r.what||'Fitter correction')+'</p>'+E(r.reason)+(r.after!=null?pair('Order value',rs(r.before)+' to '+rs(r.after)):'')+'</div>'),null)
+ need(ownerActive(),'Owner access required')
+ const [oid,pid]=value.split('|'),getOpen=()=>{const o=object(db.orders,oid);need(o&&!o.closed,'Select an open order');return o}
+ switch(a){
+ case 'ownerTab':ownerSection=value;draw();return
+ case 'ownerOrder':return ownerManage(order())
+ case 'ownerManage':return ownerManage(getOpen())
+ case 'ownerPin':return ownerForm('Change owner PIN',pin()+grid(field('newPin','New PIN · 4–8 digits','','password','required maxlength="8" inputmode="numeric" autocomplete="new-password"')+field('repeatPin','Repeat new PIN','','password','required maxlength="8" inputmode="numeric" autocomplete="new-password"'))+hint('Keep this PIN safe. It applies only to this browser.'),v=>{auth(v);need(newSecrets.has(v),'Check the new PIN');db.ownerAuth=newSecrets.get(v);endOwner();page='Today';return 'PIN changed · owner locked'},'Change PIN')
+ case 'ownerAccess':return ownerForm('Staff permissions',check('rates','Counter can add, edit and export catalogue rates',canCounter('rates'))+check('receipts','Counter can record advances',canCounter('receipts'))+check('measure','Enable measurement staff login',canCounter('measure'))+hint('Saved measurements always need owner approval for changes.')+pin(),v=>{auth(v);db.permissions={rates:!!v.rates,measure:!!v.measure,receipts:!!v.receipts};return 'Permissions saved'})
+ case 'ownerAdjust':return ownerForm('Adjust fabric stock',select('stock','Fabric roll',db.stock.map(s=>[s.id,s.name+' · '+s.qty+' m']))+num('qty','Correct stock on hand (m)','','required')+reasonPin(),v=>{verifyChange(v);const s=object(db.stock,v.stock);need(s&&v.qty!==''&&money(v.qty)>=s.reserved,'Quantity must cover reserved stock');audit(s.name+' · '+s.qty+' m to '+money(v.qty)+' m · '+v.reason);s.qty=money(v.qty);return 'Stock corrected'})
+ case 'ownerDiscount':{
+  const o=getOpen()
+  return ownerForm('Revise estimate',hint(title(o))+grid(num('reduce','Discount ₹',-o.adjustment||0)+num('tax','GST %',o.taxPct||0))+reasonPin(),v=>{
+   verifyChange(v);const x=getOpen();need(x.confirmed,'Confirm first');const was=total(x);x.adjustment=-money(v.reduce||0);x.taxPct=money(v.tax||0);need(x.taxPct<=100,'Check GST percentage');checkOrderMoney(x);log(x,'Estimate '+rs(was)+' to '+rs(total(x))+' · '+v.reason);return 'Estimate revised'
+  },'Approve estimate',v=>{const base=rnd(o.lines.reduce((t,l)=>t+l.final.total,0)-money(v.reduce||0));return pair('Revised total',rs(base+rnd(base*money(v.tax||0)/100)))})
+ }
+ case 'ownerReceipt':{
+  const o=getOpen(),y=object(o.pay,pid);need(y?.status==='approved','Receipt not found')
+  return ownerForm('Correct receipt',hint(title(o)+' · '+y.receipt)+num('amount','Amount ₹',y.amount,y.kind==='Token'?'readonly':'required step="0.01"')+grid(select('by','Received by',owners,y.by)+select('mode','Payment mode',W.paymentModes,y.mode))+field('reference','Reference',y.reference)+reasonPin(),v=>{
+   verifyChange(v);const x=getOpen(),z=object(x.pay,pid),amt=money(v.amount)
+   need(z.status==='approved'&&amt>0&&amt===+v.amount&&owners.includes(v.by)&&W.paymentModes.includes(v.mode),'Check receipt details')
+   if(z.kind==='Token')need(amt===1000,'Token is fixed at ₹1,000')
+   need(!pending(x),'Resolve pending payments first')
+   if(z.kind==='Advance')need(amt<=z.amount+W.ask80(x),'Exceeds advance target')
+   const was=z.amount;z.corrections??=[];z.corrections.push({at:now(),by:z.by,mode:z.mode,amount:z.amount,reference:z.reference,reason:v.reason})
+   Object.assign(z,{by:v.by,mode:v.mode,reference:v.reference,amount:amt});checkOrderMoney(x);log(x,z.receipt+' corrected · '+rs(was)+' to '+rs(amt)+' · '+v.by+' · '+v.reason);return 'Receipt corrected'
+  },'Correct receipt')
+ }
+ case 'ownerCancel':{
+  const o=getOpen()
+  return ownerForm('Cancel order',hint(title(o)+' · Received '+rs(approved(o))+'. Record refund details here. No money is transferred.','amber')+area('refund','Refund note','',2)+reasonPin()+check('yes','I confirm this cancellation'),v=>{
+   verifyChange(v);need(v.refund&&v.yes,'Enter a refund note and confirm cancellation')
+   const x=getOpen();for(const l of x.lines)releaseReservation(l)
+   for(const y of x.pay)if(y.status==='pending')y.status='superseded'
+   x.cancelled={reason:v.reason,refund:v.refund,at:now()};x.closed=true;log(x,'Cancelled · '+v.reason+' · '+v.refund);return 'Order cancelled'
+  },'Cancel order')
+ }
+ case 'ownerBackup':return download('Gayatri-V5-'+day()+'.json',JSON.stringify(db,null,2),'application/json')
+ case 'ownerRestore':return backupForm()
+ case 'ownerCsv':{
+  const cell=x=>{let t=String(x??'');return '"'+(/^[\s=+@-]/.test(t)?"'":'')+t.replaceAll('"','""')+'"'}
+  const rows=[['When (IST)','Who','Order','Action'],...(db.auditTrail||[]).map(e=>[time(e.at),e.by,e.no,e.what]),...db.orders.flatMap(o=>(o.events||[]).map(e=>[time(e.at),e.by||'Trial',o.no,e.n]))]
+  return download('Gayatri-activity-'+day()+'.csv','\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv')
+ }
+ }
+}
+function validateBackup(data){
+ const err='Choose a valid Curtain trial backup'
+ need(data?.trial==='counter-dec-v3'&&Array.isArray(data.orders)&&Array.isArray(data.stock)&&Number.isSafeInteger(data.next)&&data.next>0&&data.rules&&data.staff&&data.prefs,err)
+ // Protect older markup that expects financial and dimensional fields to be numeric.
+ function inspect(x){
+  if(!x||typeof x!=='object')return
+  for(const [k,v] of Object.entries(x)){
+   need(!['__proto__','prototype','constructor'].includes(k),err)
+   if(typeof v==='string'&&['qty','feet','reservedQty','totalPanna','panna','coverage','pieces','billW','per','min','area','each','mechanismRate','billH','amount','taxPct'].includes(k))need(Number.isFinite(+v),err)
+   if(typeof v==='number')need(Number.isFinite(v),err)
+   inspect(v)
+  }
+ }
+ inspect(data)
+ for(const r of W.types)need(data.rules[r]&&['panna','roman','piece','manual','fabric','area'].includes(data.rules[r].mode),err)
+ for(const r of ['Measurement','Fitter','Tailor','Cutting Master'])need(Array.isArray(data.staff[r]),err)
+ need(typeof data.prefs.greeting==='string',err)
+ for(const z of data.stock)need(z.id&&typeof z.name==='string'&&z.qty>=z.reserved&&z.reserved>=0,err)
+ for(const o of data.orders){
+  need(o.id&&o.contact?.name&&Array.isArray(o.pay)&&Array.isArray(o.lines)&&Array.isArray(o.logs),err)
+  for(const y of o.pay)need(y.id&&Number.isFinite(y.amount)&&y.amount>0,err)
+  for(const l of o.lines)need(l.id&&l.spec&&l.rough&&l.roughQuote&&W.types.includes(l.type)&&l.roughRule,err)
+ }
+ const x=loadTrial(data);x.rateLists=RateDesk.merge(RateDesk.empty(),{format:'gayatri-rates-1',lists:x.rateLists})
+ for(const o of x.orders)need(Number.isFinite(total(o))&&total(o)>=approved(o),err)
+ return x
+}
+function backupForm(){
+ let incoming=null
+ ownerForm('Restore trial backup',hint('This replaces the local Curtain trial, including orders and rates. Export your current copy first. Your current owner PIN stays unchanged.','amber')+field('restore','Choose a trial JSON backup','','file','required accept=".json,application/json"')+'<p id="restoreInfo"></p>'+reasonPin()+check('yes','Replace this trial with the selected backup'),v=>{
+  verifyChange(v);need(v.yes&&incoming,'Choose a valid backup and confirm')
+  const previous=db.ownerAuth,permissions=db.permissions
+  db=clone(incoming);db.ownerAuth=previous;db.permissions=permissions;selected='';page='Owner Centre';ownerSection='Overview';return 'Restored on this device'
+ },'Restore trial')
+ const input=form.elements.namedItem('restore'),info=$('#restoreInfo')
+ input.onchange=async()=>{
+  incoming=null;const file=input.files[0];if(!file)return
+  try{
+   need(file.size<=20000000,'This file exceeds 20 MB')
+   const data=validateBackup(JSON.parse(await file.text()))
+   if(input.files[0]!==file)return
+   const prior=db
+   try{db=clone(data);dashboard();ownerView();for(const o of db.orders)orderPage(o)}finally{db=prior}
+   info.textContent=data.orders.length+' orders · '+data.rateLists.books.length+' books · '+data.stock.length+' rolls'
+   incoming=data
+  }catch(e){info.textContent='Unable to restore. '+e.message}
+ }
+}
+function visitEdit(o){
+ need(o?.visit&&!o.closed,'No open visit')
+ const z=o.visit
+ openForm('Edit site visit',grid(field('person','Measurement staff',z.name,'text','required')+phone('mobile','WhatsApp number',z.phone))+field('when','Appointment',z.when,'datetime-local','required')+ownerFields(o),(v,x)=>{
+  permitEdit(x,v);need(v.person&&v.when,'Assign staff and appointment time')
+  recordRevision(x,v,'Site visit',x.visit)
+  Object.assign(x.visit,{name:v.person,phone:v.mobile,when:v.when});log(x,'Visit updated · '+v.person+' · '+date(v.when));return 'Visit updated'
+ },'Save visit')
+}
+
+'use strict'
+const W=Workflow, $=s=>document.querySelector(s),root=$('#root'),form=$('#form'),dlg=$('#modal'),key='curtain_erp_v1',uid=()=>crypto.randomUUID(),now=()=>new Date().toISOString(),day=(n=0)=>new Date(Date.now()+19800000+86400000*n).toISOString().slice(0,10),date=t=>t?(t.endsWith('Z')?new Date(new Date(t).getTime()+19800000).toISOString():t).slice(0,10).split('-').reverse().join('-'):'No date',time=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'}),rnd=n=>Math.round((+n+1e-9)*100)/100,rs=n=>'₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(+n)?0:2,maximumFractionDigits:2}),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),need=(c,m)=>{if(!c)throw Error(m)},clone=o=>structuredClone(o),ten=p=>/^\d{10}$/.test(p),nm=s=>String(s||'').toLowerCase().trim(),object=(arr,k)=>arr.find(a=>a.id===k)
+const paths={owner:'M12 2L21 6V11Q21 18 12 22Q3 18 3 11V6ZM8 12L11 15L16 9',home:'M3 10 12 3 21 10V21H15V14H9V21H3Z',jobs:'M5 5H19V21H5ZM9 3H15V7H9ZM9 12H15M9 16H15',pin:'M12 22S4 14 4 9A8 8 0 1 1 20 9Q20 14 12 22ZM12 6A3 3 0 0 0 12 12A3 3 0 0 0 12 6',pay:'M6 4H18M6 9H18M7 4C16 4 16 14 7 14L15 21',chat:'M21 11A9 9 0 1 1 4 16L3 21L8 19M8 10H16M8 14H13',box:'M3 7 12 2 21 7 12 12ZM3 7V17L12 22L21 17V7M12 12V22M7.5 4.5 16.5 9.5',search:'M16 16L21 21M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10',plus:'M5 12H19M12 5V19',settings:'M4 6H10M14 6H20M4 12H14M18 12H20M4 18H6M10 18H20M10 4H14V8H10ZM14 10H18V14H14ZM6 16H10V20H6Z',sofa:'M5 12V7Q5 4 8 4H16Q19 4 19 7V12M5 14H19V12A2 2 0 0 1 23 12V19H1V12A2 2 0 0 1 5 12ZM4 19V21M20 19V21',clock:'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 6V12L16 14',arrow:'M4 12H20M14 6L20 12 14 18',guide:'M3 4H8Q12 4 12 7Q12 4 16 4H21V19H16Q12 19 12 21Q12 19 8 19H3ZM12 7V21',check:'M4 12L10 18L20 6',truck:'M2 5H15V17H8M15 9H19L22 13V17H20M2 5V17H4M6 15A2.5 2.5 0 1 1 5.99 15M18 15A2.5 2.5 0 1 1 17.99 15'}
+const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+paths[k]+'"/></svg>',b=(s,a,v='',cl='',ic='')=>'<button type="button" class="'+cl+'" data-a="'+a+'" data-v="'+E(v)+'">'+(ic?icon(ic):'')+E(s)+'</button>',p=(s,a,v='',i='')=>b(s,a,v,'primary',i),tag=(t,c='')=>'<span class="tag '+c+'">'+E(t)+'</span>',box=(t,s,c='')=>'<section class="box '+c+'">'+(t?'<h2 class="panelTitle">'+E(t)+'</h2>':'')+s+'</section>',grid=(s,c='')=>'<div class="grid '+c+'">'+s+'</div>',row=s=>'<div class="row">'+s+'</div>',between=s=>'<div class="between">'+s+'</div>',pair=(l,r)=>'<div class="pair"><span>'+E(l)+'</span><b>'+E(r)+'</b></div>',small=s=>'<small>'+E(s)+'</small>',hint=(s,c='note')=>'<div class="notice '+c+'">'+E(s)+'</div>',details=(h,s)=>'<details><summary>'+E(h)+'</summary>'+s+'</details>',each=(a,f,empty='Nothing pending')=>a.map(f).join('')||'<div class="empty">'+E(empty)+'</div>',field=(k,l,v='',type='text',attrs='')=>'<label>'+E(l)+'<input name="'+k+'" value="'+E(v)+'" type="'+type+'" '+attrs+'></label>',num=(k,l,v='',extra='')=>field(k,l,v,'number','step="any" min="0" max="10000000" '+extra),phone=(k,l,v='')=>field(k,l,v,'tel','inputmode="numeric" maxlength="10" pattern="[0-9]{10}"'),select=(k,l,arr,v)=>'<label>'+E(l)+'<select name="'+k+'">'+arr.map(z=>{let [a,t]=Array.isArray(z)?z:[z,z];return '<option value="'+E(a)+'" '+(a==v?'selected':'')+'>'+E(t)+'</option>'}).join('')+'</select></label>',check=(k,l,v)=>'<label class="check"><input type="checkbox" name="'+k+'" '+(v?'checked':'')+'>'+E(l)+'</label>',area=(k,l,v='',n=3)=>'<label>'+E(l)+'<textarea name="'+k+'" rows="'+n+'">'+E(v)+'</textarea></label>',pin=()=>ownerPinField(),auth=v=>checkOwner(v),title=o=>o.no+' · '+o.contact.name,ref=l=>[l.room,l.opening,l.type].filter(Boolean).join(' / '),dim=d=>d.w+' × '+d.h+' '+d.unit,dimStr=l=>dim(l.actual||l.rough),roles=W.roles.map(role=>({key:role,role,active:true})),owners=W.receivers,channels=['','Arabian channel','M-Track channel','SS rod','Jumbo channel','Flexible track']
+let db,raw=null,page='Today',selected='',filter='All',search='',saveForm,onInput,toastID,volatile=false,readOnly=false,working=false,isolated=null,storageProblem=''
+const order=()=>object(db.orders,selected),line=(o,id)=>object(o.lines,id),approved=W.approved,finalised=o=>o.lines.length&&o.lines.every(l=>l.final),total=o=>finalised(o)?W.sum(o,'final'):rnd(o.lines.reduce((n,l)=>n+quoteFor(l).total,0)),due=o=>rnd(total(o)-approved(o)),pending=o=>o.pay.find(q=>q.status==='pending'),money=n=>{need(Number.isFinite(+n)&&+n>=0&&+n<=1e8,'Check the amount');return rnd(n)},values=()=>Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,typeof v==='string'?v.trim():v])),toast=t=>{clearTimeout(toastID);$('#toast').textContent=t;toastID=setTimeout(()=>$('#toast').textContent='',3600)}
+function act(o,a,v={},role='Owner'){
+ let args={...v,order:o?.id,rev:o?.rev},fresh=W.apply(db,{role,key:role},a,args,{id:uid,staff:roles})
+ db=fresh;return a==='new'?db.orders[0]:o?object(db.orders,o.id):null
+}
+function log(o,n){o.events??=[];o.events.unshift({at:now(),n,by:actorName()});o.updated=now()}
+// Only the original Curtain ERP localStorage key is accessed. If it belongs to
+// another version or is blocked, isolate this trial in its own IndexedDB database.
+function isolatedDB(){return new Promise((resolve,reject)=>{
+ const request=indexedDB.open('GayatriCurtainTrialStorage',1)
+ request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('trial'))request.result.createObjectStore('trial')}
+ request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||Error('Browser database unavailable'));request.onblocked=()=>reject(Error('Close other curtain trial tabs and reopen'))
+})}
+function isolatedRead(conn){return new Promise((resolve,reject)=>{
+ const tx=conn.transaction('trial','readonly'),rq=tx.objectStore('trial').get(key)
+ rq.onsuccess=()=>resolve(rq.result??null);rq.onerror=()=>reject(rq.error||Error('Browser database read failed'))
+})}
+function isolatedWrite(conn,expected,next){return new Promise((resolve,reject)=>{
+ const tx=conn.transaction('trial','readwrite'),store=tx.objectStore('trial'),rq=store.get(key);let conflict=false
+ rq.onsuccess=()=>{if((rq.result??null)!==expected){conflict=true;tx.abort();return}store.put(next,key)}
+ tx.oncomplete=()=>resolve();tx.onabort=tx.onerror=()=>reject(Error(conflict?'Another tab changed this trial. Reload before editing.':'Trial save failed. Check browser storage. Changes rolled back.'))
+})}
+function storeData(){
+ need(!volatile&&!readOnly,'Saving unavailable. Open the trial directly in Chrome with site storage enabled. Your edits have not been saved.')
+ const s=JSON.stringify(db)
+ if(isolated)return isolatedWrite(isolated,raw,s).then(()=>{raw=s})
+ need(localStorage.getItem(key)===raw,'Another tab changed this trial. Reload before editing.')
+ try{localStorage.setItem(key,s);raw=s}catch{throw Error('Trial save failed. Check free browser storage. Changes rolled back.')}
+}
+function commit(fn){let old=db,so=selected,pg=page,access=captureMode();db=clone(old)
+ const rollback=err=>{db=old;selected=so;page=pg;restoreMode(access);throw err}
+ try{let msg=fn(order());const saved=storeData();const success=()=>{dlg.close();try{draw();toast(msg||'Saved in trial')}catch{toast('Saved. Reload to refresh this screen.')}};if(saved?.then)return saved.then(success,rollback);success()}catch(err){rollback(err)}
+}
+function openForm(t,body,fn,btn='Save',live=null){saveForm=fn;formTitle=t;requiresOwnerForm=false;onInput=live;form.innerHTML='<div class="between formhead"><h2>'+E(t)+'</h2>'+b('✕','dismiss','','iconOnly')+'</div>'+body+'<div id="live"></div><footer><div id="err" role="alert"></div>'+between(b('Back','dismiss')+(fn?'<button class="primary" type="submit">'+E(btn)+'</button>':''))+'</footer>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0;preview()}
+function preview(){if(onInput)try{$('#live').innerHTML=onInput(values())||''}catch(e){$('#live').innerHTML=hint(e.message,'red')}}
+form.oninput=preview;form.onchange=preview;form.onsubmit=e=>{
+ e.preventDefault();if(!saveForm||working)return
+ const v=values(),handler=saveForm,heading=formTitle
+ working=true
+ const failed=err=>{$('#err').innerHTML=hint(err.message,'red');working=false},done=()=>{working=false;RateDesk.continueEntry(v)}
+ function submit(){
+  need(handler===saveForm&&dlg.open,'Reopen this form to retry')
+  if(v.pin&&!db.ownerAuth)checkOwner(v)
+  const result=commit(o=>{
+   const oldActive=ownerActive(),actor=actorName()
+   if(requiresOwnerForm&& !oldActive)throw Error('Owner session expired. Sign in again.')
+   const msg=handler(v,o)
+   audit(heading+(v.reason||v.changeReason?' · '+(v.reason||v.changeReason):''),order()||o,(v.pin||oldActive)?'Owner':actor)
+   return msg
+  })
+  if(result?.then)return result.then(done,failed)
+  done()
+ }
+ try{if(db.ownerAuth&&v.pin||v.newPin)return preflightPin(v).then(submit).catch(failed)
+  return submit()}catch(err){failed(err)}
+}
+const useArea=r=>r.mode==='area'&&r.billingVersion>=2
+const byWidth=r=>['fabric','panna','roman'].includes(r.mode)
+const displayNumber=n=>Number(n.toFixed(6))
+const productFields='room opening type design w h unit pieces roll coverage rate shade channel channelRate stitch stitchRate lining discount thick fit fitRate other qty panna note override pin mechanismRate'.split(' ').concat(Object.keys(W.catalogueFields))
+function catalogueText(l,separator=' · '){
+ return Object.entries(W.catalogueOf(l)).filter(([,v])=>v).map(([k,v])=>W.catalogueFields[k]+' '+v).join(separator)
+}
+function catalogueForm(s){
+ const inputs=Object.entries(W.catalogueFields).map(([k,label])=>field(k,label,s[k],'text','maxlength="100" autocomplete="off" spellcheck="false"'))
+ return '<fieldset class="catalogue"><legend>Catalogue details <span>Optional</span></legend>'+grid(inputs.join(''),'catalogueInputs')+'</fieldset>'
+}
+function cleanProduct(v,r){
+ const item=Object.fromEntries(productFields.filter(k=>Object.hasOwn(v,k)).map(k=>[k,v[k]]))
+ if(!byWidth(r)){
+  for(const k of ['panna','roll','coverage','channel','channelRate','stitch','stitchRate','lining'])delete item[k]
+ }
+ if(!byWidth(r))delete item.astarCode
+ if(r.mode==='roman'){delete item.channel;delete item.channelRate}
+ else delete item.mechanismRate
+ if(useArea(r)){
+  delete item.qty;delete item.override
+  if(W.fixedArea(item.type))delete item.other
+ }
+ if(item.type!=='Mattress'){delete item.discount;delete item.thick}
+ return item
+}
+function rateCalc(input,r){
+ const v=cleanProduct(input,r),c=W.sewn(v.type,r),m=v.type==='Mattress',d=W.size(v)
+ if(byWidth(r)&&v.coverage!=null)need(+v.coverage>0,'Enter coverage in inches per panna')
+ if(r.mode==='roman')need(d.mechanismRate>0,'Enter Roman mechanism rate per sq ft')
+ let rate=money(v.rate),a=m?mattressPrice({rate:String(rate),discountPct:v.discount}):{net:rate}
+ need(!a.error,a.error);need(+a.net>0,'Enter a positive rate')
+ let lining=c?money(v.lining||0):0,base=W.price(d,r,+a.net,lining)
+ let feet=r.billingVersion>=2?W.channelSize(d).feet:rnd(W.inches(d.w,d.unit)*d.pieces/12),stitches=base.panna*d.pieces
+ let fees={channel:c&&v.channel?rnd(feet*money(v.channelRate||0)):0,stitch:c&&v.stitch?rnd(stitches*money(v.stitchRate||0)):0,fit:v.fit?money(v.fitRate||0):0,other:money(v.other||0)}
+ let extra=rnd(Object.values(fees).reduce((a,b)=>a+b,0)),q=W.price(d,r,+a.net,lining,extra)
+ need(q.total<=1e9,'Check sizes and rates')
+ return {d,rate:+a.net,lining,fees,extra,feet,stitches,q}
+}
+function areaDetails(q){
+ return 'Billing size '+q.billW+'″ × '+q.billH+'″ = '+q.area+' sq ft'+(q.area<q.min?' → minimum '+q.min+' sq ft':'')+' · '+(q.area!==q.per?'Billable '+q.per+' sq ft per piece · ':'')+q.per+' × '+q.pieces+' pc = '+q.qty+' sq ft'
+}
+function rateLabel(type,r){
+ return useArea(r)?(type==='Roman'?'Mechanism ₹ / sq ft':'Rate ₹ / sq ft'):byWidth(r)?'Fabric ₹ / m':type==='Mattress'?'MRP ₹ / piece':r.mode==='manual'?'Rate ₹ / m':'Rate ₹ / piece'
+}
+function quotePreview(v,r){
+ const rated=+v.rate>0
+ if(r.mode==='roman'&&!(+v.mechanismRate>0))return hint('Enter fabric rate and mechanism rate to calculate the Roman curtain.')
+ if(!v.w||!v.h||!v.pieces){
+  if(byWidth(r)&&+v.w>0&&+v.coverage>0&&+v.pieces>0){
+   const q=W.price(W.size({...v,h:1}),r,0)
+   return hint(q.panna+' panna per piece × '+v.pieces+' pc = '+q.totalPanna+' panna · Enter height for metres.')
+  }
+  return hint(useArea(r)?'Width and height round up to 3″ separately.'+(r.min?' Minimum '+r.min+' sq ft per piece.':''):'Enter width and height to preview the quantity.')
+ }
+ const {d,q,rate,fees}=rateCalc(rated?v:{...v,rate:1,discount:''},r)
+ let text=''
+ if(q.billW){
+  text+=E(areaDetails(q))
+ }else if(q.panna){
+  text+=E((d.panna?'Manual count':displayNumber(W.inches(d.w,d.unit))+'″ ÷ '+q.coverage+'″ coverage, rounded up')+' → '+q.panna+' panna × '+d.pieces+' pc = '+q.totalPanna+' panna')+'<br>'
+  text+=E(d.qty?'Manual fabric quantity': 'Per piece (('+displayNumber(W.inches(d.h,d.unit))+' + '+r.extra+') × '+q.panna+' + '+r.end+') ÷ '+r.div+(r.step?' · round up to '+r.step+' m':''))
+  if(v.channel)text+='<br>'+E('Channel · '+q.channelSize.three+'″ → '+q.channelSize.each+' ft × '+d.pieces+' pc = '+q.channelSize.feet+' ft')
+ }
+ if(q.mechanism)text+='<hr>'+E('Mechanism · '+areaDetails(q.mechanism))
+ if(rated){
+  text+='<hr>'+pair(q.qty+' '+q.unit+' × '+rs(rate),rs(q.base))
+  if(q.mechanism)text+=pair('Mechanism '+q.mechanism.qty+' sq ft × '+rs(d.mechanismRate),rs(q.mechanism.total))
+  if(q.lining)text+=pair('Astar',rs(q.lining))
+  for(const [k,name] of Object.entries({channel:'Channel',stitch:'Stitching',fit:'Fitting',other:'Other'}))if(fees[k])text+=pair(name,rs(fees[k]))
+ }
+ return '<div class="notice note">'+between('<strong>'+q.qty+' '+q.unit+'</strong><strong class="total">'+(rated?rs(q.total):'Enter rate')+'</strong>')+text+'</div>'
+}
+function addLine(o,v,replace=''){return reviseProduct(o,v,replace)}
+function confirmFinal(o,v){let first=o;for(let orig of first.lines){let l=line(o,orig.id),spec={...l.spec,...l.actual,qty:l.spec.qty||''},c=rateCalc(spec,l.roughRule);l.finalRule=clone(l.roughRule);o=act(o,'final',{line:l.id,rate:c.rate,lining:c.lining,extra:c.extra,billQty:spec.qty||0});line(o,l.id).fees=c.fees}
+ o.taxPct=money(v.tax||0);need(o.taxPct<=100,'Tax must be 0–100%');o.adjustment=-money(v.reduce||0);need(!o.adjustment||v.reason,'Enter a discount reason');o.reason=v.reason;need(W.sum(o,'final')>=1000,'Final amount must cover the token');o=act(o,'confirm');log(o,'Owner approved final estimate · '+rs(total(o)));return o}
+function recordAdvance(o,v){
+ o=act(o,'recordAdvance',{amount:v.amount,receiver:v.receiver,mode:v.mode,reference:v.reference},'Salesman')
+ const y=o.pay.at(-1)
+ log(o,y.by+' received '+rs(y.amount)+' advance · '+y.mode+' · '+y.receipt)
+ return o
+}
+const directPending=o=>!db.advanceApproval&&pending(o)?.kind==='Advance'
+const paymentLabel=y=>y.direct?'Received':y.status
+function transactPayment(o,yes,v){let y=pending(o);need(y,'No payment waiting');y.mode=v.mode;y.by=v.owner;y.reference=v.reference||'';o=act(o,'approvePay',{payment:y.id,accept:yes});log(o,v.owner+' '+(yes?'approved ':'rejected ')+rs(y.amount)+' · '+v.mode);return o}
+function feedback(){
+ let record=order(),where=record?title(record):page,notes=db.feedback||[]
+ openForm('Trial feedback',hint('Screen · '+where)+area('issue','Kya change chahiye?','',3)+select('priority','Priority',['Important','Must fix','Suggestion'])+details('Saved feedback ('+notes.length+')',each(notes,n=>'<div class="log">'+small(n.where+' · '+n.priority)+'<p>'+E(n.issue)+'</p></div>','No notes yet'))+(notes.length?row(b('Copy all feedback','copyFeedback')+b('Download notes','notes')):'')+small('Saved on this browser. Copy your notes into chat whenever you are ready.'),v=>{need(v.issue,'Enter a change or suggestion');db.feedback??=[];db.feedback.unshift({where,issue:v.issue,priority:v.priority,at:now()});return 'Feedback saved here'},'Save feedback')
+}
+function noteText(){return (db.feedback||[]).map((n,i)=>(i+1)+'. '+n.where+' · '+n.priority+'\n'+n.issue).join('\n\n')}
+function initial(){
+ let obj=W.state();obj.rateLists=RateDesk.empty();for(let k of ['Sheer','Ring','American Pleat'])obj.rules[k]={...obj.rules.Arabian};obj.trial='counter-dec-v3';obj.staff={Measurement:['Ravi',''],Fitter:['Mahesh',''],Tailor:['Nilesh',''],'Cutting Master':['Mukesh','']};obj.prefs={review:'',sofa:'https://purohitparthiv0.github.io/sofa-ops/?dept=sofa',greeting:'Namaste {name},',footer:'Shree Gayatri Furnishing Hub · Maninagar'};return obj
+}
+function seed(){
+ db=initial();db.next=101;act(null,'stock',{name:'Sand · Linen 104',qty:48});act(null,'stock',{name:'Ivory · Voile 07',qty:20})
+ for(let [i,name,areaName,days] of [[0,'Riya Shah','Kankaria',4],[1,'Dev Patel','Isanpur',2],[2,'Nisha Mehta','Maninagar',0],[3,'Arjun Joshi','Paldi',1],[4,'Meera Desai','Vasna',-1]]){
+ let o=act(null,'new',{name,salesman:'Counter'});o.sample=true;o.contact.address=areaName+', Ahmedabad';o.dueDate=day(days);o.requirements='Sample enquiry';o=addLine(o,{type:i===1?'Mosquito Net':'Arabian',room:'Living room',opening:'W1',w:84,h:84,pieces:1,unit:'in',roll:'48',rate:i===1?65:480,design:i===1?'Mesh 104':'Linen 104',shade:'Sand',channel:i===1?'':'Arabian channel',channelRate:90,stitch:'on',stitchRate:100,fit:'on',fitRate:350,other:0,lining:0})
+ if(i===0)o=addLine(o,{...o.lines[0].spec,type:'Sheer',rate:225,design:'Voile 07',shade:'Ivory',channel:'',fitRate:0})
+ let request=(k,n)=>act(o,'requestPay',{kind:k,amount:n},'Salesman'),accept=()=>transactPayment(o,true,{mode:'UPI',owner:'Parthiv Bhai'})
+ if(i===0){
+  Object.assign(o.lines[0],{company:'GEM',book:'ALLURE',srNo:'10',designNo:'CREAM',astarCode:'SATIN'})
+  Object.assign(o.lines[0].spec,W.catalogueOf(o.lines[0]))
+  o=addLine(o,{room:'Bedroom',opening:'W2',type:'Roman',company:'GEM',book:'NOIR',designNo:'SIENNA',srNo:'5',shade:'Ivory',rate:1050,lining:100,astarCode:'STN',pieces:1,w:72,h:84,roll:54,mechanismRate:155,fit:'on',fitRate:250,unit:'in'})
+  o=addLine(o,{room:'Study',opening:'W3',type:'Roller',rate:145,design:'Sunscreen',pieces:1,w:37,h:49,fit:'on',fitRate:250,unit:'in'})
+  continue
+ }o=request('Token',1000);if(i===3)continue;o=accept();o=act(o,'visit',{staff:'Measurement',when:day()+'T11:00'});o.visit.name='Ravi'
+ if(i===1)continue
+ let l=o.lines[0],id=l.id;o=act(o,'actual',{line:id,...l.rough},'Measurement');o=confirmFinal(o,{});o=recordAdvance(o,{amount:W.ask80(o),receiver:'Parthiv Bhai',mode:'UPI'});o=act(o,'assignFit',{line:id,staff:'Fitter',when:day()+'T15:00'});o.lines[0].fitterName='Mahesh'
+ if(i===4){o=act(o,'verify',{line:id,same:false,w:98,h:86},'Fitter');log(o,'Fitter reported a different size · cutting blocked');continue}
+ o=act(o,'verify',{line:id,same:true},'Fitter');o=act(o,'reserve',{line:id,stock:db.stock[0].id});o=act(o,'fabric',{line:id,pass:true,note:'Shade and quantity checked'},'Cutting Master');o=act(o,'cut',{line:id},'Cutting Master');o=act(o,'tailor',{line:id,staff:'Tailor',when:day()},'Salesman');o.lines[0].tailorName='Nilesh';o=act(o,'stitch',{line:id},'Tailor');log(o,'Tailoring finished · QC pending')
+ }}
+function step(id,label,help,group='Workshop',l=null){return {id,label,help,group,l}}
+function workNext(o,l){
+ let s=(id,t,h,g)=>step(id,t,h,g,l)
+ if(l.delivered)return null
+ if(l.pending)return l.reviewed?s('correct','Approve revision','Compare changed price and fabric','Holds'):s('recheck','Check mismatch','Fitter size differs · cutting on hold','Holds')
+ if((l.install||l.track)&&!l.fitter)return s('fitter','Assign fitter','Choose contact and fitting date','Visits')
+ if(l.track&&l.measure!=='confirmed')return s('verify','Verify size','Record fitter reply after hardware fitting','Visits')
+ if(W.needsQC(l.type,l.roughRule)&&l.qc!=='passed')return s('fabric',l.qc==='hold'?'Recheck fabric':'Fabric check','Confirm design, shade and quantity',l.qc==='hold'?'Holds':'Material')
+ if(W.sewn(l.type,l.roughRule)){
+ if(!l.cut)return s('cut','Record cutting','Cutting master checks the job sheet')
+ if(!l.handover||l.finished==='rework')return s('tailor',l.finished==='rework'?'Reassign tailor':'Assign tailor',l.rework||'Set a due date and prepare the slip',l.finished==='rework'?'Holds':'Workshop')
+ if(!l.stitch)return s('stitch','Stitching done',(l.tailorName||'Tailor')+' · due '+date(l.tailorDue))
+ if(l.finished!=='pass')return s('finish','Check stitching','Approve work or send for rework')
+ }else if(!W.needsQC(l.type,l.roughRule)&&l.order!=='reserved'&&!l.arrived){
+  if(l.type==='Mosquito Net')return s('arrived','Fabrication QC','Check the finished net and its size before installation')
+  return s('arrived','Item received','Confirm once the correct item is ready for '+(l.install?'fitting':'delivery'),'Material')
+ }
+ return s('deliver',l.install?'Record fitting':'Record delivery','Mark only this item complete','Delivery')
+}
+function next(o){
+ if(o.cancelled)return step('archive','View cancellation','Cancelled','Cancelled')
+ if(o.closed)return step('archive','View record','Closed','Closed')
+ if(directPending(o))return step('advance','Record advance','Earlier request · enter only money actually received','Payments')
+ let y=pending(o);if(y)return step('approve','Review '+rs(y.amount),y.kind+' · owner approval required','Approvals')
+ if(!o.lines.length)return step('add','Add product','Start room measurements','Enquiries')
+ if(!o.token&&(!o.contact.address||total(o)<1000))return step('fix','Check enquiry',!o.contact.address?'Site address missing':'Estimate below ₹1,000 token','Enquiries')
+ if(!o.token)return step('token','Request ₹1,000','Send room totals, then request token','Enquiries')
+ if(!o.visit)return step('visit','Plan visit','Assign measurement visit','Visits')
+ let l=o.lines.find(l=>!l.actual);if(l)return step('actual','Enter site size',ref(l),'Visits',l)
+ if(!o.confirmed)return step('confirm','Review estimate','Check actual sizes and approve rates','Approvals')
+ if(W.ask80(o)>0)return step('advance',db.advanceApproval?'Request advance':'Record advance',rs(W.ask80(o))+' needed to release work','Payments')
+ let n=o.lines.map(l=>workNext(o,l)).filter(Boolean);if(n.length)return n.find(a=>a.group==='Holds')||n[0]
+ if(due(o)>0)return step('balance','Collect balance',rs(due(o))+' after last delivery','Payments')
+ return step('close','Close order','Payment and delivery complete','Delivery')
+}
+function applicable(o){return o.confirmed&&!o.closed&&!pending(o)&&W.ask80(o)===0}
+function allSteps(o){let a=applicable(o)?o.lines.map(l=>workNext(o,l)).filter(Boolean):[];return a.length?a:[next(o)]}
+const count=(g)=>db.orders.filter(o=>allSteps(o).some(n=>n.group===g)).length
+const late=o=>!o.closed&&!W.delivered(o)&&o.dueDate&&o.dueDate<day(),color=g=>g==='Holds'?'red':g==='Approvals'||g==='Payments'?'amber':g==='Closed'||g==='Delivery'?'good':''
+const menuItems=[['Today','home'],['Orders','jobs'],['Add Full Catalogue','guide'],['Site visits','pin'],['Workshop','box'],['Delivery','truck'],['Payments','pay'],['WhatsApp','chat'],['Carpet Rates','pay'],['Sofa Cover Rates','sofa'],['Owner Centre','owner'],['Stock','box'],['Settings','settings'],['Trial guide','guide']]
+function sidebar(){if(MeasurementDesk.isActive()){$('#side').innerHTML='<div class="brand"><div><b>Gayatri</b><small>Measurement staff</small></div></div>'+b('Assigned visits','measureBack','','active','pin')+b('Return to counter','measureLogout','','','home');return}let groups={Payments:db.orders.filter(o=>pending(o)||next(o).id==='advance').length,'Site visits':count('Visits'),Workshop:count('Holds')+count('Workshop')+count('Material')};$('#side').innerHTML='<div class="brand"><svg viewBox="0 0 44 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 5H42M6 9V42Q13 37 19 40Q10 27 19 9M38 9V42Q31 37 25 40Q34 27 25 9M6 29H14M30 29H38M12 9L10 29M32 9L34 29"/></svg><div><b>Gayatri</b><small>Furnishing Hub</small></div></div>'+menuItems.map(([n,i],k)=>(k===0?'<span class="cap">Curtain desk</span>':n==='Carpet Rates'?'<span class="cap">Sofa Cover Dept</span>':n==='Owner Centre'?'<span class="cap">Manage</span>':'')+'<button data-a="nav" data-v="'+n+'" class="'+(n===page||selected&&n==='Orders'?'active':'')+'">'+icon(i)+n+(groups[n]?'<span class="badge">'+groups[n]+'</span>':'')+'</button>').join('')+'<div class="bottom">'+b('Measurement staff login','measureLogin','','','pin')+b('Sofa Cover ERP','sofa','','','sofa')+'<div style="padding:12px;color:#64748b;font-size:12px">Maninagar · Ahmedabad<br>Offline practice</div></div>'}
+function go(n,f='All'){if(n==='Owner Centre'&&!ownerActive())return ownerLogin();RateDesk.resetPage();page=n;sheetMode='';selected='';filter=f;search='';$('#search').value='';draw();scrollTo(0,0)}
+function openOrder(id){selected=id;sheetMode='';page='Order';search='';$('#search').value='';draw();scrollTo(0,0)}
+function head(t,sub='',buttons=''){return '<div class="heading between"><div><h1>'+E(t)+'</h1><p class="muted">'+E(sub)+'</p></div>'+row(buttons)+'</div>'}
+function job(o,n=next(o)){return '<div class="job"><div>'+b(o.contact.name,'open',o.id,'aslink')+small(o.no+' · '+(o.contact.address||'Address pending').split(',')[0])+'</div><div>'+tag(n.group,color(n.group))+small(n.l?ref(n.l):n.help)+(late(o)?'<small style="color:#b24132">Overdue · '+date(o.dueDate)+'</small>':'')+'</div><div>'+row((page==='Orders'?b('At a glance','glance',o.id):'')+b(n.label,'jump',o.id+'|'+(n.l?.id||''),'light'))+'</div></div>'}
+const newBtn=()=>p('New enquiry','new','','plus')
+function dashboard(){let all=db.orders.filter(o=>!o.closed),holds=all.filter(o=>next(o).group==='Holds'),amt=all.filter(o=>o.confirmed).reduce((n,o)=>n+due(o),0),cards=[['Pending',all.length,'jobs','Pending'],['Owner approvals',count('Approvals'),'pay','Approvals'],['On hold',holds.length,'clock','Holds'],['Balance due',rs(amt),'pay','Balances']]
+ return head('Today’s work',new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Kolkata'})+'  ·  Curtain department',newBtn())+'<div class="stats">'+cards.map(([label,n,i,k])=>'<button class="stat" data-a="filter" data-v="'+k+'">'+between(E(label)+icon(i))+'<strong>'+n+'</strong></button>').join('')+'</div><div class="split"><div>'+box('',between('<h2>Next actions</h2>'+b('All orders','nav','Orders','plain'))+'<p class="muted panelTitle">One next step per order. Holds and overdue work come first.</p>'+each(all.sort((a,b)=>priority(a)-priority(b)),o=>job(o),'No open orders. Start a new enquiry.'))+box('Recent activity',events(db.orders,4))+'</div><div>'+(all.length?box('',between(tag('Order sheet')+small(all.find(z=>z.sample&&z.no==='CT-0101')?.no||all[0].no))+'<h2>Estimate at a glance</h2><p>Compare windows, rates and room totals on one sheet.</p>'+p('View order sheet','glance',(all.find(z=>z.sample&&z.no==='CT-0101')||all[0]).id,'jobs'),'feature'):'')+box('Delivery watch',each(all.filter(o=>o.dueDate&&o.dueDate<=day(2)&&!W.delivered(o)),o=>'<div class="log">'+between(b(o.contact.name,'open',o.id,'aslink')+tag(late(o)?'Overdue':o.dueDate===day()?'Today':date(o.dueDate),late(o)?'red':'amber'))+small(next(o).help)+'</div>','No delivery due in 48 hours'))+box('Practice mode','<p>Offline copy. Keep this file in the same folder. Web links need internet. Use dummy details only.</p>'+small('V5 · Local trial data only')+row(b('How to test','nav','Trial guide','plain')))+'</div></div>'
+}
+function priority(o){return next(o).group==='Holds'?0:late(o)?1:pending(o)?2:o.dueDate===day()?3:4}
+function events(orders,n=100){return each(orders.flatMap(o=>(o.events||[]).map(e=>({...e,o}))).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,n),e=>'<div class="log">'+small(time(e.at)+' · '+title(e.o))+'<p>'+E(e.n)+'</p></div>','No activity yet')}
+function listPage(){
+ let a=db.orders.filter(o=>nm([title(o),o.contact.phone,o.contact.address,...o.lines.map(l=>[ref(l),l.design,l.shade,...Object.values(W.catalogueOf(l))].join(' '))].join(' ')).includes(nm(search)))
+ let groups={'Site visits':['Visits'],Workshop:['Holds','Workshop','Material'],Delivery:['Delivery'],Payments:['Approvals','Payments']}
+ let queue=a.flatMap(o=>allSteps(o).map(n=>({o,n}))).filter(({o,n})=>page==='Orders'?(filter==='All'||filter==='Pending'&&!o.closed||filter==='Balances'&&!o.closed&&o.confirmed&&due(o)>0||n.group===filter):groups[page]?.includes(n.group))
+ if(page==='Orders'&&['All','Pending'].includes(filter))queue=a.filter(o=>filter==='All'||!o.closed).map(o=>({o,n:next(o)}))
+ let tabs=page==='Orders'?'<div class="row tabs">'+['All','Pending','Enquiries','Approvals','Holds','Balances','Closed','Cancelled'].map(f=>b(f,'filter',f,f===filter?'primary':'')).join('')+'</div>':''
+ let h=head(page,search?'Results for “'+search+'”':'Choose an order for the full timeline.',newBtn())+tabs+box(page==='Orders'?'Order register':'Action queue',each(queue,({o,n})=>job(o,n),'No matching work'))
+ if(page==='Payments')h+=box('Receipts & requests',each(a.flatMap(o=>o.pay.map(y=>({o,y}))).sort((a,b)=>b.y.at.localeCompare(a.y.at)),({o,y})=>'<div class="log">'+between(b(title(o),'open',o.id,'aslink')+tag(paymentLabel(y),y.status==='approved'?'good':'amber')+'<b>'+rs(y.amount)+'</b>')+small(y.kind+' · '+time(y.at)+(y.by?' · '+y.by+' · '+y.mode:''))+'</div>','No payment entries'))
+ return h
+}
+function rooms(o){let m=new Map();for(let l of o.lines)m.set(l.room,rnd((m.get(l.room)||0)+quoteFor(l).total));return [...m]}
+function priceBox(o){return box('Estimate & payments',rooms(o).map(([r,n])=>pair(r,rs(n))).join('')+(o.adjustment?pair('Discount',rs(o.adjustment)):'')+(o.taxPct?pair('GST '+o.taxPct+'%',rs(rnd((total(o)/(1+o.taxPct/100))*o.taxPct/100))):'')+'<hr>'+pair(estimatePhase(o)+' total',rs(total(o)))+pair('Received',rs(approved(o)))+pair('Balance',rs(due(o)))+(pending(o)?hint(rs(pending(o).amount)+(directPending(o)?' requested earlier · not counted yet':' awaiting approval · excluded from paid'),'amber'):'')+(!o.closed&&o.confirmed&&W.ask80(o)?hint('Advance still required · '+rs(W.ask80(o))):'')+'<div class="actions">'+(o.cancelled?'':b('Room estimate','msg','estimate','green','chat')+b('Print','print','quote'))+'</div>')}
+function lineCard(o,l){let q=quoteFor(l),n=applicable(o)&&workNext(o,l),codes=catalogueText(l)
+ return box('',between('<h2>'+E(ref(l))+'</h2>'+tag(l.delivered?'Delivered':n?n.label:l.actual?'Measured':'Rough size',l.delivered?'good':n?color(n.group):''))+'<p>'+E([l.design,l.shade,l.channelType].filter(Boolean).join(' · '))+'</p>'+(codes?'<p class="catalogueReadout">'+E(codes)+'</p>':'')+row('<span class="pill">'+E(dimStr(l))+'</span>'+(q.panna?'<span class="pill">'+q.panna+' panna × '+(l.actual||l.rough).pieces+' = '+q.panna*(l.actual||l.rough).pieces+' panna</span>':'')+'<span class="pill">'+q.qty+' '+E(q.unit)+'</span><b class="amount">'+rs(q.total)+'</b>')+(l.pending?variance(l):'')+(l.actual&&dim(l.rough)!==dim(l.actual)?hint('Rough '+dim(l.rough)+' → measured '+dim(l.actual),'amber'):'')+details('Charges & instructions',(q.billW?hint(areaDetails(q))+pair(l.type==='Roman'?'Mechanism':'Area charge',rs(q.base)):pair('Material',rs(q.base))+pair('Lining',rs(q.lining))+(q.mechanism?hint(areaDetails(q.mechanism))+pair('Mechanism',rs(q.mechanism.total)):'')+(q.coverage?pair('Coverage per panna',q.coverage+' in'):'')+(l.channelType&&q.channelSize?pair('Channel billing',q.channelSize.each+' ft × '+(l.actual||l.rough).pieces+' = '+q.channelSize.feet+' ft'):''))+Object.entries(lineFees(l)).filter(([,v])=>v).map(([k,v])=>pair(k,rs(v))).join('')+small(l.instructions||'No additional notes')+(l.stock?pair('Stock reserved',l.reservedQty+' m'):''))+'<div class="actions">'+(!o.closed?b(W.locked(o)?'Owner edit':'Edit','editLine',l.id)+b('Duplicate','duplicate',l.id)+(W.sewn(l.type,l.roughRule)&&l.type!=='Sheer'?b('+ Sheer','sheer',l.id):'')+b('Remove','remove',l.id,'plain'):'')+(n?p(n.label,'lineNext',l.id):'')+(n&&['fabric','arrived'].includes(n.id)&&W.canReserve(l)&&db.stock.length?b('Reserve shop stock','reserve',l.id):'')+(l.fitter?b('Fitter','msg','fit|'+l.id,'green'):'')+(l.qc==='passed'&&l.measure==='confirmed'&&W.sewn(l.type,l.roughRule)?b('Cutting sheet','print','cut|'+l.id)+b('Cutting master','msg','cut|'+l.id,'green'):'')+(l.handover?b('Tailor slip','print','tailor|'+l.id)+b('Tailor','msg','tailor|'+l.id,'green'):'')+'</div>')
+}
+function variance(l){let q=rateCalc({...l.spec,...l.pending,qty:l.spec.qty||''},l.finalRule).q;return hint('Size mismatch · '+dim(l.actual)+' → '+dim(l.pending)+' | '+l.final.qty+' → '+q.qty+' '+q.unit+' | '+rs(l.final.total)+' → '+rs(q.total)+'. Cutting blocked until approval.','red')}
+function orderPage(o){let n=next(o),a=o.lines.filter(l=>l.delivered).length,idx=o.closed?6:W.delivered(o)?5:o.confirmed&&!W.ask80(o)?4:o.confirmed?3:o.token?2:o.lines.length?1:0
+ if(sheetMode)return glancePage(o,sheetMode==='customer')
+ return b('All orders','nav','Orders','plain')+head(title(o),[o.contact.phone,o.contact.address,'Due '+date(o.dueDate)].filter(Boolean).join(' · '),b('At a glance','glance',o.id,'light')+b('Customer view','customerView')+(!o.closed?b('Customer details','customer')+p('Add product','add','','plus'):''))+lockStrip(o)+'<div class="split"><div>'+box('',between(tag('NEXT · '+n.group.toUpperCase(),color(n.group))+small(a+' of '+o.lines.length+' delivered'))+'<div class="steps">'+Array.from({length:7},(_,i)=>'<span class="'+(i<idx?'ok':i===idx?'now':'')+'"></span>').join('')+'</div>'+between('<div><h2>'+E(n.label)+'</h2><p>'+E(n.help)+'</p>'+(n.l?small(ref(n.l)):'')+'</div>'+(o.cancelled?'':o.closed?b(o.review?'Review sent':'Request review','msg','review','green'):p('Continue','continue')))+(o.requirements?'<p class="muted">'+E(o.requirements)+'</p>':''),'task')+each(o.lines,l=>lineCard(o,l),'Add a room and product to calculate the estimate.')+(o.lines.some(l=>l.handover)?b('Tailor Excel','excel'):'')+box('Activity',events([o],16))+'</div><div>'+priceBox(o)+(o.cancelled?'':box('WhatsApp',messageButtons(o)))+(o.visit?box('Site visit',E(o.visit.name+' · '+date(o.visit.when)+' '+o.visit.when.slice(11))+'<p>'+E(o.contact.address)+'</p>'+row(b('Directions','map')+(!o.closed?b('Edit visit','editVisit'):''))):'')+box('Payments',each([...o.pay].reverse(),y=>'<div class="log">'+between('<b>'+E(y.kind)+' · '+rs(y.amount)+'</b>'+tag(paymentLabel(y),y.status==='approved'?'good':'amber'))+small(time(y.at)+(y.direct?' · Received by '+y.by+' · '+y.mode:''))+(y.status==='approved'?row(b('Receipt','print','receipt|'+y.id,'plain')+b('WhatsApp','msg','receipt|'+y.id,'plain')):'')+'</div>','No receipts'))+'</div></div>'
+}
+function customer(o){let c=o?.contact||{};openForm(o?'Customer details':'New enquiry',grid(field('name','Customer name',c.name,'text','required')+phone('phone','Mobile · optional in trial',c.phone))+area('address','Site address and floor',c.address,2)+grid(field('salesman','Salesman',o?.salesman||'Counter')+field('dueDate','Promised delivery',o?.dueDate||day(7),'date','required'))+area('requirements','Requirements / WhatsApp notes',o?.requirements,3)+ownerFields(o),(v,a)=>{if(a){permitEdit(a,v);need(!(a.token||pending(a))||v.address,'A booked order needs a site address');recordRevision(a,v,'Customer details',{contact:a.contact,dueDate:a.dueDate,salesman:a.salesman,requirements:a.requirements})}need(v.name,'Enter customer name');if(!a)a=act(null,'new',v,'Salesman');a.contact={...a.contact,name:v.name,phone:v.phone,address:v.address};Object.assign(a,{dueDate:v.dueDate,salesman:v.salesman,requirements:v.requirements});selected=a.id;page='Order';log(a,'Enquiry details saved');return a.no+' saved'},o?'Save details':'Save enquiry')}
+function product(l,how='add'){
+ const current=order(),post=W.locked(current),editing=how==='editLine'
+ const s=l?{...l.spec,...W.catalogueOf(l)}:{room:'Living room',opening:'W1',type:'Arabian',roll:'48',unit:'in',pieces:1,stitch:'on',fit:'on'}
+ if(l?.actual)Object.assign(s,{w:l.actual.w,h:l.actual.h,unit:l.actual.unit})
+ if(l?.type==='Roman'&&l.roughRule.mode==='area'){s.mechanismRate=s.rate;s.rate=''}
+ if(how==='sheer')Object.assign(s,W.catalogueOf({}),{type:'Sheer',design:'',shade:'',channel:'',channelRate:0,rate:'',lining:0,other:0,fitRate:0,qty:'',panna:'',coverage:'',override:''})
+ if(how==='duplicate')s.opening=s.opening.replace(/(\d+)$/,k=>String(+k+1))+( /\d$/.test(s.opening)?'':' 2')
+ const inp=(k,n)=>field(k,n,s[k]),n=(k,t)=>num(k,t,s[k])
+ let d=grid(inp('room','Room')+inp('opening','Window / reference')+select('type','Product',W.types,s.type)+inp('design','Product code / model'))
+ const picker=RateDesk.picker(db.rateLists.books,!!l&&how!=='sheer')
+ d+=picker.html+catalogueForm(s)
+ d+=grid(n('w','Width')+n('h','Height / length')+select('unit','Unit',['in','ft','cm','mm'],s.unit),'three')
+ d+=grid(n('pieces','Pieces')+select('roll','Panna width (in)',['48','54'],s.roll)+n('coverage','Coverage / panna (in)'),'three')
+ d+=grid(n('rate','Rate ₹')+inp('shade','Shade name')+n('mechanismRate','Mechanism ₹ / sq ft'))
+ d+='<div id="bill" aria-live="polite"></div>'
+ d+=grid(select('channel','Channel / rod',channels.map(t=>[t,t||'No channel charge']),s.channel)+n('channelRate','Channel ₹ / ft')+check('stitch','Add stitching',s.stitch)+n('stitchRate','Stitching ₹ / panna')+n('lining','Astar ₹ / m')+inp('discount','Discount % · 15+15')+inp('thick','Thickness')+check('fit','Fitting required',s.fit)+n('fitRate','Fitting total ₹')+n('other','Other charges ₹')+n('qty','Manual billable quantity'))
+ d+=details('Work notes & override',n('panna','Override panna')+area('note','Work instructions',s.note))
+ d+='<div id="override">'+grid(inp('override','Override reason')+(post?'':pin()))+'</div>'
+ let prevType='',prevRoll='',prevUnit=''
+ function sync(){
+  const el=k=>form.elements.namedItem(k),type=el('type').value,r=editing&&l?.type===type&&!(type==='Roman'&&l.roughRule.mode==='area')?l.roughRule:db.rules[type],wide=byWidth(r),areaMode=useArea(r)
+  const show=(keys,on)=>{for(let k of keys.split(' ')){el(k).closest('label').hidden=!on;el(k).disabled=!on}}
+  const unit=rateLabel(type,r)
+  if(prevType&&prevUnit!==unit)el('rate').value=''
+  if(prevType&&prevType!==type){if(r.mode!=='roman')el('mechanismRate').value='';if(!wide)el('astarCode').value='';el('qty').value='';el('panna').value='';el('override').value='';if(!post)el('pin').value=''}
+  picker.sync(type,r)
+  const roll=el('roll').value
+  if(wide&&(type!==prevType||roll!==prevRoll)){
+   el('coverage').value=(!prevType&&s.coverage)||r[roll==='54'?'cover54':'cover48']
+  }
+  prevType=type;prevRoll=roll;prevUnit=unit
+  el('design').closest('label').firstChild.nodeValue=wide?'Fabric code / model':'Product code / model'
+  el('rate').closest('label').firstChild.nodeValue=unit
+  show('roll coverage panna',wide)
+  show('channel channelRate',wide&&W.sewn(type,r)&&r.mode!=='roman')
+  show('stitch stitchRate lining',wide&&W.sewn(type,r))
+  show('astarCode',wide)
+  show('mechanismRate',r.mode==='roman')
+  show('discount thick',type==='Mattress')
+  show('qty',!areaMode)
+  show('other',!W.fixedArea(type))
+  show('fitRate',el('fit').checked)
+  if(wide&&W.sewn(type,r)){el('channelRate').disabled=r.mode==='roman'||!el('channel').value;el('stitchRate').disabled=!el('stitch').checked}
+  let manual=(!areaMode&&el('qty').value)||(wide&&el('panna').value)
+  $('#override').hidden=!manual;show(post?'override':'override pin',!!manual)
+  const v=values()
+  try{$('#bill').innerHTML=quotePreview(v,r)}catch(err){$('#bill').innerHTML=hint(err.message,'red')}
+  return ''
+ }
+ openForm(how==='editLine'?'Edit product':how==='sheer'?'Matching sheer':'Add product',d+ownerFields(current,editing?l:null,true),(v,a)=>{
+  picker.validate(v)
+  addLine(a,v,how==='editLine'?l.id:'')
+  return 'Estimate updated'
+ },post?'Approve & save':'Save product',sync)
+}
+function decision(o,n){
+ let l=n.l,id=l?.id,k=n.id,roleKey={'fitter':'Fitter','visit':'Measurement','tailor':'Tailor','fabric':'Cutting Master','cut':'Cutting Master'}[k]
+ let title=n.label,body=l?'<h3>'+E(ref(l))+'</h3><p>'+E([dimStr(l),l.design,l.shade].filter(Boolean).join(' · '))+'</p>':'',fn,confirmText='Save & continue',live=null
+ if(l&&k!=='cut'&&catalogueText(l))body+=hint(catalogueText(l))
+ if(k==='archive'){openOrder(o.id);return}
+ if(k==='fix'){if(!o.contact.address)return customer(o);return openForm('Check estimate',hint('This estimate is below the ₹1,000 token. Check the rate and quantity before booking.','amber'),null)}
+ if(k==='add')return product()
+ if(k==='advance')need(canCounter('receipts')||ownerActive(),'Owner access needed to record advances')
+ if(k==='advance'&&!db.advanceApproval){
+ const remaining=W.ask80(o),prior=pending(o)
+ body+=pair('Order total',rs(total(o)))+pair('Received',rs(approved(o)))+pair('Advance remaining',rs(remaining))
+ if(prior)body+=hint('Previous request '+rs(prior.amount)+' is unpaid. Recording the actual receipt replaces that request.','amber')
+ body+=field('amount','Advance received ₹',prior?Math.min(remaining,prior.amount):remaining,'number','required step="0.01" min="0.01" max="'+remaining+'" inputmode="decimal"')+
+ grid(select('receiver','Received by',[['','Choose receiver'],...owners])+select('mode','Payment mode',[['','Choose mode'],...W.paymentModes]))+field('reference','Payment reference · optional')+hint('Save only after receiving the money. The balance updates immediately.')
+ fn=(v,o)=>{need(canCounter('receipts')||ownerActive(),'Owner access needed to record advances');recordAdvance(o,v);return 'Advance received · '+rs(v.amount)+' · '+v.receiver};confirmText='Save advance'
+ }else if(['token','advance','balance'].includes(k)){
+ let kind=k==='token'?'Token':k==='advance'?'Advance':'Balance',a=k==='token'?1000:k==='advance'?W.ask80(o):due(o)
+ body+=pair('Order total',rs(total(o)))+pair('Paid',rs(approved(o)))+pair('Balance',rs(due(o)))+num('amount',kind+' request ₹',a,k==='token'?'readonly':'required')+hint('Only approved payments count. A new request stays pending until the owner reviews it.')
+ fn=(v,o)=>{need(v.amount>0&&money(v.amount)<=a,'Enter an amount up to '+rs(a));need(o.contact.address,'Add the site address in Customer details');o=act(o,'requestPay',{kind,amount:v.amount},'Salesman');log(o,kind+' requested · '+rs(v.amount));return 'Sent to trial approval queue'};confirmText='Request approval'
+ }else if(k==='approve'){
+ let y=pending(o);body+=hint(y.kind+' · '+rs(y.amount)+' for '+o.no,'amber')+grid(select('owner','Approver',owners,'Parthiv Bhai')+select('mode','Payment mode',['UPI','Cash','Card','Bank transfer']))+field('reference','Payment reference')+grid(select('decision','Decision',['Approve','Reject'])+pin());fn=(v,o)=>{auth(v);transactPayment(o,v.decision==='Approve',v);return 'Decision recorded'};confirmText='Record decision'
+ }else if(['visit','fitter','tailor'].includes(k)){
+ let [name,mobile]=db.staff[roleKey];body+=grid(field('person',roleKey+' name',name,'text','required')+phone('mobile','WhatsApp number',mobile))+field('when',k==='tailor'?'Work due':'Appointment',day()+(k==='tailor'?'':'T11:00'),k==='tailor'?'date':'datetime-local','required')+hint('Counter entry only. No separate staff login needed.')
+ fn=(v,o)=>{need(v.person,'Enter staff name');db.staff[roleKey]=[v.person,v.mobile];o=act(o,k==='fitter'?'assignFit':k,{line:id,staff:roleKey,when:v.when},'Salesman');if(k==='visit')Object.assign(o.visit,{name:v.person,phone:v.mobile});else Object.assign(line(o,id),{[k+'Name']:v.person,[k+'Phone']:v.mobile});log(o,roleKey+' · '+v.person+' · '+v.when.replace('T',' '))}
+ }else if(k==='actual'||k==='verify'){
+ let z=l.actual||l.rough,ver=k==='verify'
+ body+=hint(ver?'Use the final size sent by the fitter after hardware fitting.':'Check the prefilled rough size against the site report.')+area('paste','Paste fitter message · optional, e.g. 84 × 90 in','',2)+b('Read size from text','parse','','light')+grid(num('w','Width',z.w)+num('h','Height',z.h)+select('unit','Unit',['in','ft','cm','mm'],z.unit),'three')+field('person',ver?'Fitter name':'Measured by',ver?l.fitterName:o.visit.name,'text','required')+area('note','Verification notes','',2)+check('checked','I checked the size against the site report',false)
+ live=v=>{let d={...z,w:v.w,h:v.h,unit:v.unit},q=rateCalc({...l.spec,...d,qty:l.spec.qty||''},l.roughRule).q;return hint(dim(z)+' → '+dim(d)+' · '+(q.billW?areaDetails(q):q.qty+' '+q.unit)+' · '+rs(q.total),dim(z)===dim(d)?'note':'red')}
+ fn=(v,o)=>{need(v.person&&v.note&&v.checked,'Enter name, notes and tick the size check');let m={...z,w:+v.w,h:+v.h,unit:v.unit,note:v.note};rateCalc({...l.spec,...m,qty:l.spec.qty||''},l.roughRule);let same=dim(z)===dim(m);o=act(o,k,{...m,line:id,same},ver?'Fitter':'Measurement');if(!ver){let a=line(o,id);a.measuredBy=v.person;if(!W.sewn(a.type)&&a.type==='Sofa Cloth')a.actual.qty=a.rough.qty}log(o,v.person+' · '+ref(l)+' · '+dim(m)+' · '+v.note);return ver&&!same?'Mismatch saved · cutting held':'Measurement recorded'}
+ }else if(k==='confirm'){
+ body+=o.lines.map(l=>{let q=rateCalc({...l.spec,...l.actual,qty:l.spec.qty||''},l.roughRule).q;return pair(ref(l)+' · '+dimStr(l)+' · '+q.qty+' '+q.unit,rs(q.total))}).join('')+grid(num('reduce','Discount ₹',0)+num('tax','GST % · 0 for non-GST',0))+field('reason','Discount reason')+pin()
+ live=v=>{let sum=o.lines.reduce((a,l)=>a+rateCalc({...l.spec,...l.actual,qty:l.spec.qty||''},l.roughRule).q.total,0)-Number(v.reduce);let t=rnd(sum+rnd(sum*v.tax/100));return hint('Final '+rs(t)+' · Token '+rs(approved(o))+' · 80% of remaining balance '+rs(rnd((t-approved(o))*.8)))}
+ fn=(v,o)=>{auth(v);confirmFinal(o,v);return 'Estimate locked · '+(db.advanceApproval?'request':'record')+' advance'};confirmText='Approve estimate'
+ }else if(k==='recheck'||k==='correct'){
+ body+=variance(l)+(k==='recheck'?area('note','Salesman recheck notes'):'<p>'+E(l.reviewNote)+'</p>'+pin())
+ fn=(v,o)=>{if(k==='correct'){auth(v);let a=line(o,id),c=rateCalc({...a.spec,...a.pending,qty:a.spec.qty||''},a.finalRule);a.finalExtra=c.extra;a.fees=c.fees}else need(v.note,'Enter recheck notes');o=act(o,k,{line:id,note:v.note},k==='correct'?'Owner':'Salesman');log(o,(k==='correct'?'Revised size approved · ':'Salesman rechecked · ')+ref(l)+' '+(v.note||''))};confirmText=k==='correct'?'Approve & recalculate':'Send for approval'
+ }else if(k==='fabric'||k==='finish'){
+ body+=grid(select('result','Inspection',['Pass',k==='fabric'?'Hold':'Rework'])+field('person','Checked by',k==='fabric'?db.staff['Cutting Master'][0]:'Counter'))+area('note','QC notes · required')
+ fn=(v,o)=>{need(v.person&&v.note,'Enter checker and QC notes');o=act(o,k,{line:id,pass:v.result==='Pass',note:v.note},k==='fabric'?'Cutting Master':'Salesman');log(o,v.person+' · '+v.result+' · '+ref(l)+' · '+v.note)}
+ }else{
+ let action={cut:'cut',stitch:'stitch',deliver:'deliver',arrived:'arrived',close:'close'}[k];need(action,'No available action')
+ let receipt=k==='arrived'&&l.type!=='Mosquito Net'
+ body+=hint(n.help)+(k==='cut'?'<pre>'+E(packet(o,l,'cut'))+'</pre>':'')+(receipt?'':area('note',k==='arrived'?'QC notes · required':'Completion notes','',2))+check('done',receipt?'I received and checked this item':'I verified this step is complete')+(k==='close'?pin():'')
+ fn=(v,o)=>{need(v.done,'Tick the completion check');if(k==='close')auth(v);if(k==='arrived'&&!receipt)need(v.note,'Record QC notes');o=act(o,action,{line:id},k==='cut'?'Cutting Master':k==='stitch'?'Tailor':k==='deliver'&&l.install?'Fitter':'Owner');log(o,n.label+' · '+(l?ref(l):o.no)+(v.note?' · '+v.note:''));return k==='close'?'Closed · review request available':'Progress saved'}
+ }
+ openForm(title,body,fn,confirmText,live)
+}
+function packet(o,l,t){let d=l.actual||l.rough,q=l.final||l.roughQuote,person=t==='tailor'?l.tailorName:t==='fit'?l.fitterName:db.staff['Cutting Master'][0]
+ return [o.no+' · '+({fit:'Fitter',cut:'Cutting master',tailor:'Tailor'}[t]),person,ref(l),[t==='fit'?l.book:'',l.design,l.shade].filter(Boolean).join(' · '),t==='fit'?'':catalogueText(l,'\n'),'Size '+dim(d)+' · '+d.pieces+' pc',l.channelType,q.panna?q.panna+' panna per piece':'',q.qty+' '+q.unit+(q.lining?' + astar':''),q.mechanism?'Mechanism '+q.mechanism.qty+' sq ft':'',l.instructions,d.note,t==='fit'?o.contact.address+'\n'+(l.measure==='confirmed'?'Confirm fitting status.':'Hardware lagne ke baad final width × height, unit aur naam bhejein.'):t==='tailor'?'Due '+date(l.tailorDue):'Check shade, fabric, hook and channel before cutting.'].filter(Boolean).join('\n')}
+function estimateText(o){return [estimatePhase(o)+' estimate · '+o.no,...rooms(o).map(([r,n])=>r+' — '+rs(n)),o.adjustment?'Discount '+rs(-o.adjustment):'',o.taxPct?'GST '+o.taxPct+'%':'','Total '+rs(total(o)),approved(o)?'Received '+rs(approved(o))+' · Balance '+rs(due(o)):'',o.dueDate?'Promised '+date(o.dueDate):''].filter(Boolean).join('\n')}
+function receiptText(o,y){return [o.no+' · '+y.receipt,o.contact.name,rs(y.amount)+' · '+y.kind+' · '+y.mode,time(y.approvedAt)+' · '+(y.direct?'Received by ':'')+y.by,y.reference].filter(Boolean).join('\n')}
+function options(o){if(o.cancelled)return [];let a=['estimate','status'];if(o.visit)a.push('visit');if(o.confirmed&&due(o)>0&&!pending(o))a.push('remind');if(o.closed)a.push('review');return a}
+function msg(o,key){
+ let [k,id]=key.split('|'),l=line(o,id),y=object(o.pay,id),c=o.contact,s=db.prefs,phone=c.phone,title='',text='',internal=false
+ switch(k){
+ case 'estimate':title='Room estimate';text=estimateText(o);break
+ case 'status':title='Customer update';text=o.no+' · '+(o.closed?'Order complete':!o.token?'Enquiry recorded':W.delivered(o)?'Delivered':!o.confirmed?'Booking confirmed':'Work in progress')+'\n'+o.lines.filter(l=>l.delivered).length+' of '+o.lines.length+' items delivered.\nPromised '+date(o.dueDate);break
+ case 'remind':title='Payment reminder';text=o.no+' · '+(W.delivered(o)?'Balance due '+rs(due(o)):W.ask80(o)?'Advance required '+rs(W.ask80(o)):'Balance '+rs(due(o))+' payable after final delivery.');break
+ case 'visit':internal=true;title='Measurement visit';phone=o.visit.phone;text=[o.no,o.visit.name,date(o.visit.when)+' '+o.visit.when.slice(11),c.address,c.phone,...o.lines.map(l=>ref(l)+' · '+dim(l.rough)), 'Please send actual sizes with units, room and window number.'].join('\n');break
+ case 'review':title='Request review';text='Thank you for your order. Please share your feedback. '+(s.review||'');break
+ case 'receipt':title='Receipt';text=receiptText(o,y);break
+ case 'fit':case 'tailor':case 'cut':need(l,'Item missing');internal=true;title={fit:'Fitter',tailor:'Tailor',cut:'Cutting master'}[k];phone=k==='fit'?l.fitterPhone:k==='tailor'?l.tailorPhone:db.staff['Cutting Master'][1];text=packet(o,l,k);break
+ default:throw Error('Unknown message type')
+ }
+ let body=[internal?'':s.greeting.replaceAll('{name}',()=>c.name),text,s.footer].filter(Boolean).join('\n')
+ return {title,phone,body}
+}
+const messageButtons=o=>row(options(o).filter(k=>k!=='estimate').map(k=>b(msg(o,k).title,'msg',k,'green','chat')).join(''))+small(o.review?'Review request recorded as sent.':'Review the message, then send in WhatsApp.')
+function compose(o,k){let m=msg(o,k);openForm(m.title,phone('to','Recipient mobile · India',m.phone)+area('body','Edit WhatsApp draft',m.body,9)+hint('WhatsApp opens a draft. Press Send there. Record the result here only after sending.')+row(b('Copy text','copy')+b('Open WhatsApp','wa','','green'))+area('reply','Reply / follow-up note','',2)+select('result','Manual status',['Draft saved','Sent','Reply received','Follow up']),(v,o)=>{need(v.body,'Message is blank');o.messages??=[];o.messages.unshift({k,...v,at:now()});if(k==='review'&&v.result==='Sent')o.review=true;log(o,m.title+' · '+v.result+' '+v.reply);return 'Message status saved'},'Record status')}
+function messages(){return head('WhatsApp','Choose an order to prepare a message. Sending and replies are manual.')+box('Order messages',each(db.orders,o=>'<div class="log">'+between(b(title(o),'open',o.id,'aslink')+tag(next(o).group))+'<div class="actions">'+options(o).map(k=>b(msg(o,k).title,'quickMsg',o.id+'~'+k,'green')).join('')+'</div>'+each((o.messages||[]).slice(0,2),m=>details(m.result+' · '+time(m.at),'<pre>'+E(m.body+'\n'+m.reply)+'</pre>'),'')+'</div>'))}
+function printJob(o,v){if(v==='quote')return printSheet(o,true);let [k,id]=v.split('|'),s=k==='quote'?o.contact.name+'\n'+estimateText(o):k==='receipt'?receiptText(o,object(o.pay,id)):packet(o,line(o,id),k);$('#paper').innerHTML='<h1>Shree Gayatri Furnishing Hub</h1><p>Maninagar · Ahmedabad  |  TRIAL COPY</p><hr><pre>'+E(s)+'</pre>';window.print()}
+function download(name,s,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function zipOffice(files){
+ let enc=new TextEncoder(),out=[],dir=[],off=0,len=0,n=0,join=(...a)=>new Uint8Array(a.flatMap(q=>[...q])),le=(x,k=4)=>Uint8Array.from({length:k},(_,i)=>x>>>(8*i)&255),u=x=>le(x,2)
+ for(let [path,str] of Object.entries(files)){
+  let body=enc.encode(str),name=enc.encode(path),crc=-1
+  for(let v of body){crc^=v;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  let meta=join(u(20),u(0),u(0),u(0),u(33),le(~crc),le(body.length),le(body.length),u(name.length),u(0)),header=join(le(0x04034b50),meta,name),central=join(le(0x02014b50),u(20),meta,u(0),u(0),u(0),le(0),le(off),name)
+  out.push(header,body);dir.push(central);off+=header.length+body.length;len+=central.length;n++
+ }
+ return new Blob([...out,...dir,join(le(0x06054b50),u(0),u(0),u(n),u(n),le(len),le(off),u(0))])
+}
+function excel(o){let rows=[['Order','Room','Reference','Type','Design','Shade','Width','Height','Unit','Pieces','Panna','Metres','Astar charged','Tailor','Due','Notes',...Object.values(W.catalogueFields)],...o.lines.filter(l=>l.handover).map(l=>[o.no,l.room,l.opening,l.type,l.design,l.shade,l.actual.w,l.actual.h,l.actual.unit,l.actual.pieces,l.final.panna,l.final.qty,l.final.lining?'Yes':'No',l.tailorName,date(l.tailorDue),l.instructions,...Object.values(W.catalogueOf(l))])]
+ let rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',main='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rels=(t,target)=>'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/'+t+'" Target="'+target+'"/></Relationships>'
+ let f={'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>','_rels/.rels':rels('officeDocument','xl/workbook.xml'),'xl/workbook.xml':'<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><sheets><sheet name="Tailor" sheetId="1" r:id="rId1"/></sheets></workbook>','xl/_rels/workbook.xml.rels':rels('worksheet','worksheets/sheet1.xml'),'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+main+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="15" width="18" customWidth="1"/><col min="16" max="16" width="50" customWidth="1"/><col min="17" max="22" width="20" customWidth="1"/></cols><sheetData>'+rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>'<c r="'+String.fromCharCode(65+j)+(i+1)+'" '+(typeof v==='number'?'t="n"><v>'+v+'</v>':'t="inlineStr"><is><t>'+E(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')+'</t></is>')+'</c>').join('')+'</row>').join('')+'</sheetData><autoFilter ref="A1:V'+rows.length+'"/></worksheet>'}
+ download(o.no+'-Tailor.xlsx',zipOffice(f),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+}
+function settings(){return head('Settings','Changes apply only to this trial.')+grid(box('Counter contacts',Object.entries(db.staff).map(([k,v])=>pair(k,v[0])).join('')+b('Edit contacts','contacts'))+box('WhatsApp & links',hint('Customer estimates share room totals. Workshop messages exclude customer prices.')+b('Edit defaults','prefs'))+box('Advance payments',small(db.advanceApproval?'Owner approval on':'Direct receipt · select who collected the money')+row(b('Change setting','advanceSetting')))+box('Product calculations',small('Rules apply to new lines. Saved lines keep their calculation settings.')+W.types.map(k=>'<div class="log">'+between(E(k)+b('Edit rule','rule',k,'plain'))+'</div>').join(''))+(ownerActive()?box('Practice data',hint('Only trial data in this browser is affected. Use a separate folder for the downloaded copy.')+row(b('Export trial JSON','export')+b('Reset samples','reset','','danger'))):box('Administration',b('Open Owner Centre','nav','Owner Centre'))))}
+function guide(){return head('Trial guide','Use Feedback at the top of any order to save a change request.')+box('1 · Fitter correction','<p>Open Meera Desai. Compare 84 × 84 with 98 × 86. Record a recheck note and approve the revision with the owner PIN. Any extra advance appears automatically.</p>')+box('2 · Order at the counter','<p>Open Riya Shah. Use Room estimate to check that the curtain and sheer are combined under one room. Request ₹1,000, then review the payment from Payments. Choose an approver and mode.</p>')+box('3 · Workshop','<p>Open Nisha Mehta. Choose stitching QC, pass or rework. Check the tailor slip and Excel export. After the last fitting, request the balance.</p>')+box('4 · Make your own', '<p>Add an enquiry, choose Arabian, width 84 in and height 84 in with 48 in panna. Expect 5 panna and 12.5 m. Use + Sheer to reuse the window size.</p>'+newBtn())+box('What stays separate','<p>All trial changes stay in this browser. Owner access is for demonstration. There are no real staff logins or payment transfers. WhatsApp opens a draft. The Sofa link only opens an existing web address you enter.</p>'+(ownerActive()?b('Reset sample orders','reset','','danger'):''))}
+function draw(){
+ sidebar();let o=order();renderAccess()
+ if(MeasurementDesk.isActive()){$('#searchWrap').hidden=true;root.innerHTML=MeasurementDesk.render();return}
+ $('#searchWrap').hidden=false
+ $('#search').placeholder=RateDesk.searchHint(page)
+ let view=page==='Owner Centre'?ownerView():RateDesk.isPage(page)?RateDesk.render():page==='Today'?dashboard():page==='Order'&&o?orderPage(o):page==='WhatsApp'?messages():page==='Trial guide'?guide():page==='Settings'?settings():page==='Stock'?head('Fabric stock','Reservations are against individual order lines.',p('Add receipt','stock','','plus'))+box('Stock register',each(db.stock,s=>'<div class="log">'+between('<b>'+E(s.name)+'</b>'+tag(rnd(s.qty-s.reserved)+' m free','good'))+small('Received '+s.qty+' m · Reserved '+s.reserved+' m')+db.orders.flatMap(o=>o.lines.filter(l=>!o.cancelled&&l.stock===s.id).map(l=>'<p>'+b(o.no,'open',o.id,'plain')+' '+E(ref(l))+' · '+l.reservedQty+' m</p>')).join('')+'</div>')):listPage()
+ root.innerHTML=(volatile?hint('Read-only: '+storageProblem+' Open the trial directly in Chrome (not an embedded preview) and allow site storage. Existing saved data is untouched.','amber')+row(b('Open trial in browser','directTrial')):isolated?hint('Saved to separate Curtain trial storage. Older app data is untouched. Export rates regularly.','note'):'')+view
+}
+function controls(a,v){
+ if(!db){toast('Wait for saved data to load');return}
+ if(MeasurementDesk.isActive()||a==='measureLogin'){if(a==='measureLogin'){need(canCounter('measure'),'Measurement login is disabled by owner');if(ownerActive()){endOwner();go('Today')}};return MeasurementDesk.handle(a,v)}
+ if(a.startsWith('rateList')){if(['rateListEdit','rateListNew','rateListImport','rateListExport'].includes(a))need(canManageRates(),'Catalogue changes require owner access');return RateDesk.handle(a,v)}
+ if(a.startsWith('owner'))return ownerAction(a,v||'')
+ if(['export','reset'].includes(a))need(ownerActive(),'Sign in to Owner Centre first')
+ if(['add','customer','editLine','duplicate','sheer','remove','site'].includes(a))need(order()&&!order().closed,'This order is read-only')
+ let o=order(),l=o&&line(o,v)
+ switch(a){
+ case 'directTrial':return window.open(location.href,'_blank','noopener,noreferrer')
+ case 'feedback':return feedback()
+ case 'copyFeedback':{let text=noteText();$('#err').innerHTML=area('copied','Copy into chat',text,4);form.elements.copied.select();navigator.clipboard?.writeText(text).then(()=>$('#err').innerHTML=hint('Copied. Paste into your chat.','good')).catch(()=>{});return}
+ case 'notes':return download('Gayatri-trial-feedback.txt',noteText(),'text/plain')
+ case 'rateEdit':return product(l,'editLine')
+ case 'glance':if(dlg.open)dlg.close();if(v)openOrder(v);sheetMode='internal';draw();scrollTo(0,0);return
+ case 'customerView':sheetMode='customer';draw();scrollTo(0,0);return
+ case 'backOrder':sheetMode='';draw();return
+ case 'printSheet':return printSheet(o,sheetMode==='customer')
+ case 'menu':$('#side').classList.toggle('shown');return
+ case 'dismiss':dlg.close();return
+ case 'nav':return go(v)
+ case 'filter':return go('Orders',v)
+ case 'open':if(dlg.open)dlg.close();return openOrder(v)
+ case 'jump':{const [id,ln]=v.split('|');openOrder(id);const z=order();return decision(z,allSteps(z).find(n=>n.l?.id===ln)||next(z))}
+ case 'continue':return decision(o,next(o))
+ case 'lineNext':return decision(o,workNext(o,l))
+ case 'site':return product(l,'editLine')
+ case 'new':sheetMode='';selected='';if(page==='Order'){page='Orders';draw()}return customer()
+ case 'customer':return customer(o)
+ case 'editVisit':return visitEdit(o)
+ case 'add':return product()
+ case 'editLine':case 'duplicate':case 'sheer':return product(l,a)
+ case 'remove':return openForm('Remove product',hint(ref(l)+' · '+rs(quoteFor(l).total),'amber')+ownerFields(o,l,false),(z,o)=>removeProduct(o,v,z),'Remove line')
+ case 'parse':{need((values().paste.match(/\d+(?:\.\d+)?\s*(?:inches|in|["″])?\s*[xX×*]\s*\d+/gi)||[]).length===1,'Paste only one window size at a time');let m=values().paste.match(/(\d+(?:\.\d+)?)\s*(?:inches|in|["″])?\s*[xX×*]\s*(\d+(?:\.\d+)?)\s*(inches|inch|cm|mm|ft|in|["″])?/i);need(m,'Use a single size such as 84 × 90 in');form.elements.w.value=m[1];form.elements.h.value=m[2];if(m[3])form.elements.unit.value=['cm','mm','ft'].includes(m[3].toLowerCase())?m[3].toLowerCase():'in';form.querySelector('[name=checked]').checked=false;$('#err').innerHTML='';preview();return}
+ case 'msg':return compose(o,v)
+ case 'quickMsg':{let [id,k]=v.split('~');openOrder(id);return compose(order(),k)}
+ case 'map':return window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.contact.address),'_blank','noopener,noreferrer')
+ case 'wa':{let {to,body}=values();need(ten(to)&&body,'Check the 10-digit number and message');window.open('https://wa.me/91'+to+'?text='+encodeURIComponent(body),'_blank','noopener,noreferrer');return}
+ case 'copy':{let el=form.elements.body;el.select();if(navigator.clipboard)navigator.clipboard.writeText(el.value).then(()=>$('#err').innerHTML=hint('Copied','good')).catch(()=>$('#err').innerHTML=hint('Text selected. Use Copy.'));else document.execCommand('copy');return}
+ case 'print':return printJob(o,v)
+ case 'excel':return excel(o)
+ case 'reserve':{
+  need(applicable(o)&&W.canReserve(l),'This item is not ready for a reservation')
+  const choices=db.stock.map(z=>[z.id,z.name+' · '+rnd(z.qty-z.reserved)+' m free'])
+  return openForm('Reserve shop stock',hint(ref(l))+pair('Required',l.final.qty+' m')+select('stock','Fabric roll',[['','Select a roll'],...choices])+pin(),(v,o)=>{
+   auth(v);o=act(o,'reserve',{line:l.id,stock:v.stock});log(o,'Reserved stock · '+ref(l)+' · '+l.final.qty+' m')
+  },'Reserve stock')
+ }
+ case 'stock':return openForm('Fabric receipt',field('name','Fabric code, shade or lot')+num('qty','Received metres')+pin(),v=>{auth(v);act(null,'stock',v)},'Add stock')
+ case 'contacts':return openForm('Default contacts',Object.entries(db.staff).map(([k,c],i)=>grid(field('n'+i,k,c[0])+phone('p'+i,'WhatsApp',c[1]))).join('')+pin(),v=>{auth(v);Object.keys(db.staff).forEach((k,i)=>db.staff[k]=[v['n'+i],v['p'+i]])})
+ case 'sofa':if(db.prefs.sofa){let u=new URL(db.prefs.sofa);need(u.protocol==='https:','Use an HTTPS link');return window.open(u.href,'_blank','noopener,noreferrer')}
+ case 'prefs':return openForm('Messages & department link',hint('Link an existing online Sofa ERP only. If you use a local index.html, continue opening it from your desktop.')+field('sofa','Sofa ERP · optional https link',db.prefs.sofa,'url')+field('review','Google review link',db.prefs.review,'url')+field('greeting','Greeting · {name} inserts customer name',db.prefs.greeting)+field('footer','Signature',db.prefs.footer)+pin(),v=>{auth(v);for(let k of ['sofa','review'])need(!v[k]||new URL(v[k]).protocol==='https:','Use HTTPS links');delete v.pin;db.prefs=v})
+ case 'rule':{let r=db.rules[v];if(W.fixedArea(v))return openForm(v+' · billing',hint((v==='Roman'?'Mechanism':'Product')+' rate per sq ft + fitting. Both dimensions round up to 3 inches. Billable area rounds up to 0.5 sq ft. Minimum 12 sq ft per piece.'),null);return openForm(v+' · rules',select('mode','Billing',v==='Roman'?[['roman','Fabric + mechanism']]:['panna','fabric','area','manual','piece'],r.mode)+hint('For square-foot billing both sizes round up to 3 inches. Billable area rounds up to the next 0.5 sq ft.')+grid(['cover48','cover54','extra','end','div','step','min'].map((k,i)=>num(k,['48 in coverage','54 in coverage','Extra height (in)','End allowance (in)','Divisor','Round up to','Minimum quantity'][i],r[k])).join(''))+pin(),z=>{auth(z);act(null,'rule',{...z,type:v,version:r.version})})}
+ case 'advanceSetting':return openForm('Advance payments',select('setting','Advance collection',[['direct','Direct receipt'],['approval','Owner approval']],db.advanceApproval?'approval':'direct')+hint('Token and final balance keep their existing approvals.')+pin(),v=>{auth(v);db.advanceApproval=v.setting==='approval';return 'Advance setting saved'},'Save setting')
+ case 'reset':return ownerForm('Reset this trial?',hint('This replaces your local trial entries with the five original examples. Your catalogues and rate lists are kept. Live records remain untouched.','amber')+pin(),v=>{auth(v);let {ownerAuth,permissions,auditTrail,rules,prefs,staff}=db,notes=db.feedback,lists=db.rateLists,imports=db.rateImports,approval=db.advanceApproval;seed();Object.assign(db,{ownerAuth,permissions,auditTrail,rules,prefs,staff});db.advanceApproval=approval;db.feedback=notes||[];db.rateLists=lists;db.rateImports=imports;selected='';page='Today';return 'Samples restored'},'Reset trial')
+ case 'export':return download('Gayatri-trial-'+day()+'.json',JSON.stringify(db,null,2),'application/json')
+ }
+}
+document.addEventListener('click',e=>{if(ownerActive())touchOwner();let el=e.target.closest('[data-a]');if(!el||working){if(!e.target.closest('aside'))$('#side').classList.remove('shown');return}if(el.dataset.a!=='menu')$('#side').classList.remove('shown');try{controls(el.dataset.a,el.dataset.v||'')}catch(err){if(dlg.open)$('#err').innerHTML=hint(err.message,'red');else toast(err.message)}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#side').classList.remove('shown')})
+document.addEventListener('wheel',e=>{if(document.activeElement?.type==='number')document.activeElement.blur()},{passive:true})
+// Upgrade older counter trials in memory. Keep the raw storage version for the concurrent-tab check.
+function loadTrial(data){
+ migrateNames(data)
+ W.normalizeRules(data.rules)
+ data.rateLists??=RateDesk.empty()
+ for(const book of data.rateLists.books)for(const row of book.rows)delete row.astarCode
+ for(const o of data.orders){
+  for(const l of o.lines){
+   for(const record of [l,l.spec])if(record){
+    delete record.vendor;delete record.vendorPhone
+   }
+   if(l.order==='ordered')delete l.order
+   if(l.supplierRecheck&&!l.cut&&!l.delivered)l.qc='hold'
+   delete l.orderedAt;delete l.supplierRecheck
+  }
+  if(o.messages)o.messages=o.messages.filter(m=>m.k?.split('|')[0]!=='supplier')
+  for(const entry of o.events||[]){
+   if(/^(Supplier · |Supplier order recorded |Recheck supplier · )/i.test(entry.n))entry.n='Material status updated'
+  }
+  for(const entry of o.logs||[]){
+   if(entry.act==='source')entry.act=line(o,entry.line)?.stock?'reserve':'material'
+   if(['supplier','supplierRecheck'].includes(entry.act))entry.act='material'
+  }
+ }
+ return data
+}
+function finishBoot(){
+ $('.banner .desktop').textContent=volatile?' · Saving unavailable':isolated?' · Saved here (separate storage)':' · Saved here'
+ draw()
+}
+function ownTrial(value){const obj=JSON.parse(value);need(obj?.trial==='counter-dec-v3','An older app already uses this storage');return loadTrial(obj)}
+async function bootIsolated(){
+ try{
+  isolated=await isolatedDB();const saved=await isolatedRead(isolated);raw=saved
+  if(saved!==null)db=ownTrial(saved);else{seed();await storeData()}
+ }catch(e){isolated=null;volatile=true;readOnly=true;storageProblem=e.message||'Browser storage unavailable';if(!db)seed()}
+ finishBoot()
+}
+// If primary storage becomes available after a previous fallback, keep using the
+// existing fallback data rather than silently starting an empty trial.
+async function bootEmptyPrimary(){
+ try{
+  isolated=await isolatedDB();const saved=await isolatedRead(isolated)
+  if(saved!==null){raw=saved;db=ownTrial(saved);finishBoot();return}
+  isolated.close();isolated=null
+ }catch(e){isolated=null}
+ try{raw=null;seed();storeData();finishBoot()}catch(e){db=null;return bootIsolated()}
+}
+function boot(){
+ $('#searchWrap').innerHTML=icon('search')+'<input id="search" type="search" aria-label="Find order" placeholder="Name, order or mobile">'
+ $('#search').oninput=e=>{if(MeasurementDesk.isActive()||working||!db)return;sheetMode='';search=e.target.value;RateDesk.resetPage();if(!RateDesk.isPage(page))page='Orders';filter='All';selected='';draw()}
+ let conflict=false;volatile=false;readOnly=false;storageProblem='';isolated=null
+ try{raw=localStorage.getItem(key);if(raw!==null)db=ownTrial(raw);else{if(typeof indexedDB!=='undefined'){root.innerHTML=hint('Checking saved Curtain trial…');return bootEmptyPrimary()}seed();storeData()}}catch(e){conflict=true;storageProblem=e.message||'Browser storage unavailable'}
+ if(conflict){
+  db=null
+  if(typeof indexedDB!=='undefined'){root.innerHTML=hint('Checking separate Curtain trial storage…');return bootIsolated()}
+  volatile=true;readOnly=true;seed()
+ }
+ finishBoot()
+}
+const bootReady=boot()
+
+</script></body></html>
